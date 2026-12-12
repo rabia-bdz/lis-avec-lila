@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La promenade d'Adem – jeux sur l'histoire | Lis avec Lila</title>
+<meta name="description" content="6 jeux gratuits pour comprendre l&#x27;histoire « La promenade d'Adem » : remettre dans l&#x27;ordre, qui est-ce, vrai ou faux, les émotions… Pour les 4-6 ans.">
+<link rel="canonical" href="https://lis-avec-lila.com/histoires/adem/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lis avec Lila">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="La promenade d'Adem – jeux sur l&#x27;histoire | Lis avec Lila">
+<meta property="og:description" content="6 jeux gratuits pour comprendre l&#x27;histoire « La promenade d'Adem » : remettre dans l&#x27;ordre, qui est-ce, vrai ou faux, les émotions… Pour les 4-6 ans.">
+<meta property="og:url" content="https://lis-avec-lila.com/histoires/adem/">
+<meta property="og:image" content="https://lis-avec-lila.com/histoires/adem/img/couv.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../jeux.css">
+<style>:root{--c1:#FFA05C;--c2:#FF7A2F;--c3:#D9561A;--glow:#FFE2CC}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="lila" id="lila" src="../../a/img/ines_face.jpg" alt="Inès">
+    <div class="bubble" id="bubble"></div>
+    <div class="right">
+      <div class="stars">⭐ <span id="score">0</span></div>
+      <div class="lvl"><button id="l1" class="on"><i style="background:#1DB584"></i>Facile</button><button id="l2"><i style="background:#FF7A2F"></i>Défi</button></div>
+    </div>
+  </header>
+  <nav class="nav"><a class="back2" href="../../index.html"><span class="hico">🏠</span>Accueil</a><a class="back2" href="#" id="games"><span class="hico b">📖</span>Les jeux de l'histoire</a></nav>
+  <main id="main"></main>
+</div>
+<div class="party" id="party"></div>
+<script>window.STORY={"bravo": "../../b/snd/p_bravo.mp3", "presque": "../../b/snd/p_presque.mp3", "fini": "../../b/snd/p_fini.mp3", "lilaBravo": "../../b/img/lila_bravo.jpg", "letter": "A", "title": "La promenade d'Adem", "video": "https://youtu.be/Gn--y2RcsYg", "col": ["#FFA05C", "#FF7A2F", "#D9561A"], "chars": ["adem", "sarah", "ane", "alouette", "abeille", "avion"], "names": {"adem": ["Adem", "Adem", "snd/f_adem.mp3"], "sarah": ["Sarah", "Sarah", "snd/f_sarah.mp3"], "ane": ["L'âne", "l'âne", "../../a/snd/ane.mp3"], "alouette": ["L'alouette", "l'alouette", "../../a/snd/alouette.mp3"], "abeille": ["L'abeille", "l'abeille", "../../a/snd/abeille.mp3"], "avion": ["L'avion", "l'avion", "../../a/snd/avion.mp3"]}, "scene": {"1": "Dans la ferme, près de l'étang, habite un fermier et sa famille.", "2": "Adem part se promener avec l'âne.", "3": "Ils rencontrent une abeille. Bzzz !", "4": "Ils retrouvent Sarah et son alouette. L'âne danse !", "5": "Soudain, un avion passe avec un grand bruit !", "6": "Sarah a peur.", "7": "Tout le monde court se cacher. Mais où est l'âne ?", "8": "Sarah appelle l'alouette : « Alouette, aide-nous ! »", "9": "Grâce à l'alouette, ils retrouvent l'âne !", "10": "Quel bonheur ! Ils font un gros câlin à l'âne."}, "order": [1, 2, 3, 4, 5, 7, 8, 9, 10], "thumbs": {"qui": 4, "vf": 5, "emo": 6, "trouve": 3, "manque": 2}, "qui": [{"id": "q1", "t": "« Viens, petit âne ! On va se promener ! »", "who": "adem"}, {"id": "q2", "t": "« Coucou, l'abeille ! »", "who": "adem"}, {"id": "q3", "t": "« Bonjour Adem ! Écoute, mon alouette chante ! »", "who": "sarah"}, {"id": "q4", "t": "« Oh ! J'ai peur ! »", "who": "sarah"}, {"id": "q5", "t": "« Oh non ! Où est l'âne ? »", "who": "adem"}, {"id": "q6", "t": "« Alouette, aide-nous ! »", "who": "sarah"}, {"id": "q7", "t": "« Merci, alouette ! »", "who": "adem"}, {"id": "q8", "t": "Il se met à danser.", "who": "ane"}, {"id": "q9", "t": "Elle s'envole et cherche l'âne.", "who": "alouette"}, {"id": "q10", "t": "Il part de l'autre côté et se perd.", "who": "ane"}, {"id": "q11", "t": "Elle fait bzzz !", "who": "abeille"}, {"id": "q12", "t": "Il passe avec un grand bruit.", "who": "avion"}], "vf": [{"id": "v1", "t": "Adem se promène avec l'âne.", "v": true, "s": 2}, {"id": "v2", "t": "Ils rencontrent un chat.", "v": false, "s": 3, "fix": "C'est une abeille !"}, {"id": "v3", "t": "L'alouette de Sarah chante.", "v": true, "s": 4}, {"id": "v4", "t": "Un avion passe avec un grand bruit.", "v": true, "s": 5}, {"id": "v5", "t": "L'âne se cache avec les enfants.", "v": false, "s": 7, "fix": "L'âne part de l'autre côté !"}, {"id": "v6", "t": "L'abeille retrouve l'âne.", "v": false, "s": 9, "fix": "C'est l'alouette qui le retrouve !"}, {"id": "v7", "t": "Ils font un câlin à l'âne.", "v": true, "s": 10}, {"id": "v8", "t": "Adem se promène avec un chien.", "v": false, "s": 2, "fix": "Il se promène avec l'âne !"}, {"id": "v9", "t": "Sarah a peur de l'avion.", "v": true, "s": 6}], "emo": [{"id": "e1", "s": 6, "q": "Comment se sent Sarah ?", "e": "peur", "a": "Oui, Sarah a peur de l'avion.", "not": ["content", "rit"]}, {"id": "e2", "s": 10, "q": "Comment se sent Adem ?", "e": "content", "a": "Oui, Adem est content : l'âne est retrouvé !", "not": ["triste", "peur"]}, {"id": "e3", "s": 7, "q": "Comment se sent Adem ?", "e": "peur", "a": "Oui, Adem a peur. Il se cache.", "not": ["content", "fatigue"]}, {"id": "e4", "s": 9, "q": "Comment se sent Sarah ?", "e": "content", "a": "Oui, Sarah est contente !", "not": ["triste", "froid"]}, {"id": "e5", "s": 4, "q": "Comment se sent Adem ?", "e": "content", "a": "Oui, Adem est content d'écouter l'alouette.", "not": ["peur", "triste"]}], "trouve": [{"id": "t1", "l": 1, "s": 2, "t": "l'âne", "z": [[0.7, 0.5, 0.2]]}, {"id": "t2", "l": 1, "s": 3, "t": "l'abeille", "z": [[0.84, 0.4, 0.12]]}, {"id": "t3", "l": 1, "s": 4, "t": "Sarah", "z": [[0.88, 0.5, 0.15]]}, {"id": "t4", "l": 1, "s": 5, "t": "l'avion", "z": [[0.85, 0.1, 0.1]]}, {"id": "t5", "l": 1, "s": 1, "t": "la maison", "z": [[0.3, 0.25, 0.2]]}, {"id": "t6", "l": 1, "s": 9, "t": "l'âne", "z": [[0.75, 0.5, 0.14]]}, {"id": "t7", "l": 2, "s": 4, "t": "l'alouette", "z": [[0.67, 0.4, 0.08]]}, {"id": "t8", "l": 2, "s": 8, "t": "l'alouette", "z": [[0.5, 0.15, 0.08]]}, {"id": "t9", "l": 2, "s": 1, "t": "l'âne", "z": [[0.56, 0.6, 0.1]]}, {"id": "t10", "l": 2, "s": 7, "t": "Sarah", "z": [[0.52, 0.6, 0.1]]}, {"id": "t11", "l": 2, "s": 10, "t": "l'alouette", "z": [[0.6, 0.18, 0.07]]}, {"id": "t12", "l": 2, "s": 1, "t": "l'étang", "z": [[0.88, 0.68, 0.12]]}], "manque": [{"id": "m1", "s": 2, "a": "Adem part se promener avec l'", "b": ".", "ok": "âne", "f": ["abeille", "avion"]}, {"id": "m2", "s": 3, "a": "Ils rencontrent une ", "b": ".", "ok": "abeille", "f": ["alouette", "araignée"]}, {"id": "m3", "s": 5, "a": "Soudain, un ", "b": " passe avec un grand bruit !", "ok": "avion", "f": ["âne", "ami"]}, {"id": "m4", "s": 4, "a": "Sarah est l'", "b": " d'Adem.", "ok": "amie", "f": ["alouette", "abeille"]}, {"id": "m5", "s": 8, "a": "Sarah appelle l'", "b": ".", "ok": "alouette", "f": ["avion", "âne"]}, {"id": "m6", "s": 7, "a": "L'âne s'est ", "b": " !", "ok": "perdu", "f": ["endormi", "caché"]}, {"id": "m7", "s": 10, "a": "Ils font un gros ", "b": " à l'âne.", "ok": "câlin", "f": ["dessin", "bateau"]}], "key": {"Adem": "adem", "Sarah": "sarah", "âne": "ane", "alouette": "alouette", "abeille": "abeille", "avion": "avion"}, "colors": {}, "icons": {"abeille": "🐝", "avion": "✈️", "alouette": "🐦", "araignée": "🕷️", "ami": "🧒", "amie": "👧", "perdu": "❓", "endormi": "😴", "caché": "🙈", "câlin": "🤗", "dessin": "🎨", "bateau": "⛵"}};</script>
+<script src="../jeux.js"></script>
+<script data-goatcounter="https://lisaveclila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
