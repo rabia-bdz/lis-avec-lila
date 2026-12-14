@@ -30,7 +30,7 @@ function home(){
  cur=null;
  say(`Coucou ! On joue avec l'histoire ?`,P('q_accueil'));
  main.innerHTML=`<section class="hst"><img src="img/couv.jpg" alt="">
-  <div><small>Le son ${D.letter}</small><h1>${D.title}</h1>
+  <div><small>La lettre ${D.letter}</small><h1>${D.title}</h1>
   <p>Écoute l'histoire, puis joue avec Lila !</p>
   <div class="cast">${D.chars.map(c=>`<button data-c="${c}"><img src="img/p_${c}.jpg" alt=""><span>${D.names[c][0]}</span></button>`).join('')}</div>
   ${D.video?`<a class="yt" href="${D.video}" target="_blank" rel="noopener"><i>▶</i>Regarder l'histoire</a>`:''}</div></section>
