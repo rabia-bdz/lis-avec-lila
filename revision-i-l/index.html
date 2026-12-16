@@ -2,7 +2,6 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Je révise les lettres I à L – jeux gratuits | Lis avec Lila</title>
 <meta name="description" content="4 jeux gratuits pour réviser les lettres de I à L : les boîtes, le loto, la pêche aux lettres et les paires. Deux niveaux, pour les 4-6 ans.">
@@ -222,7 +221,7 @@ box:'<svg class="i" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path
 puzzle:'<svg class="i" viewBox="0 0 24 24"><path d="M10 3h4v2.5a1.5 1.5 0 0 0 3 0V3h4v6h-2.5a1.5 1.5 0 0 0 0 3H21v9h-6v-2.5a1.5 1.5 0 0 0-3 0V21H3v-6h2.5a1.5 1.5 0 0 0 0-3H3V3h7z"/></svg>',
 no:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>',
 };
-const CFG={"letters": ["I", "J", "K", "L"], "words": {"I": ["iguane", "igloo", "ile", "iris"], "J": ["jaguar", "jument", "jardin"], "K": ["koala", "kangourou", "kiwi"], "L": ["lama", "lapin", "lion", "libellule"]}, "label": {"iguane": "iguane", "igloo": "igloo", "ile": "île", "iris": "iris", "jaguar": "jaguar", "jument": "jument", "jardin": "jardin", "koala": "koala", "kangourou": "kangourou", "kiwi": "kiwi", "lama": "lama", "lapin": "lapin", "lion": "lion", "libellule": "libellule"}, "mascot": {"I": "iguane", "J": "jaguar", "K": "koala", "L": "lama"}, "col": {"I": ["#A5B4FC", "#6366F1", "#4338CA"], "J": ["#FCD34D", "#F59E0B", "#B45309"], "K": ["#E2B48C", "#92400E", "#5C2A08"], "L": ["#BEF264", "#65A30D", "#3F6212"]}, "soundless": [], "menu": {}};
+const CFG={"letters": ["I", "J", "K", "L"], "words": {"I": ["iguane", "igloo", "ile", "iris"], "J": ["jaguar", "jument", "jardin"], "K": ["koala", "kangourou", "kiwi"], "L": ["lama", "lapin", "lion", "libellule"]}, "label": {"iguane": "iguane", "igloo": "igloo", "ile": "île", "iris": "iris", "jaguar": "jaguar", "jument": "jument", "jardin": "jardin", "koala": "koala", "kangourou": "kangourou", "kiwi": "kiwi", "lama": "lama", "lapin": "lapin", "lion": "lion", "libellule": "libellule"}, "mascot": {"I": "iguane", "J": "jaguar", "K": "koala", "L": "lama"}, "col": {"I": ["#F2D08A", "#C9972B", "#96690C"], "J": ["#FCD34D", "#F59E0B", "#B45309"], "K": ["#E2B48C", "#92400E", "#5C2A08"], "L": ["#BEF264", "#65A30D", "#3F6212"]}, "soundless": [], "menu": {}};
 const AW=Object.keys(CFG.words).flatMap(L=>CFG.words[L]);
 const LET=CFG.letters, LABEL=CFG.label, SOUNDLESS=CFG.soundless||[];
 const LOF={};LET.forEach(L=>CFG.words[L].forEach(w=>LOF[w]=L));
