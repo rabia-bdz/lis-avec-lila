@@ -197,7 +197,7 @@ function tri(){ if(!queue.length){return fini('Super&nbsp;! Ton oreille reconna�
 }
 function triRep(rep,isAI){ const fb=document.getElementById('fb');
   if(rep===isAI){ fb.className='fb ok'; fb.textContent='Oui, bravo !'; score++; stars();
-    say('p_ninja',()=>{queue.shift();tri()}); }
+    say('p_oui',()=>{queue.shift();tri()}); }
   else{ fb.className='fb ko'; fb.textContent= isAI? 'Écoute encore : '+cur.t : 'Non, dans '+cur.t+' il n\'y a pas le son ai.';
     say('p_presque',()=>say(cur.k)); }
 }
@@ -215,7 +215,7 @@ function trouve(){ if(!queue.length){return fini('Bravo&nbsp;! Tu trouves les mo
     d.innerHTML='<img src="img/'+w.k+'_n.jpg" alt="">';
     d.onclick=()=>{ const fb=document.getElementById('fb');
       if(w.k===cur.k){ d.classList.add('ok'); fb.className='fb ok'; fb.textContent='Oui ! '+cur.t; score++; stars();
-        say(cur.k,()=>say('p_ninja',()=>{queue.shift();trouve()})); }
+        say(cur.k,()=>say('p_oui',()=>{queue.shift();trouve()})); }
       else{ d.classList.add('no'); fb.className='fb ko'; fb.textContent='Cherche encore\u00a0!'; say('p_cherche'); } };
     pk.appendChild(d); });
   if(intro){intro=false; say('p_dismots');}
@@ -239,7 +239,7 @@ function trous(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais écrire le
         const s=document.createElement('span');
         s.className='rb'; s.textContent='ai'; g.replaceWith(s);
         fb.className='fb ok'; fb.textContent=t; score++; stars();
-        say(cur.k,()=>say('p_ninja',()=>{queue.shift();trous()})); }
+        say(cur.k,()=>say('p_oui',()=>{queue.shift();trous()})); }
       else{ b.style.opacity=.4; fb.className='fb ko'; fb.textContent='Non, ce n\'est pas ça.'; say('p_paspareil'); } };
     tl.appendChild(b); });
   if(intro){intro=false; say('p_boitemot');}
@@ -263,7 +263,7 @@ function passe(){ if(!queue.length){return fini('Bravo&nbsp;! Tu as attrapé les
     if(b.dataset.k===cur){ rn.classList.add('stop');
       rn.querySelectorAll('.ltr').forEach(x=>{x.disabled=true; if(x.dataset.k===cur)x.classList.add('good'); else x.classList.add('bad')});
       fb.className='fb ok'; fb.textContent='Oui, c\'est '+lab[cur]+'\u00a0!'; score++; stars();
-      say('p_ninja',()=>{queue.shift(); passe()}); }
+      say('p_oui',()=>{queue.shift(); passe()}); }
     else{ b.classList.add('bad'); b.disabled=true; fb.className='fb ko'; fb.textContent='Non, écoute encore.'; say('p_paspareil'); } }; });
   if(intro){intro=false; say('p_attrape',()=>say('x_'+cur));} else setTimeout(()=>say('x_'+cur),420);
 }
