@@ -48,7 +48,7 @@ h2{font-size:25px;margin:26px 0 12px}
 .g .n{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:26px}
 .g b{display:block;font-size:19px;margin-bottom:2px}
 .g span{font-family:Andika;color:var(--muted);font-size:15px;line-height:1.3}
-.g1 .n{background:#DCFCE7}.g2 .n{background:#DBEAFE}.g3 .n{background:#FEF3C7}.g4 .n{background:#F3E8FF}.g5 .n{background:#FFE4E6}
+.g1 .n{background:#DCFCE7}.g2 .n{background:#DBEAFE}.g3 .n{background:#FEF3C7}.g4 .n{background:#F3E8FF}.g5 .n{background:#FFE4E6}.g6 .n{background:#CCFBF1}
 
 /* jeu 5 — le son qui passe */
 .band{position:relative;overflow:hidden;width:100%;max-width:760px;margin:10px auto 0;border-radius:28px;background:#fff;box-shadow:var(--shadow);padding:18px 0}
@@ -64,6 +64,20 @@ h2{font-size:25px;margin:26px 0 12px}
 .ltr.bad{opacity:.35}
 .ltr.good{background:linear-gradient(150deg,#86EFAC,#16A34A);box-shadow:0 8px 0 #14532D}
 .again{margin-top:16px}
+
+/* jeu 6 — le memory */
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:720px;margin:12px auto 0}
+.mc{position:relative;aspect-ratio:4/3;border:none;padding:0;background:none;cursor:pointer;perspective:800px}
+.mi{position:absolute;inset:0;border-radius:22px;display:grid;place-items:center;overflow:hidden;backface-visibility:hidden;transition:transform .35s;box-shadow:var(--shadow)}
+.mb{background:linear-gradient(150deg,#5EEAD4,#0D9488);color:#fff;font-size:34px;font-weight:700;font-family:Andika}
+.mf{background:#fff;transform:rotateY(180deg)}
+.mc.on .mb{transform:rotateY(180deg)}
+.mc.on .mf{transform:rotateY(360deg)}
+.mc.go{pointer-events:none}
+.mc.go .mf{box-shadow:0 0 0 5px #16A34A, var(--shadow)}
+.mf img{width:100%;height:100%;object-fit:cover}
+.mf b{font-family:Andika;font-size:clamp(20px,3.4vw,30px);font-weight:700;color:var(--ink)}
+@media (max-width:600px){.mem{grid-template-columns:repeat(4,1fr);gap:9px}}
 #play{display:none;position:fixed;inset:0;background:#F7F8FC;z-index:30;overflow-y:auto;padding:16px}
 #play.on{display:block}
 .pbar{display:flex;align-items:center;gap:12px;max-width:900px;margin:0 auto 14px}
@@ -127,6 +141,7 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
     <button class="g g3" onclick="start('trouve')"><div class="n">🔎</div><div><b>Trouve le mot</b><span>Un seul a le son ai</span></div></button>
     <button class="g g4" onclick="start('trous')"><div class="n">✏️</div><div><b>Le mot à trous</b><span>Pose les lettres ai</span></div></button>
     <button class="g g5" onclick="start('passe')"><div class="n">🎯</div><div><b>Le son qui passe</b><span>Attrape la bonne lettre</span></div></button>
+    <button class="g g6" onclick="start('memo')"><div class="n">🃏</div><div><b>Le memory</b><span>Retrouve l'image et son mot</span></div></button>
   </div>
 </div>
 
@@ -165,6 +180,7 @@ function start(g){ score=0; intro=true; stars(); P.classList.add('on'); window.s
   if(g==='tri'){T.textContent="J'entends ai ?"; queue=mix(mix(AI).slice(0,4).concat(mix(NON).slice(0,4))); tri()}
   if(g==='trouve'){T.textContent='Trouve le mot'; queue=mix(AI).slice(0,4); trouve()}
   if(g==='trous'){T.textContent='Le mot à trous'; queue=mix(AI); trous()}
+  if(g==='memo'){T.textContent='Le memory'; queue=[]; memo()}
   if(g==='passe'){T.textContent='Le son qui passe'; queue=mix(['ai','ai','ai','ai','ai','ai','a','a','a','i','i','i']); passe()}
 }
 function fini(txt){ B.innerHTML='<p class="cons">'+txt+'</p><img class="lila" src="../a/img/ines_bravo.jpg" alt="">'+
@@ -267,6 +283,33 @@ function passe(){ if(!queue.length){return fini('Bravo&nbsp;! Tu as attrapé les
       oui(()=>{queue.shift(); passe()}); }
     else{ b.classList.add('bad'); b.disabled=true; fb.className='fb ko'; fb.textContent='Non, écoute encore.'; say('p_paspareil'); } }; });
   if(intro){intro=false; say('p_attrape',()=>say('x_'+cur));} else setTimeout(()=>say('x_'+cur),420);
+}
+
+/* 6 — Le memory : retrouver l'image et son mot */
+let mOpen=[], mDone=0, mBusy=false;
+function memo(){ mOpen=[]; mDone=0; mBusy=false; score=0; stars();
+  const cards=mix(AI.map(w=>({w,kind:'img'})).concat(AI.map(w=>({w,kind:'mot'}))));
+  B.innerHTML='<p class="cons">Retrouve l\'image et son mot.</p>'+
+    '<div class="btns top"><button class="btn sec" onclick="say(\'p_memo\')">🔊 La consigne</button></div>'+
+    '<div class="mem" id="mm">'+cards.map((c,i)=>
+      '<button class="mc" data-i="'+i+'" data-k="'+c.w.k+'"><span class="mi mb">?</span><span class="mi mf">'+
+      (c.kind==='img'?'<img src="img/'+c.w.k+'_n.jpg" alt="">':'<b>'+write(c.w)+'</b>')+'</span></button>').join('')+
+    '</div><div class="fb" id="fb"></div>';
+  document.getElementById('mm').querySelectorAll('.mc').forEach(b=>{ b.onclick=()=>flip(b) });
+  if(intro){intro=false; say('p_memo')}
+}
+function flip(b){ if(mBusy||b.classList.contains('on')||b.classList.contains('go'))return;
+  b.classList.add('on'); mOpen.push(b); say(b.dataset.k);
+  if(mOpen.length<2) return;
+  mBusy=true; const [a,c]=mOpen; const fb=document.getElementById('fb');
+  if(a.dataset.k===c.dataset.k){
+    setTimeout(()=>{ a.classList.add('go'); c.classList.add('go'); mOpen=[]; mBusy=false; mDone++; score++; stars();
+      fb.className='fb ok'; fb.textContent='Oui, une paire\u00a0!';
+      if(mDone===AI.length){ setTimeout(()=>fini('Bravo&nbsp;! Tu as retrouvé toutes les paires.'),900) } else oui(); },700);
+  } else {
+    setTimeout(()=>{ a.classList.remove('on'); c.classList.remove('on'); mOpen=[]; mBusy=false;
+      fb.className='fb ko'; fb.textContent='Cherche encore\u00a0!'; say('p_cherche'); },1300);
+  }
 }
 </script>
 <script data-goatcounter="https://lisaveclila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
