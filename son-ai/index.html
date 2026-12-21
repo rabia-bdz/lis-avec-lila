@@ -217,10 +217,12 @@ function trouve(){ if(!queue.length){return fini('Bravo&nbsp;! Tu trouves les mo
 /* 4 — Le mot à trous */
 function trous(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais écrire le son ai.')}
   cur=queue[0]; const t=cur.t, i=cur.c;
-  B.innerHTML='<p class="cons">Quelles lettres font le son <b>ai</b> dans ce mot&nbsp;?</p>'+
+  B.innerHTML='<p class="cons">Choisis la bonne boîte pour écrire le mot.</p>'+
     '<img class="ph" src="img/'+cur.k+'_n.jpg" alt="" style="max-width:420px">'+
     '<div class="word">'+t.slice(0,i)+'<span class="gap" id="gp"></span>'+t.slice(i+2)+'</div>'+
-    '<div class="tiles" id="tl"></div><div class="fb" id="fb"></div>';
+    '<div class="tiles" id="tl"></div>'+
+    '<div class="btns"><button class="btn sec" onclick="say(\'p_atoi\')">🔊 La consigne</button></div>'+
+    '<div class="fb" id="fb"></div>';
   const tl=document.getElementById('tl');
   mix([['ai',true],['a',false],['o',false]]).forEach(([lab,ok])=>{
     const b=document.createElement('button'); b.className='tile'; b.textContent=lab;
