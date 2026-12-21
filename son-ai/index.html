@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le son ai – jeux pour apprendre le son è | Lis avec Lila</title>
+<meta name="description" content="Apprendre le son ai (è) en jouant : 4 jeux gratuits avec l'aigle, l'aile, la raie et la laine. Pour les enfants de 3 à 6 ans.">
+<link rel="canonical" href="https://lis-avec-lila.com/son-ai/">
+<meta property="og:title" content="Le son ai – jeux pour apprendre le son è">
+<meta property="og:description" content="4 jeux gratuits pour entendre et reconnaître le son ai (è) : aigle, aile, raie, laine.">
+<meta property="og:image" content="https://lis-avec-lila.com/son-ai/img/aigle.jpg">
+<meta property="og:url" content="https://lis-avec-lila.com/son-ai/">
+<meta property="og:type" content="website">
+<style>
+@font-face{font-family:Fredoka;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:Fredoka;src:url(fonts/fredoka-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Andika;src:url(fonts/andika-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Andika;src:url(fonts/andika-latin-700-normal.woff2) format('woff2');font-weight:700}
+:root{--ink:#1F2A44;--muted:#6B7385;--mint:#1DB584;--mint-d:#13976C;--sun:#FFC83D;--line:#E6EAF2;--shadow:0 10px 30px rgba(31,42,68,.08),0 2px 6px rgba(31,42,68,.05);
+--rb:linear-gradient(135deg,#F43F5E 0%,#F59E0B 25%,#10B981 50%,#3B82F6 75%,#8B5CF6 100%)}
+*{box-sizing:border-box;margin:0}
+body{font-family:Fredoka,system-ui,sans-serif;color:var(--ink);background:#F7F8FC;padding:16px;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.5}
+body::before{width:520px;height:520px;left:-160px;top:-140px;background:#F7D4E8}
+body::after{width:560px;height:560px;right:-180px;bottom:-200px;background:#CFE0FF}
+.wrap{max-width:1040px;margin:0 auto}
+a{color:inherit}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.top .back{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font:inherit;font-size:17px;font-weight:600;text-decoration:none;box-shadow:var(--shadow)}
+.ines{width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:var(--shadow)}
+.hero{background:#fff;border-radius:28px;padding:22px 26px;box-shadow:var(--shadow);display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:24px}
+.badge{min-width:132px;height:112px;border-radius:22px;background:var(--rb);display:grid;place-items:center;color:#fff;box-shadow:0 10px 24px rgba(139,92,246,.35)}
+.badge b{font-size:50px;line-height:1;letter-spacing:1px}
+.badge span{display:block;font-size:19px;opacity:.95;margin-top:2px;text-align:center}
+.hero h1{font-size:34px;line-height:1.15;margin-bottom:6px}
+.hero p{font-family:Andika;color:var(--muted);font-size:18px;line-height:1.45;max-width:560px}
+.rb{background:var(--rb);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+h2{font-size:25px;margin:26px 0 12px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.g{background:#fff;border:none;border-radius:24px;padding:20px;text-align:left;font:inherit;cursor:pointer;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center}
+.g:active{transform:scale(.98)}
+.g .n{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:26px}
+.g b{display:block;font-size:19px;margin-bottom:2px}
+.g span{font-family:Andika;color:var(--muted);font-size:15px;line-height:1.3}
+.g1 .n{background:#DCFCE7}.g2 .n{background:#DBEAFE}.g3 .n{background:#FEF3C7}.g4 .n{background:#F3E8FF}
+#play{display:none;position:fixed;inset:0;background:#F7F8FC;z-index:30;overflow-y:auto;padding:16px}
+#play.on{display:block}
+.pbar{display:flex;align-items:center;gap:12px;max-width:900px;margin:0 auto 14px}
+.pbar button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font:inherit;font-size:17px;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
+.pbar .ttl{font-size:20px;font-weight:700}
+.stars{margin-left:auto;font-size:22px;letter-spacing:2px}
+.board{max-width:900px;margin:0 auto;background:#fff;border-radius:28px;padding:22px;box-shadow:var(--shadow);text-align:center}
+.cons{font-family:Andika;font-size:20px;color:var(--muted);margin-bottom:16px}
+.word{font-size:46px;font-weight:700;letter-spacing:1px;margin:10px 0}
+video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 auto;background:#000}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.btn{background:var(--mint);color:#fff;border:none;border-radius:999px;padding:14px 26px;font:inherit;font-size:19px;font-weight:600;cursor:pointer;box-shadow:0 8px 18px rgba(29,181,132,.3)}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:8px}
+.pick img{width:100%;border-radius:18px;display:block;cursor:pointer;border:4px solid transparent}
+.pick .c{background:#fff;border-radius:22px;padding:8px;box-shadow:var(--shadow);cursor:pointer}
+.pick .c.ok img{border-color:var(--mint)}
+.pick .c.no{opacity:.45}
+.ear{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.ear button{border:none;border-radius:24px;padding:18px 30px;font:inherit;font-size:21px;font-weight:600;cursor:pointer;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px}
+.ear .yes{background:#DCFCE7;color:#14532D}
+.ear .no{background:#FEE2E2;color:#7F1D1D}
+.ear em{font-size:30px;font-style:normal}
+.gap{display:inline-flex;min-width:92px;height:62px;border-radius:14px;border:3px dashed #C7CEDB;vertical-align:middle;margin:0 4px}
+.gap.full{border-style:solid;border-color:transparent}
+.tiles{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.tile{min-width:96px;border:none;border-radius:18px;padding:14px 22px;font:inherit;font-size:30px;font-weight:700;cursor:pointer;background:#fff;box-shadow:var(--shadow)}
+.tile.rbt{background:var(--rb);color:#fff}
+.fb{font-size:24px;font-weight:700;margin-top:16px;min-height:34px}
+.fb.ok{color:var(--mint-d)}.fb.ko{color:#B45309}
+.lila{width:92px;margin:6px auto 0;display:block}
+@media(max-width:600px){.hero h1{font-size:27px}.word{font-size:38px}.badge{min-width:108px;height:96px}.badge b{font-size:40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../">&larr; Les lettres</a>
+    <img class="ines" src="img/ines_face.jpg" alt="Inès">
+  </div>
+
+  <section class="hero">
+    <div class="badge"><div><b>ai</b><span>on entend <b>è</b></span></div></div>
+    <div>
+      <h1>Le son <span class="rb">ai</span></h1>
+      <p>Le <b>a</b> et le <b>i</b> se mettent ensemble, et ils font un seul son : <b>è</b> ! Comme dans l'<b>ai</b>gle, l'<b>ai</b>le, la r<b>ai</b>e et la l<b>ai</b>ne.</p>
+    </div>
+  </section>
+
+  <h2>On joue avec le son ai ?</h2>
+  <div class="games">
+    <button class="g g1" onclick="start('rep')"><div class="n">🔊</div><div><b>Écoute et répète</b><span>Les quatre mots du son ai</span></div></button>
+    <button class="g g2" onclick="start('tri')"><div class="n">👂</div><div><b>J'entends è ?</b><span>Oui ou non, à toi de dire</span></div></button>
+    <button class="g g3" onclick="start('trouve')"><div class="n">🔎</div><div><b>Trouve le mot</b><span>Un seul a le son è</span></div></button>
+    <button class="g g4" onclick="start('trous')"><div class="n">✏️</div><div><b>Le mot à trous</b><span>Pose les lettres ai</span></div></button>
+  </div>
+</div>
+
+<div id="play">
+  <div class="pbar">
+    <button onclick="quit()">&larr; Retour</button>
+    <span class="ttl" id="ttl"></span>
+    <span class="stars" id="stars"></span>
+  </div>
+  <div class="board" id="board"></div>
+</div>
+
+<script>
+const AI=[{k:'aigle',t:'aigle',c:0},{k:'aile',t:'aile',c:0},{k:'raie',t:'raie',c:1},{k:'laine',t:'laine',c:1}];
+// c = position (index) des lettres "ai" dans le mot
+const NON=[{k:'koala',t:'koala'},{k:'lama',t:'lama'},{k:'panda',t:'panda'},{k:'tortue',t:'tortue'},
+           {k:'mouton',t:'mouton'},{k:'souris',t:'souris'},{k:'vache',t:'vache'},{k:'puma',t:'puma'}];
+const B=document.getElementById('board'), P=document.getElementById('play'),
+      T=document.getElementById('ttl'), S=document.getElementById('stars');
+let score=0, queue=[], cur=null, audio=null;
+
+function mix(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function say(f,after){ if(audio){audio.pause()} audio=new Audio('snd/'+f+'.mp3'); audio.onended=after||null;
+  audio.play().catch(()=>{ if(after)after() }); }
+function stars(){ S.textContent='⭐'.repeat(score) }
+function quit(){ if(audio)audio.pause(); P.classList.remove('on'); B.innerHTML=''; }
+function write(w){ // mot avec "ai" en arc-en-ciel
+  const i=w.c, t=w.t; return t.slice(0,i)+'<span class="rb">ai</span>'+t.slice(i+2); }
+
+function start(g){ score=0; stars(); P.classList.add('on'); window.scrollTo(0,0);
+  if(g==='rep'){T.textContent='Écoute et répète'; queue=AI.slice(); rep()}
+  if(g==='tri'){T.textContent="J'entends è ?"; queue=mix(mix(AI).slice(0,4).concat(mix(NON).slice(0,4))); tri()}
+  if(g==='trouve'){T.textContent='Trouve le mot'; queue=mix(AI).slice(0,4); trouve()}
+  if(g==='trous'){T.textContent='Le mot à trous'; queue=mix(AI); trous()}
+}
+function fini(txt){ B.innerHTML='<p class="cons">'+txt+'</p><img class="lila" src="img/lila_bravo.jpg" alt="">'+
+  '<div class="btns"><button class="btn" onclick="quit()">Retour aux jeux</button></div>';
+  say('p_bravo'); }
+
+/* 1 — Écoute et répète */
+function rep(){ if(!queue.length){return fini('Bravo ! Tu connais les quatre mots du son ai.')}
+  cur=queue[0];
+  B.innerHTML='<p class="cons">Regarde, écoute, puis répète&nbsp;!</p>'+
+    '<video id="v" src="vid/'+cur.k+'.mp4" playsinline muted autoplay loop></video>'+
+    '<div class="word">'+write(cur)+'</div>'+
+    '<div class="btns"><button class="btn sec" onclick="say(\'c_'+cur.k+'\')">Encore</button>'+
+    '<button class="btn" onclick="queue.shift();score++;stars();rep()">Suivant</button></div>';
+  say('c_'+cur.k);
+}
+
+/* 2 — J'entends è ? */
+function tri(){ if(!queue.length){return fini('Super&nbsp;! Ton oreille reconnaît le son è.')}
+  cur=queue[0]; const isAI=AI.some(w=>w.k===cur.k);
+  B.innerHTML='<p class="cons">Écoute bien. Est-ce que tu entends <b>è</b>&nbsp;?</p>'+
+    '<img class="ph" src="img/'+cur.k+'_n.jpg" alt="">'+
+    '<div class="ear"><button class="yes" onclick="triRep(true,'+isAI+')"><em>👂</em> J\'entends è</button>'+
+    '<button class="no" onclick="triRep(false,'+isAI+')"><em>🚫</em> Je n\'entends pas</button></div>'+
+    '<div class="fb" id="fb"></div>';
+  say(cur.k);
+}
+function triRep(rep,isAI){ const fb=document.getElementById('fb');
+  if(rep===isAI){ fb.className='fb ok'; fb.textContent='Oui, bravo !'; score++; stars();
+    say('p_bravo',()=>{queue.shift();tri()}); }
+  else{ fb.className='fb ko'; fb.textContent= isAI? 'Écoute encore : '+cur.t : 'Non, dans '+cur.t+' il n\'y a pas è.';
+    say('p_presque',()=>say(cur.k)); }
+}
+
+/* 3 — Trouve le mot */
+function trouve(){ if(!queue.length){return fini('Bravo&nbsp;! Tu trouves les mots avec le son è.')}
+  cur=queue[0]; const autres=mix(NON).slice(0,2);
+  const trio=mix([cur].concat(autres));
+  B.innerHTML='<p class="cons">Montre le mot où tu entends le son <b>è</b>.</p><div class="pick" id="pk"></div>'+
+    '<div class="fb" id="fb"></div>';
+  const pk=document.getElementById('pk');
+  trio.forEach(w=>{ const d=document.createElement('div'); d.className='c';
+    d.innerHTML='<img src="img/'+w.k+'_n.jpg" alt="">';
+    d.onclick=()=>{ const fb=document.getElementById('fb');
+      if(w.k===cur.k){ d.classList.add('ok'); fb.className='fb ok'; fb.textContent='Oui ! '+cur.t; score++; stars();
+        say(cur.k,()=>say('p_bravo',()=>{queue.shift();trouve()})); }
+      else{ d.classList.add('no'); fb.className='fb ko'; fb.textContent='Écoute encore…'; say(w.k); } };
+    pk.appendChild(d); });
+  say('p_montre');
+}
+
+/* 4 — Le mot à trous */
+function trous(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais écrire le son ai.')}
+  cur=queue[0]; const t=cur.t, i=cur.c;
+  B.innerHTML='<p class="cons">Quelles lettres font le son <b>è</b> dans ce mot&nbsp;?</p>'+
+    '<img class="ph" src="img/'+cur.k+'_n.jpg" alt="" style="max-width:420px">'+
+    '<div class="word">'+t.slice(0,i)+'<span class="gap" id="gp"></span>'+t.slice(i+2)+'</div>'+
+    '<div class="tiles" id="tl"></div><div class="fb" id="fb"></div>';
+  const tl=document.getElementById('tl');
+  mix([['ai',true],['a',false],['o',false]]).forEach(([lab,ok])=>{
+    const b=document.createElement('button'); b.className='tile'; b.textContent=lab;
+    b.onclick=()=>{ const fb=document.getElementById('fb');
+      if(ok){ const g=document.getElementById('gp'); const s=document.createElement('span');
+        s.className='rb'; s.textContent='ai'; g.replaceWith(s);
+        fb.className='fb ok'; fb.textContent=t; score++; stars();
+        say(cur.k,()=>say('p_bravo',()=>{queue.shift();trous()})); }
+      else{ b.style.opacity=.4; fb.className='fb ko'; fb.textContent='Non, ce n\'est pas ça.'; say('p_paspareil'); } };
+    tl.appendChild(b); });
+  say('p_choisis');
+}
+</script>
+<script data-goatcounter="https://lisaveclila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
