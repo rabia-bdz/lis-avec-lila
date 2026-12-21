@@ -170,12 +170,13 @@ function fini(txt){ B.innerHTML='<p class="cons">'+txt+'</p><img class="lila" sr
 function rep(){ if(!queue.length){return fini('Bravo ! Tu connais les quatre mots du son ai.')}
   cur=queue[0];
   B.innerHTML='<p class="cons">Regarde, écoute, puis répète&nbsp;!</p>'+
-    '<video id="v" src="vid/'+cur.k+'.mp4" playsinline muted autoplay loop></video>'+
+    '<video id="v" src="vid/'+cur.k+'.mp4" playsinline muted autoplay></video>'+
     '<div class="word">'+write(cur)+'</div>'+
-    '<div class="btns"><button class="btn sec" onclick="say(\'c_'+cur.k+'\')">Encore</button>'+
+    '<div class="btns"><button class="btn sec" onclick="encore()">Encore</button>'+
     '<button class="btn" onclick="queue.shift();score++;stars();rep()">Suivant</button></div>';
   say('c_'+cur.k);
 }
+function encore(){ const v=document.getElementById('v'); if(v){v.pause();v.currentTime=0;v.play().catch(()=>{})} say('c_'+cur.k); }
 
 /* 2 — J'entends è ? */
 function tri(){ if(!queue.length){return fini('Super&nbsp;! Ton oreille reconnaît le son ai.')}
