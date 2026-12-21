@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Le son ai – jeux pour apprendre le son è | Lis avec Lila</title>
-<meta name="description" content="Apprendre le son ai (è) en jouant : 4 jeux gratuits avec l'aigle, l'aile, la raie et la laine. Pour les enfants de 3 à 6 ans.">
+<title>Le son ai – jeux pour apprendre le son ai | Lis avec Lila</title>
+<meta name="description" content="Apprendre le son ai en jouant : 4 jeux gratuits avec l'aigle, l'aile, la raie et la laine. Pour les enfants de 3 à 6 ans.">
 <link rel="canonical" href="https://lis-avec-lila.com/son-ai/">
-<meta property="og:title" content="Le son ai – jeux pour apprendre le son è">
-<meta property="og:description" content="4 jeux gratuits pour entendre et reconnaître le son ai (è) : aigle, aile, raie, laine.">
+<meta property="og:title" content="Le son ai – jeux pour apprendre le son ai">
+<meta property="og:description" content="4 jeux gratuits pour entendre et reconnaître le son ai : aigle, aile, raie, laine.">
 <meta property="og:image" content="https://lis-avec-lila.com/son-ai/img/aigle.jpg">
 <meta property="og:url" content="https://lis-avec-lila.com/son-ai/">
 <meta property="og:type" content="website">
@@ -107,8 +107,8 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
   <h2>On joue avec le son ai ?</h2>
   <div class="games">
     <button class="g g1" onclick="start('rep')"><div class="n">🔊</div><div><b>Écoute et répète</b><span>Les quatre mots du son ai</span></div></button>
-    <button class="g g2" onclick="start('tri')"><div class="n">👂</div><div><b>J'entends è ?</b><span>Oui ou non, à toi de dire</span></div></button>
-    <button class="g g3" onclick="start('trouve')"><div class="n">🔎</div><div><b>Trouve le mot</b><span>Un seul a le son è</span></div></button>
+    <button class="g g2" onclick="start('tri')"><div class="n">👂</div><div><b>J'entends ai ?</b><span>Oui ou non, à toi de dire</span></div></button>
+    <button class="g g3" onclick="start('trouve')"><div class="n">🔎</div><div><b>Trouve le mot</b><span>Un seul a le son ai</span></div></button>
     <button class="g g4" onclick="start('trous')"><div class="n">✏️</div><div><b>Le mot à trous</b><span>Pose les lettres ai</span></div></button>
   </div>
 </div>
@@ -141,7 +141,7 @@ function write(w){ // mot avec "ai" en arc-en-ciel
 
 function start(g){ score=0; stars(); P.classList.add('on'); window.scrollTo(0,0);
   if(g==='rep'){T.textContent='Écoute et répète'; queue=AI.slice(); rep()}
-  if(g==='tri'){T.textContent="J'entends è ?"; queue=mix(mix(AI).slice(0,4).concat(mix(NON).slice(0,4))); tri()}
+  if(g==='tri'){T.textContent="J'entends ai ?"; queue=mix(mix(AI).slice(0,4).concat(mix(NON).slice(0,4))); tri()}
   if(g==='trouve'){T.textContent='Trouve le mot'; queue=mix(AI).slice(0,4); trouve()}
   if(g==='trous'){T.textContent='Le mot à trous'; queue=mix(AI); trous()}
 }
@@ -161,11 +161,11 @@ function rep(){ if(!queue.length){return fini('Bravo ! Tu connais les quatre mot
 }
 
 /* 2 — J'entends è ? */
-function tri(){ if(!queue.length){return fini('Super&nbsp;! Ton oreille reconnaît le son è.')}
+function tri(){ if(!queue.length){return fini('Super&nbsp;! Ton oreille reconnaît le son ai.')}
   cur=queue[0]; const isAI=AI.some(w=>w.k===cur.k);
-  B.innerHTML='<p class="cons">Écoute bien. Est-ce que tu entends <b>è</b>&nbsp;?</p>'+
+  B.innerHTML='<p class="cons">Écoute bien. Est-ce que tu entends <b>ai</b>&nbsp;?</p>'+
     '<img class="ph" src="img/'+cur.k+'_n.jpg" alt="">'+
-    '<div class="ear"><button class="yes" onclick="triRep(true,'+isAI+')"><em>👂</em> J\'entends è</button>'+
+    '<div class="ear"><button class="yes" onclick="triRep(true,'+isAI+')"><em>👂</em> J\'entends ai</button>'+
     '<button class="no" onclick="triRep(false,'+isAI+')"><em>🚫</em> Je n\'entends pas</button></div>'+
     '<div class="fb" id="fb"></div>';
   say(cur.k);
@@ -173,15 +173,15 @@ function tri(){ if(!queue.length){return fini('Super&nbsp;! Ton oreille reconna�
 function triRep(rep,isAI){ const fb=document.getElementById('fb');
   if(rep===isAI){ fb.className='fb ok'; fb.textContent='Oui, bravo !'; score++; stars();
     say('p_bravo',()=>{queue.shift();tri()}); }
-  else{ fb.className='fb ko'; fb.textContent= isAI? 'Écoute encore : '+cur.t : 'Non, dans '+cur.t+' il n\'y a pas è.';
+  else{ fb.className='fb ko'; fb.textContent= isAI? 'Écoute encore : '+cur.t : 'Non, dans '+cur.t+' il n\'y a pas le son ai.';
     say('p_presque',()=>say(cur.k)); }
 }
 
 /* 3 — Trouve le mot */
-function trouve(){ if(!queue.length){return fini('Bravo&nbsp;! Tu trouves les mots avec le son è.')}
+function trouve(){ if(!queue.length){return fini('Bravo&nbsp;! Tu trouves les mots avec le son ai.')}
   cur=queue[0]; const autres=mix(NON).slice(0,2);
   const trio=mix([cur].concat(autres));
-  B.innerHTML='<p class="cons">Montre le mot où tu entends le son <b>è</b>.</p><div class="pick" id="pk"></div>'+
+  B.innerHTML='<p class="cons">Montre le mot où tu entends le son <b>ai</b>.</p><div class="pick" id="pk"></div>'+
     '<div class="fb" id="fb"></div>';
   const pk=document.getElementById('pk');
   trio.forEach(w=>{ const d=document.createElement('div'); d.className='c';
@@ -197,7 +197,7 @@ function trouve(){ if(!queue.length){return fini('Bravo&nbsp;! Tu trouves les mo
 /* 4 — Le mot à trous */
 function trous(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais écrire le son ai.')}
   cur=queue[0]; const t=cur.t, i=cur.c;
-  B.innerHTML='<p class="cons">Quelles lettres font le son <b>è</b> dans ce mot&nbsp;?</p>'+
+  B.innerHTML='<p class="cons">Quelles lettres font le son <b>ai</b> dans ce mot&nbsp;?</p>'+
     '<img class="ph" src="img/'+cur.k+'_n.jpg" alt="" style="max-width:420px">'+
     '<div class="word">'+t.slice(0,i)+'<span class="gap" id="gp"></span>'+t.slice(i+2)+'</div>'+
     '<div class="tiles" id="tl"></div><div class="fb" id="fb"></div>';
