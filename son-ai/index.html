@@ -74,6 +74,7 @@ h2{font-size:25px;margin:26px 0 12px}
 .cons{font-family:Andika;font-size:20px;color:var(--muted);margin-bottom:16px}
 .word{font-size:46px;font-weight:700;letter-spacing:1px;margin:10px 0}
 video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 auto;background:#000}
+.btns.top{margin:10px 0 2px}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .btn{background:var(--mint);color:#fff;border:none;border-radius:999px;padding:14px 26px;font:inherit;font-size:19px;font-weight:600;cursor:pointer;box-shadow:0 8px 18px rgba(29,181,132,.3)}
 .btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
@@ -148,8 +149,11 @@ const B=document.getElementById('board'), P=document.getElementById('play'),
 let score=0, queue=[], cur=null, audio=null, intro=true;
 
 function mix(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
-function say(f,after){ if(audio){audio.pause()} audio=new Audio('snd/'+f+'.mp3'); audio.onended=after||null;
-  audio.play().catch(()=>{ if(after)after() }); }
+function say(f,after){ if(audio){audio.pause(); if(audio._t)clearTimeout(audio._t)} audio=new Audio('snd/'+f+'.mp3');
+  const a=audio; let done=false; const go=()=>{ if(done)return; done=true; if(a._t)clearTimeout(a._t); if(after)after() };
+  a.onended=go; a.onerror=go;
+  a.onloadedmetadata=()=>{ if(after&&isFinite(a.duration)) a._t=setTimeout(go,(a.duration+0.4)*1000) };
+  a.play().catch(()=>{ if(after) a._t=setTimeout(go,1200) }); }
 function stars(){ S.textContent='⭐'.repeat(score) }
 function quit(){ if(audio)audio.pause(); P.classList.remove('on'); B.innerHTML=''; }
 function write(w){ // mot avec "ai" en arc-en-ciel
@@ -170,12 +174,12 @@ function fini(txt){ B.innerHTML='<p class="cons">'+txt+'</p><img class="lila" sr
 function rep(){ if(!queue.length){return fini('Bravo ! Tu connais les quatre mots du son ai.')}
   cur=queue[0];
   B.innerHTML='<p class="cons">Regarde, écoute, puis répète&nbsp;!</p>'+
-    '<video id="v" src="vid/'+cur.k+'.mp4" playsinline muted autoplay></video>'+
+    '<div class="btns top"><button class="btn sec" onclick="say(\'p_regarde\')">🔊 La consigne</button></div>'+
+    '<video id="v" src="vid/'+cur.k+'.mp4" playsinline muted></video>'+
     '<div class="word">'+write(cur)+'</div>'+
-    '<div class="btns"><button class="btn sec" onclick="say(\'p_regarde\')">🔊 La consigne</button>'+
-    '<button class="btn sec" onclick="encore()">Encore</button>'+
+    '<div class="btns"><button class="btn sec" onclick="encore()">Encore</button>'+
     '<button class="btn" onclick="queue.shift();score++;stars();rep()">Suivant</button></div>';
-  if(intro){intro=false; say('p_regarde',()=>say('c_'+cur.k));} else say('c_'+cur.k);
+  if(intro){intro=false; say('p_regarde',()=>setTimeout(encore,350));} else encore();
 }
 function encore(){ const v=document.getElementById('v'); if(v){v.pause();v.currentTime=0;v.play().catch(()=>{})} say('c_'+cur.k); }
 
