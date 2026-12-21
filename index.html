@@ -87,6 +87,22 @@ footer{text-align:center;color:#A3AABA;font-size:15px;margin:26px 0 10px}
 .contact button{display:inline-flex;align-items:center;gap:10px;background:var(--mint,#1DB584);color:#fff;border:none;border-radius:999px;padding:12px 24px;font:inherit;font-size:19px;font-weight:600;cursor:pointer;box-shadow:0 8px 20px rgba(29,181,132,.3)}
 @media (max-width:600px){.contact{flex-direction:column;text-align:center}}
 .season{font-family:Andika;color:var(--muted);font-size:18px;margin:-6px 0 14px}
+.seasons{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.S{display:flex;align-items:center;gap:18px;text-decoration:none;color:#fff;border-radius:36px;padding:18px;background:linear-gradient(150deg,var(--c1),var(--c2));box-shadow:0 14px 0 var(--c3),0 22px 34px rgba(31,42,68,.16);transition:transform .18s,box-shadow .18s;position:relative;overflow:hidden}
+.S::after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.16);right:-60px;top:-60px}
+.S:hover{transform:translateY(-6px) rotate(-.6deg)}
+.S:active{transform:translateY(8px);box-shadow:0 6px 0 var(--c3),0 10px 18px rgba(31,42,68,.16)}
+.S .mini{width:148px;aspect-ratio:1;border-radius:26px;overflow:hidden;flex:none;box-shadow:0 0 0 4px rgba(255,255,255,.75);background:rgba(255,255,255,.75)}
+.S .mini.four{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.S .mini img{width:100%;height:100%;object-fit:cover}
+.S .txt{position:relative;z-index:1}
+.S small{display:inline-block;background:rgba(255,255,255,.26);border-radius:999px;padding:5px 14px;font-size:16px;font-weight:600}
+.S b{display:block;font-size:clamp(28px,3.6vw,40px);font-weight:700;line-height:1.1;margin:8px 0 4px;text-shadow:0 4px 0 rgba(0,0,0,.1)}
+.S p{font-family:Andika;font-size:17px;line-height:1.35;opacity:.95}
+.S .txt i.rbt{font-style:normal;font-weight:700;background:#fff;color:#4C1D95;border-radius:8px;padding:0 7px}
+.S span{display:inline-block;margin-top:12px;font-size:19px;font-weight:600;background:rgba(255,255,255,.24);border-radius:999px;padding:8px 20px}
+@media (max-width:820px){.seasons{grid-template-columns:1fr}}
+@media (max-width:420px){.S{flex-direction:column;text-align:center}}
 .L.rb b{background:linear-gradient(135deg,#F43F5E 0%,#F59E0B 25%,#10B981 50%,#3B82F6 75%,#8B5CF6 100%)}
 .L.rb b i{color:#fff;opacity:.92}
 </style>
@@ -103,80 +119,18 @@ footer{text-align:center;color:#A3AABA;font-size:15px;margin:26px 0 10px}
     </div>
   </section>
 
-  <h2>Saison 1 &mdash; l'alphabet</h2>
-  <p class="season">Une lettre à la fois, de A à Z, avec ses jeux et sa vidéo.</p>
-  <div class="letters">
-    <a class="L" href="a/" style="--c1:#FFA05C;--c2:#FF7A2F;--c3:#D9561A">
-      <b>A<i>a</i></b><div class="pic"><img src="a/img/abeille_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L" href="b/" style="--c1:#7DB2FF;--c2:#4F8DF7;--c3:#2F6BD4">
-      <b>B<i>b</i></b><div class="pic"><img src="b/img/bison_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L" href="c/" style="--c1:#C9A6FF;--c2:#A77BFF;--c3:#7E52DB">
-      <b>C<i>c</i></b><div class="pic"><img src="c/img/castor_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L" href="d/" style="--c1:#4FD6A5;--c2:#1DB584;--c3:#11916A">
-      <b>D<i>d</i></b><div class="pic"><img src="d/img/dinosaure_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L R" href="revision-a-d/" style="--c1:#FFD166;--c2:#F4A100;--c3:#C27C00">
-      <b>A→D</b><div class="pic"><img src="a/img/abeille_n.jpg" alt=""><img src="b/img/bison_n.jpg" alt=""><img src="c/img/castor_n.jpg" alt=""><img src="d/img/dromadaire_n.jpg" alt=""></div><span>Je révise !</span></a>
-    <a class="L" href="e/" style="--c1:#C08BE0;--c2:#9250AF;--c3:#6E3A8A">
-      <b>E<i>e</i></b><div class="pic"><img src="e/img/ecureuil_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L" href="f/" style="--c1:#B8BEC9;--c2:#8A93A3;--c3:#6B7280">
-      <b>F<i>f</i></b><div class="pic"><img src="f/img/fennec_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L" href="g/" style="--c1:#FF8AC4;--c2:#E91E8C;--c3:#B0136A">
-      <b>G<i>g</i></b><div class="pic"><img src="g/img/gorille_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L" href="h/" style="--c1:#7FE3D6;--c2:#14B8A6;--c3:#0E8C80">
-      <b>H<i>h</i></b><div class="pic"><img src="h/img/herisson_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L R" href="revision-e-h/" style="--c1:#FFD166;--c2:#F4A100;--c3:#C27C00">
-      <b>E→H</b><div class="pic"><img src="e/img/elan_n.jpg" alt=""><img src="f/img/flamant_n.jpg" alt=""><img src="g/img/gorille_n.jpg" alt=""><img src="h/img/hibou_n.jpg" alt=""></div><span>Je révise !</span></a>
-    <a class="L" href="i/" style="--c1:#F2D08A;--c2:#C9972B;--c3:#96690C">
-      <b>I<i>i</i></b><div class="pic"><img src="i/img/iguane_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L" href="j/" style="--c1:#FCD34D;--c2:#F59E0B;--c3:#B45309">
-      <b>J<i>j</i></b><div class="pic"><img src="j/img/jaguar_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L" href="k/" style="--c1:#E2B48C;--c2:#92400E;--c3:#5C2A08">
-      <b>K<i>k</i></b><div class="pic"><img src="k/img/koala_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L" href="l/" style="--c1:#BEF264;--c2:#65A30D;--c3:#3F6212">
-      <b>L<i>l</i></b><div class="pic"><img src="l/img/lama_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L R" href="revision-i-l/" style="--c1:#FFD166;--c2:#F4A100;--c3:#C27C00">
-      <b>I→L</b><div class="pic"><img src="i/img/iguane_n.jpg" alt=""><img src="j/img/jaguar_n.jpg" alt=""><img src="k/img/koala_n.jpg" alt=""><img src="l/img/lama_n.jpg" alt=""></div><span>Je révise !</span></a>
-    <a class="L" href="m/" style="--c1:#F472B6;--c2:#DB2777;--c3:#9D174D">
-      <b>M<i>m</i></b><div class="pic"><img src="m/img/mouton_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L" href="n/" style="--c1:#7DD3FC;--c2:#0284C7;--c3:#075985">
-      <b>N<i>n</i></b><div class="pic"><img src="n/img/narval_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L" href="o/" style="--c1:#67E8F9;--c2:#0891B2;--c3:#155E75">
-      <b>O<i>o</i></b><div class="pic"><img src="o/img/otarie_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L" href="p/" style="--c1:#E879F9;--c2:#86198F;--c3:#581C64">
-      <b>P<i>p</i></b><div class="pic"><img src="p/img/panda_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L R" href="revision-m-p/" style="--c1:#FFD166;--c2:#F4A100;--c3:#C27C00">
-      <b>M→P</b><div class="pic"><img src="m/img/mouton_n.jpg" alt=""><img src="n/img/narval_n.jpg" alt=""><img src="o/img/otarie_n.jpg" alt=""><img src="p/img/panda_n.jpg" alt=""></div><span>Je révise !</span></a>
-    <a class="L" href="q/" style="--c1:#D7DCE3;--c2:#9AA4B2;--c3:#5F6875">
-      <b>Q<i>q</i></b><div class="pic"><img src="q/img/quetzal_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L" href="r/" style="--c1:#E8C9A0;--c2:#C68642;--c3:#8A5A24">
-      <b>R<i>r</i></b><div class="pic"><img src="r/img/renard_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L" href="s/" style="--c1:#86D9A3;--c2:#166534;--c3:#0C3D1F">
-      <b>S<i>s</i></b><div class="pic"><img src="s/img/singe_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L" href="t/" style="--c1:#93C5FD;--c2:#2563EB;--c3:#1E3A8A">
-      <b>T<i>t</i></b><div class="pic"><img src="t/img/tortue_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L R" href="revision-q-t/" style="--c1:#FFD166;--c2:#F4A100;--c3:#C27C00">
-      <b>Q→T</b><div class="pic"><img src="q/img/quetzal_n.jpg" alt=""><img src="r/img/renard_n.jpg" alt=""><img src="s/img/singe_n.jpg" alt=""><img src="t/img/tortue_n.jpg" alt=""></div><span>Je révise !</span></a>
-    <a class="L" href="u/" style="--c1:#BBF7D0;--c2:#22C55E;--c3:#15803D">
-      <b>U<i>u</i></b><div class="pic"><img src="u/img/urubu_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L" href="v/" style="--c1:#DDD6FE;--c2:#8B5CF6;--c3:#5B21B6">
-      <b>V<i>v</i></b><div class="pic"><img src="v/img/vautour_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L" href="w/" style="--c1:#BFDBFE;--c2:#1E3A8A;--c3:#0F1F4D">
-      <b>W<i>w</i></b><div class="pic"><img src="w/img/wallaby_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L" href="x/" style="--c1:#E7C9A9;--c2:#92400E;--c3:#5C2706">
-      <b>X<i>x</i></b><div class="pic"><img src="x/img/xerus_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L" href="y/" style="--c1:#F0ABFC;--c2:#C026D3;--c3:#7A1289">
-      <b>Y<i>y</i></b><div class="pic"><img src="y/img/yak_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L" href="z/" style="--c1:#CBD5E1;--c2:#374151;--c3:#1F2937">
-      <b>Z<i>z</i></b><div class="pic"><img src="z/img/zebre_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L R" href="revision-u-z/" style="--c1:#FFD166;--c2:#F4A100;--c3:#C27C00">
-      <b>U→Z</b><div class="pic"><img src="u/img/urubu_n.jpg" alt=""><img src="v/img/vautour_n.jpg" alt=""><img src="x/img/xerus_n.jpg" alt=""><img src="z/img/zebre_n.jpg" alt=""></div><span>Je révise !</span></a>
-  </div>
-
-  <h2>Saison 2 &mdash; les sons</h2>
-  <p class="season">Deux lettres qui se mettent ensemble et font un nouveau son.</p>
-  <div class="letters">
-    <a class="L rb" href="son-ai/" style="--c1:#FBCFE8;--c2:#8B5CF6;--c3:#4C1D95">
-      <b>ai<i>è</i></b><div class="pic"><img src="son-ai/img/aigle_n.jpg" alt=""></div><span>On joue !</span></a>
+  <h2>Par où on commence&nbsp;?</h2>
+  <div class="seasons">
+    <a class="S" href="alphabet/" style="--c1:#FFD166;--c2:#F4A100;--c3:#C27C00">
+      <div class="mini four"><img src="a/img/abeille_n.jpg" alt=""><img src="l/img/lama_n.jpg" alt=""><img src="p/img/panda_n.jpg" alt=""><img src="z/img/zebre_n.jpg" alt=""></div>
+      <div class="txt"><small>Saison 1</small><b>L'alphabet</b>
+        <p>Les 26 lettres, de A à Z, avec leurs jeux et leurs vidéos.</p>
+        <span>On y va&nbsp;!</span></div></a>
+    <a class="S" href="sons/" style="--c1:#C4B5FD;--c2:#8B5CF6;--c3:#4C1D95">
+      <div class="mini"><img src="son-ai/img/aigle_n.jpg" alt=""></div>
+      <div class="txt"><small>Saison 2</small><b>Les sons</b>
+        <p>Plusieurs lettres ensemble font un nouveau son, comme <i class="rbt">ai</i>.</p>
+        <span>On y va&nbsp;!</span></div></a>
   </div>
 
   <h2>Les vidéos de Lila</h2>
