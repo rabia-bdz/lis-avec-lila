@@ -185,6 +185,7 @@ function tri(){ if(!queue.length){return fini('Super&nbsp;! Ton oreille reconna�
     '<img class="ph" src="img/'+cur.k+'_n.jpg" alt="">'+
     '<div class="ear"><button class="yes" onclick="triRep(true,'+isAI+')"><em>👂</em> J\'entends ai</button>'+
     '<button class="no" onclick="triRep(false,'+isAI+')"><em>🚫</em> Je n\'entends pas</button></div>'+
+    '<div class="btns"><button class="btn sec" onclick="say(cur.k)">🔊 Réécouter le mot</button></div>'+
     '<div class="fb" id="fb"></div>';
   say(cur.k);
 }
