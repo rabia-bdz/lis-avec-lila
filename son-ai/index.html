@@ -201,7 +201,7 @@ function trouve(){ if(!queue.length){return fini('Bravo&nbsp;! Tu trouves les mo
   cur=queue[0]; const autres=mix(NON).slice(0,2);
   const trio=mix([cur].concat(autres));
   B.innerHTML='<p class="cons">Dis les mots de ces images, puis appuie là où tu entends le son <b>ai</b>.</p><div class="pick" id="pk"></div>'+
-    '<div class="btns"><button class="btn sec" onclick="say(\'p_montre\')">🔊 La consigne</button></div>'+
+    '<div class="btns"><button class="btn sec" onclick="say(\'p_dismots\')">🔊 La consigne</button></div>'+
     '<div class="fb" id="fb"></div>';
   const pk=document.getElementById('pk');
   trio.forEach(w=>{ const d=document.createElement('div'); d.className='c';
@@ -211,7 +211,7 @@ function trouve(){ if(!queue.length){return fini('Bravo&nbsp;! Tu trouves les mo
         say(cur.k,()=>say('p_bravo',()=>{queue.shift();trouve()})); }
       else{ d.classList.add('no'); fb.className='fb ko'; fb.textContent='Écoute encore…'; say(w.k); } };
     pk.appendChild(d); });
-  if(intro){intro=false; say('p_montre');}
+  if(intro){intro=false; say('p_dismots');}
 }
 
 /* 4 — Le mot à trous */
@@ -221,7 +221,7 @@ function trous(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais écrire le
     '<img class="ph" src="img/'+cur.k+'_n.jpg" alt="" style="max-width:420px">'+
     '<div class="word">'+t.slice(0,i)+'<span class="gap" id="gp"></span>'+t.slice(i+2)+'</div>'+
     '<div class="tiles" id="tl"></div>'+
-    '<div class="btns"><button class="btn sec" onclick="say(\'p_atoi\')">🔊 La consigne</button></div>'+
+    '<div class="btns"><button class="btn sec" onclick="say(\'p_boitemot\')">🔊 La consigne</button></div>'+
     '<div class="fb" id="fb"></div>';
   const tl=document.getElementById('tl');
   mix([['ai',true],['a',false],['o',false]]).forEach(([lab,ok])=>{
@@ -235,7 +235,7 @@ function trous(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais écrire le
         say(cur.k,()=>say('p_bravo',()=>{queue.shift();trous()})); }
       else{ b.style.opacity=.4; fb.className='fb ko'; fb.textContent='Non, ce n\'est pas ça.'; say('p_paspareil'); } };
     tl.appendChild(b); });
-  if(intro){intro=false; say('p_atoi');}
+  if(intro){intro=false; say('p_boitemot');}
 }
 
 /* 5 — Le son qui passe : 12 sons, 6 ai, 3 a, 3 i */
@@ -257,7 +257,7 @@ function passe(){ if(!queue.length){return fini('Bravo&nbsp;! Tu as attrapé les
       fb.className='fb ok'; fb.textContent='Oui, c\'est '+lab[cur]+'\u00a0!'; score++; stars();
       say('p_bravo',()=>{queue.shift(); passe()}); }
     else{ b.classList.add('bad'); b.disabled=true; fb.className='fb ko'; fb.textContent='Non, écoute encore.'; say('p_paspareil'); } }; });
-  setTimeout(()=>say('x_'+cur),420);
+  if(intro){intro=false; say('p_attrape',()=>say('x_'+cur));} else setTimeout(()=>say('x_'+cur),420);
 }
 </script>
 <script data-goatcounter="https://lisaveclila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
