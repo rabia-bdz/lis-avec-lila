@@ -36,6 +36,12 @@ a{color:inherit}
 .hero p{font-family:Andika;color:var(--muted);font-size:18px;line-height:1.45;max-width:560px}
 .rb{background:var(--rb);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
 h2{font-size:25px;margin:26px 0 12px}
+.vcard{display:flex;align-items:center;gap:16px;background:#fff;border-radius:24px;padding:14px;box-shadow:var(--shadow);text-decoration:none;max-width:520px}
+.vcard .th{position:relative;width:168px;flex:none;border-radius:16px;overflow:hidden;line-height:0}
+.vcard .th img{width:100%;display:block}
+.vcard .pl{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:34px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.vcard b{display:block;font-size:19px}
+.vcard .s{font-family:Andika;color:var(--muted);font-size:15px}
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .g{background:#fff;border:none;border-radius:24px;padding:20px;text-align:left;font:inherit;cursor:pointer;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center}
 .g:active{transform:scale(.98)}
@@ -91,6 +97,12 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
       <p>Le <b>a</b> et le <b>i</b> se mettent ensemble, et ils font un seul son : <b>è</b> ! Comme dans l'<b>ai</b>gle, l'<b>ai</b>le, la r<b>ai</b>e et la l<b>ai</b>ne.</p>
     </div>
   </section>
+
+  <h2>La vidéo</h2>
+  <a class="vcard" href="https://youtu.be/lpeorBkiAO8" target="_blank" rel="noopener">
+    <div class="th"><img src="img/aigle.jpg" alt=""><span class="pl">▶</span></div>
+    <div><b>La leçon du son ai</b><span class="s">Avec Inès, Sarah et Adem</span></div>
+  </a>
 
   <h2>On joue avec le son ai ?</h2>
   <div class="games">
