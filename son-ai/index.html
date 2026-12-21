@@ -129,7 +129,7 @@ const NON=[{k:'koala',t:'koala'},{k:'lama',t:'lama'},{k:'panda',t:'panda'},{k:'t
            {k:'mouton',t:'mouton'},{k:'souris',t:'souris'},{k:'vache',t:'vache'},{k:'puma',t:'puma'}];
 const B=document.getElementById('board'), P=document.getElementById('play'),
       T=document.getElementById('ttl'), S=document.getElementById('stars');
-let score=0, queue=[], cur=null, audio=null;
+let score=0, queue=[], cur=null, audio=null, intro=true;
 
 function mix(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function say(f,after){ if(audio){audio.pause()} audio=new Audio('snd/'+f+'.mp3'); audio.onended=after||null;
@@ -139,7 +139,7 @@ function quit(){ if(audio)audio.pause(); P.classList.remove('on'); B.innerHTML='
 function write(w){ // mot avec "ai" en arc-en-ciel
   const i=w.c, t=w.t; return t.slice(0,i)+'<span class="rb">ai</span>'+t.slice(i+2); }
 
-function start(g){ score=0; stars(); P.classList.add('on'); window.scrollTo(0,0);
+function start(g){ score=0; intro=true; stars(); P.classList.add('on'); window.scrollTo(0,0);
   if(g==='rep'){T.textContent='Écoute et répète'; queue=AI.slice(); rep()}
   if(g==='tri'){T.textContent="J'entends ai ?"; queue=mix(mix(AI).slice(0,4).concat(mix(NON).slice(0,4))); tri()}
   if(g==='trouve'){T.textContent='Trouve le mot'; queue=mix(AI).slice(0,4); trouve()}
@@ -191,7 +191,7 @@ function trouve(){ if(!queue.length){return fini('Bravo&nbsp;! Tu trouves les mo
         say(cur.k,()=>say('p_bravo',()=>{queue.shift();trouve()})); }
       else{ d.classList.add('no'); fb.className='fb ko'; fb.textContent='Écoute encore…'; say(w.k); } };
     pk.appendChild(d); });
-  say('p_montre');
+  if(intro){intro=false; say('p_montre');}
 }
 
 /* 4 — Le mot à trous */
@@ -205,13 +205,15 @@ function trous(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais écrire le
   mix([['ai',true],['a',false],['o',false]]).forEach(([lab,ok])=>{
     const b=document.createElement('button'); b.className='tile'; b.textContent=lab;
     b.onclick=()=>{ const fb=document.getElementById('fb');
-      if(ok){ const g=document.getElementById('gp'); const s=document.createElement('span');
+      if(ok){ const g=document.getElementById('gp'); if(!g) return;
+        [...tl.querySelectorAll('.tile')].forEach(x=>x.disabled=true);
+        const s=document.createElement('span');
         s.className='rb'; s.textContent='ai'; g.replaceWith(s);
         fb.className='fb ok'; fb.textContent=t; score++; stars();
         say(cur.k,()=>say('p_bravo',()=>{queue.shift();trous()})); }
       else{ b.style.opacity=.4; fb.className='fb ko'; fb.textContent='Non, ce n\'est pas ça.'; say('p_paspareil'); } };
     tl.appendChild(b); });
-  say('p_choisis');
+  if(intro){intro=false; say('p_atoi');}
 }
 </script>
 <script data-goatcounter="https://lisaveclila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
