@@ -48,7 +48,22 @@ h2{font-size:25px;margin:26px 0 12px}
 .g .n{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:26px}
 .g b{display:block;font-size:19px;margin-bottom:2px}
 .g span{font-family:Andika;color:var(--muted);font-size:15px;line-height:1.3}
-.g1 .n{background:#DCFCE7}.g2 .n{background:#DBEAFE}.g3 .n{background:#FEF3C7}.g4 .n{background:#F3E8FF}
+.g1 .n{background:#DCFCE7}.g2 .n{background:#DBEAFE}.g3 .n{background:#FEF3C7}.g4 .n{background:#F3E8FF}.g5 .n{background:#FFE4E6}
+
+/* jeu 5 — le son qui passe */
+.band{position:relative;overflow:hidden;width:100%;max-width:760px;margin:10px auto 0;border-radius:28px;background:#fff;box-shadow:var(--shadow);padding:18px 0}
+.band::before,.band::after{content:"";position:absolute;top:0;bottom:0;width:46px;z-index:2;pointer-events:none}
+.band::before{left:0;background:linear-gradient(90deg,#fff,rgba(255,255,255,0))}
+.band::after{right:0;background:linear-gradient(270deg,#fff,rgba(255,255,255,0))}
+.run{display:flex;gap:26px;width:max-content;animation:run 17s linear infinite}
+.run.stop{animation-play-state:paused}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ltr{flex:none;min-width:116px;height:116px;display:grid;place-items:center;border:none;border-radius:28px;font-family:Andika;font-weight:700;font-size:58px;line-height:1;color:#fff;cursor:pointer;background:linear-gradient(150deg,#A5B4FC,#6366F1);box-shadow:0 8px 0 #3730A3}
+.ltr.v{background:linear-gradient(150deg,#FBCFE8,#8B5CF6);box-shadow:0 8px 0 #4C1D95}
+.ltr:active{transform:translateY(5px);box-shadow:0 3px 0 #3730A3}
+.ltr.bad{opacity:.35}
+.ltr.good{background:linear-gradient(150deg,#86EFAC,#16A34A);box-shadow:0 8px 0 #14532D}
+.again{margin-top:16px}
 #play{display:none;position:fixed;inset:0;background:#F7F8FC;z-index:30;overflow-y:auto;padding:16px}
 #play.on{display:block}
 .pbar{display:flex;align-items:center;gap:12px;max-width:900px;margin:0 auto 14px}
@@ -110,6 +125,7 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
     <button class="g g2" onclick="start('tri')"><div class="n">👂</div><div><b>J'entends ai ?</b><span>Oui ou non, à toi de dire</span></div></button>
     <button class="g g3" onclick="start('trouve')"><div class="n">🔎</div><div><b>Trouve le mot</b><span>Un seul a le son ai</span></div></button>
     <button class="g g4" onclick="start('trous')"><div class="n">✏️</div><div><b>Le mot à trous</b><span>Pose les lettres ai</span></div></button>
+    <button class="g g5" onclick="start('passe')"><div class="n">🎯</div><div><b>Le son qui passe</b><span>Attrape la bonne lettre</span></div></button>
   </div>
 </div>
 
@@ -144,8 +160,9 @@ function start(g){ score=0; intro=true; stars(); P.classList.add('on'); window.s
   if(g==='tri'){T.textContent="J'entends ai ?"; queue=mix(mix(AI).slice(0,4).concat(mix(NON).slice(0,4))); tri()}
   if(g==='trouve'){T.textContent='Trouve le mot'; queue=mix(AI).slice(0,4); trouve()}
   if(g==='trous'){T.textContent='Le mot à trous'; queue=mix(AI); trous()}
+  if(g==='passe'){T.textContent='Le son qui passe'; queue=mix(['ai','ai','ai','ai','ai','ai','a','a','a','i','i','i']); passe()}
 }
-function fini(txt){ B.innerHTML='<p class="cons">'+txt+'</p><img class="lila" src="img/lila_bravo.jpg" alt="">'+
+function fini(txt){ B.innerHTML='<p class="cons">'+txt+'</p><img class="lila" src="../a/img/ines_bravo.jpg" alt="">'+
   '<div class="btns"><button class="btn" onclick="quit()">Retour aux jeux</button></div>';
   say('p_bravo'); }
 
@@ -214,6 +231,28 @@ function trous(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais écrire le
       else{ b.style.opacity=.4; fb.className='fb ko'; fb.textContent='Non, ce n\'est pas ça.'; say('p_paspareil'); } };
     tl.appendChild(b); });
   if(intro){intro=false; say('p_atoi');}
+}
+
+/* 5 — Le son qui passe : 12 sons, 6 ai, 3 a, 3 i */
+function passe(){ if(!queue.length){return fini('Bravo&nbsp;! Tu as attrapé les douze sons.')}
+  cur=queue[0];
+  const maj=Math.random()<.5;
+  const lab={ai:maj?'AI':'ai', a:maj?'A':'a', i:maj?'I':'i'};
+  const ordre=mix(['ai','a','i']);
+  const une=o=>o.map(k=>'<button class="ltr'+(k==='ai'?' v':'')+'" data-k="'+k+'">'+lab[k]+'</button>').join('');
+  B.innerHTML='<p class="cons">Écoute le son, puis attrape la bonne lettre&nbsp;!</p>'+
+    '<div class="band"><div class="run" id="rn">'+une(ordre)+une(ordre)+'</div></div>'+
+    '<div class="btns again"><button class="btn sec" onclick="say(\'x_\'+cur)">Réécouter</button></div>'+
+    '<div class="fb" id="fb"></div>';
+  const rn=document.getElementById('rn');
+  rn.querySelectorAll('.ltr').forEach(b=>{ b.onclick=()=>{
+    const fb=document.getElementById('fb');
+    if(b.dataset.k===cur){ rn.classList.add('stop');
+      rn.querySelectorAll('.ltr').forEach(x=>{x.disabled=true; if(x.dataset.k===cur)x.classList.add('good'); else x.classList.add('bad')});
+      fb.className='fb ok'; fb.textContent='Oui, c\'est '+lab[cur]+'\u00a0!'; score++; stars();
+      say('p_bravo',()=>{queue.shift(); passe()}); }
+    else{ b.classList.add('bad'); b.disabled=true; fb.className='fb ko'; fb.textContent='Non, écoute encore.'; say('p_paspareil'); } }; });
+  setTimeout(()=>say('x_'+cur),420);
 }
 </script>
 <script data-goatcounter="https://lisaveclila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

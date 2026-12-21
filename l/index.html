@@ -256,7 +256,7 @@ function setLevel(n){level=n;$('l1').classList.toggle('on',n===1);$('l2').classL
 $('l1').onclick=()=>setLevel(1);$('l2').onclick=()=>setLevel(2);
 
 function finish(again){reset();ding();confetti();star(3);
-  $('main').innerHTML=`<div class="panel end"><img src="img/lila_bravo.jpg" alt=""><div><h2>Bravo !</h2><p>Tu as tout trouvé. C'est super !</p>
+  $('main').innerHTML=`<div class="panel end"><img src="../a/img/ines_bravo.jpg" alt=""><div><h2>Bravo !</h2><p>Tu as tout trouvé. C'est super !</p>
    <div class="row"><button class="btn b-primary" id="again">${I.replay} Rejouer</button><button class="btn b-sky" id="back">${I.home} Autre jeu</button></div></div></div>`;
   $('again').onclick=again;$('back').onclick=menu;
   lila('Bravo ! Tu as tout trouvé ! C\'est super !','happy');seq([P('fini')]);
