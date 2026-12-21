@@ -172,9 +172,10 @@ function rep(){ if(!queue.length){return fini('Bravo ! Tu connais les quatre mot
   B.innerHTML='<p class="cons">Regarde, écoute, puis répète&nbsp;!</p>'+
     '<video id="v" src="vid/'+cur.k+'.mp4" playsinline muted autoplay></video>'+
     '<div class="word">'+write(cur)+'</div>'+
-    '<div class="btns"><button class="btn sec" onclick="encore()">Encore</button>'+
+    '<div class="btns"><button class="btn sec" onclick="say(\'p_regarde\')">🔊 La consigne</button>'+
+    '<button class="btn sec" onclick="encore()">Encore</button>'+
     '<button class="btn" onclick="queue.shift();score++;stars();rep()">Suivant</button></div>';
-  say('c_'+cur.k);
+  if(intro){intro=false; say('p_regarde',()=>say('c_'+cur.k));} else say('c_'+cur.k);
 }
 function encore(){ const v=document.getElementById('v'); if(v){v.pause();v.currentTime=0;v.play().catch(()=>{})} say('c_'+cur.k); }
 
@@ -185,9 +186,10 @@ function tri(){ if(!queue.length){return fini('Super&nbsp;! Ton oreille reconna�
     '<img class="ph" src="img/'+cur.k+'_n.jpg" alt="">'+
     '<div class="ear"><button class="yes" onclick="triRep(true,'+isAI+')"><em>👂</em> J\'entends ai</button>'+
     '<button class="no" onclick="triRep(false,'+isAI+')"><em>🚫</em> Je n\'entends pas</button></div>'+
-    '<div class="btns"><button class="btn sec" onclick="say(cur.k)">🔊 Réécouter le mot</button></div>'+
+    '<div class="btns"><button class="btn sec" onclick="say(\'p_entendsai\')">🔊 La consigne</button>'+
+    '<button class="btn sec" onclick="say(cur.k)">🔊 Réécouter le mot</button></div>'+
     '<div class="fb" id="fb"></div>';
-  say(cur.k);
+  if(intro){intro=false; say('p_entendsai',()=>say(cur.k));} else say(cur.k);
 }
 function triRep(rep,isAI){ const fb=document.getElementById('fb');
   if(rep===isAI){ fb.className='fb ok'; fb.textContent='Oui, bravo !'; score++; stars();
