@@ -200,7 +200,8 @@ function triRep(rep,isAI){ const fb=document.getElementById('fb');
 function trouve(){ if(!queue.length){return fini('Bravo&nbsp;! Tu trouves les mots avec le son ai.')}
   cur=queue[0]; const autres=mix(NON).slice(0,2);
   const trio=mix([cur].concat(autres));
-  B.innerHTML='<p class="cons">Montre le mot où tu entends le son <b>ai</b>.</p><div class="pick" id="pk"></div>'+
+  B.innerHTML='<p class="cons">Dis les mots de ces images, puis appuie là où tu entends le son <b>ai</b>.</p><div class="pick" id="pk"></div>'+
+    '<div class="btns"><button class="btn sec" onclick="say(\'p_montre\')">🔊 La consigne</button></div>'+
     '<div class="fb" id="fb"></div>';
   const pk=document.getElementById('pk');
   trio.forEach(w=>{ const d=document.createElement('div'); d.className='c';
