@@ -215,7 +215,7 @@ function trouve(){ if(!queue.length){return fini('Bravo&nbsp;! Tu trouves les mo
     d.onclick=()=>{ const fb=document.getElementById('fb');
       if(w.k===cur.k){ d.classList.add('ok'); fb.className='fb ok'; fb.textContent='Oui ! '+cur.t; score++; stars();
         say(cur.k,()=>say('p_bravo',()=>{queue.shift();trouve()})); }
-      else{ d.classList.add('no'); fb.className='fb ko'; fb.textContent='Écoute encore…'; say(w.k); } };
+      else{ d.classList.add('no'); fb.className='fb ko'; fb.textContent='Cherche encore\u00a0!'; say('p_cherche'); } };
     pk.appendChild(d); });
   if(intro){intro=false; say('p_dismots');}
 }
