@@ -175,9 +175,9 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
 
   <h2>On joue avec a, i, o, u&nbsp;?</h2>
   <div class="games">
-    <button class="g g1" onclick="start('paire')"><div class="n">🔠</div><div><b>Grande lettre, petite lettre</b><span>Trouve la petite lettre</span></div></button>
+    <button class="g g1" onclick="start('paire')"><div class="n">🔠</div><div><b>Grande lettre, petite lettre</b><span>Le même son, en petit</span></div></button>
     <button class="g g2" onclick="start('quelle')"><div class="n">👂</div><div><b>Quelle est cette lettre&nbsp;?</b><span>Écoute, puis montre</span></div></button>
-    <button class="g g3" onclick="start('animal')"><div class="n">🐝</div><div><b>L'animal de la lettre</b><span>Abeille, iguane, otarie, urubu</span></div></button>
+    <button class="g g3" onclick="start('animal')"><div class="n">🐝</div><div><b>L'animal de la lettre</b><span>Tous les mots des leçons</span></div></button>
     <button class="g g5" onclick="start('attrape')"><div class="n">🎯</div><div><b>Attrape tous les a</b><span>Grandes et petites, dans la grille</span></div></button>
     <button class="g g6" onclick="start('memo')"><div class="n">🃏</div><div><b>Le memory</b><span>Retrouve les deux lettres</span></div></button>
   </div>
@@ -197,6 +197,14 @@ const L=[{k:'a',M:'A',an:'abeille',t:'abeille'},
          {k:'i',M:'I',an:'iguane',t:'iguane'},
          {k:'o',M:'O',an:'otarie',t:'otarie'},
          {k:'u',M:'U',an:'urubu',t:'urubu'}];
+// tous les animaux et objets des leçons A, I, O et U
+const MOTS={
+  a:['abeille','agneau','alligator','alouette','ami','ane','araignee','avion'],
+  i:['igloo','iguane','ile','iris'],
+  o:['okapi','opossum','orque','otarie'],
+  u:['univers','uranus','urubu','usine']};
+const NOM={ane:'âne',araignee:'araignée',ile:'île',ratonlaveur:'raton laveur'};
+function nom(m){ return NOM[m]||m }
 const B=document.getElementById('board'), P=document.getElementById('play'),
       T=document.getElementById('ttl'), S=document.getElementById('stars');
 let score=0, queue=[], cur=null, audio=null, intro=true;
@@ -215,7 +223,7 @@ function autres(l,n){ return mix(L.filter(x=>x.k!==l.k)).slice(0,n) }
 function start(g){ score=0; intro=true; stars(); P.classList.add('on'); window.scrollTo(0,0);
   if(g==='paire'){T.textContent='Grande lettre, petite lettre'; queue=mix(L.concat(L)); paire()}
   if(g==='quelle'){T.textContent='Quelle est cette lettre ?'; queue=mix(L.concat(L)); quelle()}
-  if(g==='animal'){T.textContent="L'animal de la lettre"; queue=mix(L); animal()}
+  if(g==='animal'){T.textContent="L'animal de la lettre"; queue=mix(L.concat(L)); animal()}
   if(g==='attrape'){T.textContent='Attrape toutes les lettres'; queue=mix(L); attrape()}
   if(g==='memo'){T.textContent='Le memory'; queue=[]; memo()}
 }
@@ -227,8 +235,8 @@ function fini(txt){ B.innerHTML='<p class="cons">'+txt+'</p><img class="lila" sr
 function paire(){ if(!queue.length){return fini('Bravo&nbsp;! Tu connais les quatre petites lettres.')}
   cur=queue[0];
   const ch=mix([cur].concat(autres(cur,2)));
-  B.innerHTML='<p class="cons">Voici la grande lettre. Montre la <b>petite</b> lettre.</p>'+
-    '<div class="btns top"><button class="btn sec" onclick="say(\'p_grandepetite\')">🔊 La consigne</button></div>'+
+  B.innerHTML='<p class="cons">Montre la <b>petite</b> lettre qui fait le même son que la grande lettre.</p>'+
+    '<div class="btns top"><button class="btn sec" onclick="say(\'p_montre\')">🔊 La consigne</button></div>'+
     '<div class="lcard big">'+cur.M+'</div>'+
     '<div class="lrow">'+ch.map(x=>'<button class="lpick" data-k="'+x.k+'">'+x.k+'</button>').join('')+'</div>'+
     '<div class="fb" id="fb"></div>';
@@ -238,7 +246,7 @@ function paire(){ if(!queue.length){return fini('Bravo&nbsp;! Tu connais les qua
       b.classList.add('good'); fb.className='fb ok'; fb.textContent='Oui\u00a0! '+cur.M+' et '+cur.k+', c\'est la même lettre.';
       score++; stars(); oui(()=>{queue.shift(); paire()}); }
     else{ b.classList.add('bad'); b.disabled=true; fb.className='fb ko'; fb.textContent='Cherche encore\u00a0!'; say('p_cherche'); } }; });
-  if(intro){intro=false; say('p_grandepetite')}
+  if(intro){intro=false; say('p_montre')}
 }
 
 /* 2 — Quelle est cette lettre ? */
@@ -261,27 +269,31 @@ function quelle(){ if(!queue.length){return fini('Bravo&nbsp;! Tu reconnais les 
   else setTimeout(()=>say('v_'+cur.k),350);
 }
 
-/* 3 — L'animal de la lettre */
-function animal(){ if(!queue.length){return fini('Bravo&nbsp;! Tu as retrouvé les quatre animaux.')}
+/* 3 — L'animal de la lettre (tous les mots des leçons A, I, O, U) */
+let vus=[];
+function animal(){ if(!queue.length){ vus=[]; return fini('Bravo&nbsp;! Tu connais les animaux de a, i, o et u.')}
   cur=queue[0];
-  const ch=mix([cur].concat(autres(cur,2)));
-  B.innerHTML='<p class="cons">Quel animal commence par cette lettre&nbsp;?</p>'+
-    '<div class="btns top"><button class="btn sec" onclick="say(\'v_\'+cur.k)">🔊 Réécouter le son</button></div>'+
-    '<div class="pairrow"><div class="lcard big" style="width:min(30vw,150px);height:min(30vw,150px);font-size:min(18vw,96px);margin:0">'+cur.M+'</div>'+
+  // un mot de la lettre, pas encore vu dans cette partie
+  let libres=MOTS[cur.k].filter(m=>vus.indexOf(m)<0);
+  if(!libres.length) libres=MOTS[cur.k];
+  const bon=libres[Math.random()*libres.length|0]; vus.push(bon);
+  const autresL=mix(L.filter(x=>x.k!==cur.k)).slice(0,2);
+  const ch=mix([{m:bon,k:cur.k}].concat(autresL.map(x=>({m:MOTS[x.k][Math.random()*MOTS[x.k].length|0],k:x.k}))));
+  B.innerHTML='<p class="cons">Montre ce qui commence par cette lettre.</p>'+
+    '<div class="btns top"><button class="btn sec" onclick="say(\'v_\'+cur.k)">🔊 Le son de la lettre</button></div>'+
+    '<div class="pairrow"><div class="lcard big" style="width:min(28vw,130px);height:min(28vw,130px);font-size:min(17vw,86px);margin:0">'+cur.M+'</div>'+
     '<span class="arw">·</span>'+
-    '<div class="lcard big" style="width:min(30vw,150px);height:min(30vw,150px);font-size:min(18vw,96px);margin:0">'+cur.k+'</div></div>'+
-    '<div class="anim">'+ch.map(x=>'<button class="acard" data-k="'+x.k+'"><img src="img/'+x.an+'_n.jpg" alt=""></button>').join('')+'</div>'+
+    '<div class="lcard big" style="width:min(28vw,130px);height:min(28vw,130px);font-size:min(17vw,86px);margin:0">'+cur.k+'</div></div>'+
+    '<div class="anim">'+ch.map(x=>'<button class="acard" data-k="'+x.k+'" data-m="'+x.m+'"><img src="img/'+x.m+'_n.jpg" alt=""></button>').join('')+'</div>'+
     '<div class="fb" id="fb"></div>';
   B.querySelectorAll('.acard').forEach(b=>{ b.onclick=()=>{
-    const fb=document.getElementById('fb');
-    const w=L.find(x=>x.k===b.dataset.k);
+    const fb=document.getElementById('fb'); const m=b.dataset.m;
     if(b.dataset.k===cur.k){ B.querySelectorAll('.acard').forEach(x=>x.style.pointerEvents='none');
-      b.classList.add('good'); fb.className='fb ok'; fb.textContent=cur.M+' comme '+cur.t+'\u00a0!';
-      score++; stars(); say(cur.an,()=>oui(()=>{queue.shift(); animal()})); }
-    else{ b.classList.add('bad'); fb.className='fb ko'; fb.textContent='Cherche encore\u00a0!'; say(w.an); } }; });
+      b.classList.add('good'); fb.className='fb ok'; fb.textContent=cur.M+' comme '+nom(m)+'\u00a0!';
+      score++; stars(); say(m,()=>oui(()=>{queue.shift(); animal()})); }
+    else{ b.classList.add('bad'); fb.className='fb ko'; fb.textContent=nom(m)+', c\'est '+L.find(x=>x.k===b.dataset.k).M+'. Cherche encore\u00a0!'; say(m); } }; });
   setTimeout(()=>say('v_'+cur.k),350);
 }
-
 
 /* 5 — Attrape toutes les lettres (grandes et petites) */
 const INTRUS=['b','c','d','e','f','g','h','l','m','n','p','r','s','t','v','z',
