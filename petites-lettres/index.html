@@ -134,7 +134,9 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
 .pairrow{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:10px}
 .arw{font-size:34px;color:var(--muted)}
 .anim{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:16px}
-.acard{border:none;padding:0;background:none;cursor:pointer;width:min(40vw,210px)}
+.anim{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:760px;margin:16px auto 0}
+.acard{border:none;padding:0;background:none;cursor:pointer;width:100%}
+@media (max-width:620px){.anim{grid-template-columns:repeat(2,1fr);gap:10px}}
 .acard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px;box-shadow:var(--shadow);transition:transform .12s}
 .acard:active img{transform:scale(.97)}
 .acard.good img{box-shadow:0 0 0 5px #16A34A,var(--shadow)}
@@ -277,8 +279,10 @@ function animal(){ if(!queue.length){ vus=[]; return fini('Bravo&nbsp;! Tu conna
   let libres=MOTS[cur.k].filter(m=>vus.indexOf(m)<0);
   if(!libres.length) libres=MOTS[cur.k];
   const bon=libres[Math.random()*libres.length|0]; vus.push(bon);
-  const autresL=mix(L.filter(x=>x.k!==cur.k)).slice(0,2);
-  const ch=mix([{m:bon,k:cur.k}].concat(autresL.map(x=>({m:MOTS[x.k][Math.random()*MOTS[x.k].length|0],k:x.k}))));
+  // sept intrus pris dans les autres voyelles, jamais deux fois le même mot
+  const pool=[];
+  L.filter(x=>x.k!==cur.k).forEach(x=>MOTS[x.k].forEach(m=>pool.push({m,k:x.k})));
+  const ch=mix([{m:bon,k:cur.k}].concat(mix(pool).slice(0,7)));
   B.innerHTML='<p class="cons">Montre ce qui commence par cette lettre.</p>'+
     '<div class="btns top"><button class="btn sec" onclick="say(\'v_\'+cur.k)">🔊 Le son de la lettre</button></div>'+
     '<div class="pairrow"><div class="lcard big" style="width:min(28vw,130px);height:min(28vw,130px);font-size:min(17vw,86px);margin:0">'+cur.M+'</div>'+
