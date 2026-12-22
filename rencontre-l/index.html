@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La rencontre des lettres : la, li, lo – jeux gratuits | Lis avec Lila</title>
+<meta name="description" content="Le l rencontre les voyelles : la, li, lo, et le mot Lila. Cinq jeux gratuits pour lire ses premières syllabes, de 3 à 6 ans.">
+<link rel="canonical" href="https://lis-avec-lila.com/rencontre-l/">
+<meta property="og:title" content="La rencontre des lettres : la, li, lo">
+<meta property="og:description" content="Cinq jeux pour lire ses premières syllabes avec le l.">
+<meta property="og:image" content="https://lis-avec-lila.com/rencontre-l/img/miniature.jpg">
+<meta property="og:url" content="https://lis-avec-lila.com/rencontre-l/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+@font-face{font-family:Fredoka;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:Fredoka;src:url(fonts/fredoka-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Andika;src:url(fonts/andika-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Andika;src:url(fonts/andika-latin-700-normal.woff2) format('woff2');font-weight:700}
+:root{--ink:#1F2A44;--muted:#6B7385;--mint:#1DB584;--mint-d:#13976C;--sun:#FFC83D;--line:#E6EAF2;--shadow:0 10px 30px rgba(31,42,68,.08),0 2px 6px rgba(31,42,68,.05);
+--rb:linear-gradient(135deg,#F43F5E 0%,#F59E0B 25%,#10B981 50%,#3B82F6 75%,#8B5CF6 100%)}
+*{box-sizing:border-box;margin:0}
+body{font-family:Fredoka,system-ui,sans-serif;color:var(--ink);background:#F7F8FC;padding:16px;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.5}
+body::before{width:520px;height:520px;left:-160px;top:-140px;background:#F7D4E8}
+body::after{width:560px;height:560px;right:-180px;bottom:-200px;background:#CFE0FF}
+.wrap{max-width:1040px;margin:0 auto}
+a{color:inherit}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.top .back{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font:inherit;font-size:17px;font-weight:600;text-decoration:none;box-shadow:var(--shadow)}
+.ines{width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:var(--shadow)}
+.hero{background:#fff;border-radius:28px;padding:22px 26px;box-shadow:var(--shadow);display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:24px}
+.badge{min-width:132px;height:112px;border-radius:22px;background:var(--rb);display:grid;place-items:center;color:#fff;box-shadow:0 10px 24px rgba(139,92,246,.35)}
+.badge b{font-size:50px;line-height:1;letter-spacing:1px}
+.badge span{display:block;font-size:19px;opacity:.95;margin-top:2px;text-align:center}
+.hero h1{font-size:34px;line-height:1.15;margin-bottom:6px}
+.hero p{font-family:Andika;color:var(--muted);font-size:18px;line-height:1.45;max-width:560px}
+.rb{background:var(--rb);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+h2{font-size:25px;margin:26px 0 12px}
+.fcard{display:flex;align-items:center;gap:16px;background:#fff;border-radius:28px;padding:16px 22px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);max-width:620px;margin:14px auto 0;transition:transform .15s}
+.fcard:hover{transform:translateY(-3px)}
+.fcard .ic{width:58px;height:58px;border-radius:18px;background:linear-gradient(150deg,#5EEAD4,#0D9488);display:grid;place-items:center;flex:none;font-size:26px;box-shadow:0 8px 18px rgba(13,148,136,.28)}
+.fcard b{display:block;font-size:21px;font-weight:700}
+.fcard .s{display:block;font-family:Andika;color:var(--muted);font-size:15px;margin-top:2px}
+.vcard{display:flex;align-items:center;gap:16px;background:#fff;border-radius:24px;padding:14px;box-shadow:var(--shadow);text-decoration:none;max-width:520px}
+.vcard .th{position:relative;width:168px;flex:none;border-radius:16px;overflow:hidden;line-height:0}
+.vcard .th img{width:100%;display:block}
+.vcard .pl{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:34px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.vcard b{display:block;font-size:19px}
+.vcard .s{font-family:Andika;color:var(--muted);font-size:15px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.g{background:#fff;border:none;border-radius:24px;padding:20px;text-align:left;font:inherit;cursor:pointer;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center}
+.g:active{transform:scale(.98)}
+.g .n{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:26px}
+.g b{display:block;font-size:19px;margin-bottom:2px}
+.g span{font-family:Andika;color:var(--muted);font-size:15px;line-height:1.3}
+.g1 .n{background:#DCFCE7}.g2 .n{background:#DBEAFE}.g3 .n{background:#FEF3C7}.g4 .n{background:#F3E8FF}.g5 .n{background:#FFE4E6}.g6 .n{background:#CCFBF1}
+
+/* jeu 5 — le son qui passe */
+.band{position:relative;overflow:hidden;width:100%;max-width:760px;margin:10px auto 0;border-radius:28px;background:#fff;box-shadow:var(--shadow);padding:18px 0}
+.band::before,.band::after{content:"";position:absolute;top:0;bottom:0;width:46px;z-index:2;pointer-events:none}
+.band::before{left:0;background:linear-gradient(90deg,#fff,rgba(255,255,255,0))}
+.band::after{right:0;background:linear-gradient(270deg,#fff,rgba(255,255,255,0))}
+.run{display:flex;gap:26px;width:max-content;animation:run 17s linear infinite}
+.run.stop{animation-play-state:paused}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ltr{flex:none;min-width:116px;height:116px;display:grid;place-items:center;border:none;border-radius:28px;font-family:Andika;font-weight:700;font-size:58px;line-height:1;color:#fff;cursor:pointer;background:linear-gradient(150deg,#A5B4FC,#6366F1);box-shadow:0 8px 0 #3730A3}
+.ltr.v{background:linear-gradient(150deg,#FBCFE8,#8B5CF6);box-shadow:0 8px 0 #4C1D95}
+.ltr:active{transform:translateY(5px);box-shadow:0 3px 0 #3730A3}
+.ltr.bad{opacity:.35}
+.ltr.good{background:linear-gradient(150deg,#86EFAC,#16A34A);box-shadow:0 8px 0 #14532D}
+.again{margin-top:16px}
+
+/* jeu 6 — le memory */
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:720px;margin:12px auto 0}
+.mc{position:relative;aspect-ratio:4/3;border:none;padding:0;background:none;cursor:pointer;perspective:800px}
+.mi{position:absolute;inset:0;border-radius:22px;display:grid;place-items:center;overflow:hidden;backface-visibility:hidden;transition:transform .35s;box-shadow:var(--shadow)}
+.mb{background:linear-gradient(150deg,#5EEAD4,#0D9488);color:#fff;font-size:34px;font-weight:700;font-family:Andika}
+.mf{background:#fff;transform:rotateY(180deg)}
+.mc.on .mb{transform:rotateY(180deg)}
+.mc.on .mf{transform:rotateY(360deg)}
+.mc.go{pointer-events:none}
+.mc.go .mf{box-shadow:0 0 0 5px #16A34A, var(--shadow)}
+.mf img{width:100%;height:100%;object-fit:cover}
+.mf b{font-family:Andika;font-size:clamp(20px,3.4vw,30px);font-weight:700;color:var(--ink)}
+@media (max-width:600px){.mem{grid-template-columns:repeat(4,1fr);gap:9px}}
+#play{display:none;position:fixed;inset:0;background:#F7F8FC;z-index:30;overflow-y:auto;padding:16px}
+#play.on{display:block}
+.pbar{display:flex;align-items:center;gap:12px;max-width:900px;margin:0 auto 14px}
+.pbar button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font:inherit;font-size:17px;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
+.pbar .ttl{font-size:20px;font-weight:700}
+.stars{margin-left:auto;font-size:22px;letter-spacing:2px}
+.board{max-width:900px;margin:0 auto;background:#fff;border-radius:28px;padding:22px;box-shadow:var(--shadow);text-align:center}
+.cons{font-family:Andika;font-size:20px;color:var(--muted);margin-bottom:16px}
+.word{font-size:46px;font-weight:700;letter-spacing:1px;margin:10px 0}
+video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 auto;background:#000}
+.btns.top{margin:10px 0 2px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.btn{background:var(--mint);color:#fff;border:none;border-radius:999px;padding:14px 26px;font:inherit;font-size:19px;font-weight:600;cursor:pointer;box-shadow:0 8px 18px rgba(29,181,132,.3)}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:8px}
+.pick img{width:100%;border-radius:18px;display:block;cursor:pointer;border:4px solid transparent}
+.pick .c{background:#fff;border-radius:22px;padding:8px;box-shadow:var(--shadow);cursor:pointer}
+.pick .c.ok img{border-color:var(--mint)}
+.pick .c.no{opacity:.45}
+.ear{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.ear button{border:none;border-radius:24px;padding:18px 30px;font:inherit;font-size:21px;font-weight:600;cursor:pointer;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px}
+.ear .yes{background:#DCFCE7;color:#14532D}
+.ear .no{background:#FEE2E2;color:#7F1D1D}
+.ear em{font-size:30px;font-style:normal}
+.gap{display:inline-flex;min-width:92px;height:62px;border-radius:14px;border:3px dashed #C7CEDB;vertical-align:middle;margin:0 4px}
+.gap.full{border-style:solid;border-color:transparent}
+.tiles{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.tile{min-width:96px;border:none;border-radius:18px;padding:14px 22px;font:inherit;font-size:30px;font-weight:700;cursor:pointer;background:#fff;box-shadow:var(--shadow)}
+.tile.rbt{background:var(--rb);color:#fff}
+.fb{font-size:24px;font-weight:700;margin-top:16px;min-height:34px}
+.fb.ok{color:var(--mint-d)}.fb.ko{color:#B45309}
+.lila{width:92px;margin:6px auto 0;display:block}
+@media(max-width:600px){.hero h1{font-size:27px}.word{font-size:38px}.badge{min-width:108px;height:96px}.badge b{font-size:40px}}
+</style>
+<style>
+/* page des petites lettres */
+.badge.pl div{font-size:30px;line-height:1.05;letter-spacing:1px}
+.lcard{display:grid;place-items:center;background:#FFFAEB;border:3px solid #E7D7B4;border-radius:28px;
+  box-shadow:var(--shadow);font-family:Andika;font-weight:700;color:#23232D;line-height:1}
+.big{width:min(46vw,250px);height:min(46vw,250px);font-size:min(30vw,165px);margin:14px auto 0}
+.lrow{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:18px}
+.lpick{width:min(26vw,128px);height:min(26vw,128px);font-size:min(16vw,80px);border:3px solid #E7D7B4;background:#FFFAEB;
+  border-radius:26px;box-shadow:0 8px 0 #CBB68A,var(--shadow);cursor:pointer;font-family:Andika;font-weight:700;color:#23232D;
+  display:grid;place-items:center;transition:transform .12s}
+.lpick:active{transform:translateY(6px);box-shadow:0 2px 0 #CBB68A}
+.lpick.good{background:#DCFCE7;border-color:#16A34A;box-shadow:0 8px 0 #166534,var(--shadow)}
+.lpick.bad{opacity:.35}
+.lpick:disabled{cursor:default}
+.pairrow{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:10px}
+.arw{font-size:34px;color:var(--muted)}
+.anim{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:16px}
+.anim{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:760px;margin:16px auto 0}
+.acard{border:none;padding:0;background:none;cursor:pointer;width:100%}
+@media (max-width:620px){.anim{grid-template-columns:repeat(2,1fr);gap:10px}}
+.acard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px;box-shadow:var(--shadow);transition:transform .12s}
+.acard:active img{transform:scale(.97)}
+.acard.good img{box-shadow:0 0 0 5px #16A34A,var(--shadow)}
+.acard.bad{opacity:.35}
+.mf b.lt{font-family:Andika;font-weight:700;font-size:clamp(34px,8vw,52px);color:#23232D}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;max-width:640px;margin:14px auto 0}
+.gl{aspect-ratio:1;border:3px solid #E7D7B4;background:#FFFAEB;border-radius:20px;cursor:pointer;
+  font-family:Andika;font-weight:700;font-size:clamp(24px,5.6vw,40px);color:#23232D;display:grid;place-items:center;
+  box-shadow:0 6px 0 #CBB68A;transition:transform .1s}
+.gl:active{transform:translateY(5px);box-shadow:0 1px 0 #CBB68A}
+.gl.hit{background:#DCFCE7;border-color:#16A34A;box-shadow:0 6px 0 #166534;color:#166534}
+.gl.miss{opacity:.3}
+.gl:disabled{cursor:default}
+@media (max-width:520px){.grid{grid-template-columns:repeat(4,1fr);gap:8px}}
+.hint{font-family:Andika;color:var(--muted);font-size:16px;margin-top:10px;text-align:center}
+</style>
+
+<style>
+.scard{display:grid;place-items:center;background:#FFFAEB;border:3px solid #E7D7B4;border-radius:26px;
+  box-shadow:0 8px 0 #CBB68A,var(--shadow);font-family:Andika;font-weight:700;color:#23232D;cursor:pointer;
+  width:min(30vw,160px);height:min(22vw,116px);font-size:min(13vw,62px);transition:transform .12s}
+.scard:active{transform:translateY(6px);box-shadow:0 2px 0 #CBB68A}
+.scard.good{background:#DCFCE7;border-color:#16A34A;box-shadow:0 8px 0 #166534,var(--shadow)}
+.scard.bad{opacity:.35}
+.scard:disabled{cursor:default}
+.srow{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:16px}
+.meet{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0 4px;flex-wrap:wrap}
+.mletter{display:grid;place-items:center;width:min(22vw,112px);height:min(22vw,112px);border-radius:24px;
+  background:#FFFAEB;border:3px solid #E7D7B4;font-family:Andika;font-weight:700;font-size:min(14vw,66px);color:#23232D}
+.mletter.gold{background:#FEF3C7;border-color:#F59E0B}
+.mletter.hole{border-style:dashed;border-color:#8B5CF6;color:#C4B5FD}
+.msign{font-family:Andika;font-weight:700;font-size:min(9vw,40px);color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../sons/">&larr; Les sons</a>
+    <img class="ines" src="img/ines_face.jpg" alt="Inès">
+  </div>
+
+  <section class="hero">
+    <div class="badge pl"><div><b>la</b></div></div>
+    <div>
+      <h1>La rencontre des lettres</h1>
+      <p>Le <b>l</b> rencontre les petites lettres&nbsp;: <b>l</b> + <b>a</b> = <b>la</b>, <b>l</b> + <b>i</b> = <b>li</b>, <b>l</b> + <b>o</b> = <b>lo</b>. Et avec <b>li</b> et <b>la</b>, on lit <b>Lila</b>&nbsp;!</p>
+    </div>
+  </section>
+
+  <h2>La vidéo</h2>
+  <a class="vcard" href="https://youtu.be/OuodddCJQSI" target="_blank" rel="noopener">
+    <div class="th"><img src="img/miniature.jpg" alt=""><span class="pl">▶</span></div>
+    <div><b>La rencontre des lettres&nbsp;: l</b><span class="s">Avec Inès, Sarah et Adem</span></div>
+  </a>
+
+  <h2>On joue avec la, li, lo&nbsp;?</h2>
+  <div class="games">
+    <button class="g g1" onclick="start('meet')"><div class="n">🤝</div><div><b>La rencontre</b><span>l + a, l + i, l + o</span></div></button>
+    <button class="g g2" onclick="start('quelle')"><div class="n">👂</div><div><b>Quelle syllabe&nbsp;?</b><span>Écoute, puis montre</span></div></button>
+    <button class="g g5" onclick="start('attrape')"><div class="n">🎯</div><div><b>Attrape les syllabes</b><span>Dans la grille</span></div></button>
+    <button class="g g6" onclick="start('memo')"><div class="n">🃏</div><div><b>Le memory</b><span>la et La, li et Li…</span></div></button>
+    <button class="g g3" onclick="start('lila')"><div class="n">💚</div><div><b>Le prénom de Lila</b><span>Li + la = Lila</span></div></button>
+  </div>
+</div>
+
+<div id="play">
+  <div class="pbar">
+    <button onclick="quit()">&larr; Retour</button>
+    <span class="ttl" id="ttl"></span>
+    <span class="stars" id="stars"></span>
+  </div>
+  <div class="board" id="board"></div>
+</div>
+
+<script>
+const V=[{v:'a',s:'la',M:'La'},{v:'i',s:'li',M:'Li'},{v:'o',s:'lo',M:'Lo'}];
+const B=document.getElementById('board'), P=document.getElementById('play'),
+      T=document.getElementById('ttl'), S=document.getElementById('stars');
+let score=0, queue=[], cur=null, audio=null, intro=true;
+
+function mix(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function say(f,after){ if(audio){audio.pause(); if(audio._t)clearTimeout(audio._t)} audio=new Audio('snd/'+f+'.mp3');
+  const a=audio; let done=false; const go=()=>{ if(done)return; done=true; if(a._t)clearTimeout(a._t); if(after)after() };
+  a.onended=go; a.onerror=go;
+  a.onloadedmetadata=()=>{ if(after&&isFinite(a.duration)) a._t=setTimeout(go,(a.duration+0.4)*1000) };
+  a.play().catch(()=>{ if(after) a._t=setTimeout(go,1200) }); }
+function stars(){ S.textContent='⭐'.repeat(score) }
+function oui(after){ say(['p_oui','p_oui2','p_oui3'][Math.random()*3|0],after) }
+function quit(){ if(audio)audio.pause(); P.classList.remove('on'); B.innerHTML=''; }
+
+function start(g){ score=0; intro=true; stars(); P.classList.add('on'); window.scrollTo(0,0);
+  if(g==='meet'){T.textContent='La rencontre'; queue=mix(V.concat(V)); meet()}
+  if(g==='quelle'){T.textContent='Quelle syllabe ?'; queue=mix(V.concat(V)); quelle()}
+  if(g==='attrape'){T.textContent='Attrape les syllabes'; queue=mix(V); attrape()}
+  if(g==='memo'){T.textContent='Le memory'; queue=[]; memo()}
+  if(g==='lila'){T.textContent='Le prénom de Lila'; queue=[0,1,2]; lila()}
+}
+function fini(txt){ B.innerHTML='<p class="cons">'+txt+'</p><img class="lila" src="../a/img/ines_bravo.jpg" alt="">'+
+  '<div class="btns"><button class="btn" onclick="quit()">Retour aux jeux</button></div>'; say('p_ninja'); }
+
+/* 1 — La rencontre : l + ? = la */
+function meet(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais lire la, li et lo.')}
+  cur=queue[0];
+  const maj=Math.random()<.5;
+  const ch=mix(V.slice());
+  B.innerHTML='<p class="cons">Écoute la syllabe, puis montre la lettre qui rencontre le <b>'+(maj?'L':'l')+'</b>.</p>'+
+    '<div class="btns top"><button class="btn sec" onclick="say(\'p_rencontre\')">🔊 La consigne</button>'+
+    '<button class="btn sec" onclick="say(\'s_\'+cur.s)">🔊 Réécouter</button></div>'+
+    '<div class="meet"><div class="mletter gold">'+(maj?'L':'l')+'</div><span class="msign">+</span>'+
+    '<div class="mletter hole" id="hole">?</div><span class="msign">=</span>'+
+    '<div class="mletter" id="res">?</div></div>'+
+    '<div class="srow">'+ch.map(x=>'<button class="scard" data-v="'+x.v+'" style="width:min(22vw,112px);height:min(22vw,112px);font-size:min(14vw,66px)">'+x.v+'</button>').join('')+'</div>'+
+    '<div class="fb" id="fb"></div>';
+  B.querySelectorAll('.scard').forEach(b=>{ b.onclick=()=>{
+    const fb=document.getElementById('fb');
+    if(b.dataset.v===cur.v){ B.querySelectorAll('.scard').forEach(x=>x.disabled=true); b.classList.add('good');
+      const h=document.getElementById('hole'); h.classList.remove('hole'); h.textContent=cur.v;
+      document.getElementById('res').textContent=maj?cur.M:cur.s;
+      fb.className='fb ok'; fb.textContent=(maj?cur.M:cur.s)+'\u00a0!'; score++; stars();
+      say('s_'+cur.s,()=>oui(()=>{queue.shift(); meet()})); }
+    else{ b.classList.add('bad'); b.disabled=true; fb.className='fb ko'; fb.textContent='Écoute encore\u00a0!'; say('s_'+cur.s); } }; });
+  if(intro){intro=false; say('p_rencontre',()=>setTimeout(()=>say('s_'+cur.s),250));}
+  else setTimeout(()=>say('s_'+cur.s),350);
+}
+
+/* 2 — Quelle syllabe ? */
+function quelle(){ if(!queue.length){return fini('Bravo&nbsp;! Tu reconnais les syllabes.')}
+  cur=queue[0];
+  const maj=Math.random()<.5;
+  const ch=mix(V.slice());
+  B.innerHTML='<p class="cons">Écoute, puis montre la syllabe.</p>'+
+    '<div class="btns top"><button class="btn sec" onclick="say(\'s_\'+cur.s)">🔊 Réécouter</button></div>'+
+    '<div class="srow">'+ch.map(x=>'<button class="scard" data-s="'+x.s+'">'+(maj?x.M:x.s)+'</button>').join('')+'</div>'+
+    '<div class="fb" id="fb"></div>';
+  B.querySelectorAll('.scard').forEach(b=>{ b.onclick=()=>{
+    const fb=document.getElementById('fb');
+    if(b.dataset.s===cur.s){ B.querySelectorAll('.scard').forEach(x=>x.disabled=true); b.classList.add('good');
+      fb.className='fb ok'; fb.textContent='Oui, c\'est '+(maj?cur.M:cur.s)+'\u00a0!'; score++; stars();
+      oui(()=>{queue.shift(); quelle()}); }
+    else{ b.classList.add('bad'); b.disabled=true; fb.className='fb ko'; fb.textContent='Écoute encore\u00a0!'; say('s_'+cur.s); } }; });
+  setTimeout(()=>say('s_'+cur.s),350);
+}
+
+/* 3 — Attrape les syllabes */
+function attrape(){ if(!queue.length){return fini('Bravo&nbsp;! Tu as attrapé toutes les syllabes.')}
+  cur=queue[0];
+  const n=20, cibles=6;
+  const autres=[];
+  V.filter(x=>x.s!==cur.s).forEach(x=>{autres.push(x.s);autres.push(x.M)});
+  ['al','il','ol'].forEach(x=>autres.push(x));
+  let cells=[];
+  for(let i=0;i<cibles;i++) cells.push({t:Math.random()<.5?cur.M:cur.s,ok:true});
+  const pool=mix(autres);
+  for(let i=0;cells.length<n;i++) cells.push({t:pool[i%pool.length],ok:false});
+  cells=mix(cells);
+  B.innerHTML='<p class="cons">Attrape tous les <b>'+cur.s+'</b> et tous les <b>'+cur.M+'</b>.</p>'+
+    '<div class="btns top"><button class="btn sec" onclick="say(\'s_\'+cur.s)">🔊 La syllabe</button></div>'+
+    '<div class="grid" id="gr">'+cells.map(c=>'<button class="gl" data-ok="'+(c.ok?1:0)+'" style="font-size:clamp(20px,4.6vw,32px)">'+c.t+'</button>').join('')+'</div>'+
+    '<p class="hint">Il y en a <b>'+cibles+'</b> à trouver.</p><div class="fb" id="fb"></div>';
+  let trouve=0;
+  B.querySelectorAll('.gl').forEach(b=>{ b.onclick=()=>{
+    const fb=document.getElementById('fb');
+    if(b.dataset.ok==='1'){ b.classList.add('hit'); b.disabled=true; trouve++;
+      fb.className='fb ok'; fb.textContent='Encore '+(cibles-trouve)+'\u00a0!';
+      if(trouve===cibles){ fb.textContent='Tu les as toutes\u00a0!'; score++; stars();
+        B.querySelectorAll('.gl').forEach(x=>x.disabled=true); oui(()=>{queue.shift(); attrape()}); }
+      else say('s_'+cur.s); }
+    else{ b.classList.add('miss'); b.disabled=true; fb.className='fb ko'; fb.textContent='Cherche encore\u00a0!'; say('p_cherche'); } }; });
+  setTimeout(()=>say('s_'+cur.s),300);
+}
+
+/* 4 — Le memory */
+let mOpen=[], mDone=0, mBusy=false;
+function memo(){ mOpen=[]; mDone=0; mBusy=false; score=0; stars();
+  const cards=mix(V.map(x=>({x,big:true})).concat(V.map(x=>({x,big:false}))));
+  B.innerHTML='<p class="cons">Retrouve la syllabe en grand et en petit.</p>'+
+    '<div class="btns top"><button class="btn sec" onclick="say(\'p_memo\')">🔊 La consigne</button></div>'+
+    '<div class="mem" id="mm">'+cards.map(c=>
+      '<button class="mc" data-s="'+c.x.s+'"><span class="mi mb">?</span><span class="mi mf"><b class="lt">'+(c.big?c.x.M:c.x.s)+'</b></span></button>').join('')+
+    '</div><p class="hint">La et la, c\'est la même syllabe.</p><div class="fb" id="fb"></div>';
+  document.getElementById('mm').querySelectorAll('.mc').forEach(b=>{ b.onclick=()=>flip(b) });
+  if(intro){intro=false; say('p_memo')}
+}
+function flip(b){ if(mBusy||b.classList.contains('on')||b.classList.contains('go'))return;
+  b.classList.add('on'); mOpen.push(b); say('s_'+b.dataset.s);
+  if(mOpen.length<2) return;
+  mBusy=true; const [a,c]=mOpen; const fb=document.getElementById('fb');
+  if(a.dataset.s===c.dataset.s){
+    setTimeout(()=>{ a.classList.add('go'); c.classList.add('go'); mOpen=[]; mBusy=false; mDone++; score++; stars();
+      fb.className='fb ok'; fb.textContent='Oui, une paire\u00a0!';
+      if(mDone===V.length){ setTimeout(()=>fini('Bravo&nbsp;! Tu as retrouvé toutes les paires.'),900) } else oui(); },700);
+  } else {
+    setTimeout(()=>{ a.classList.remove('on'); c.classList.remove('on'); mOpen=[]; mBusy=false;
+      fb.className='fb ko'; fb.textContent='Cherche encore\u00a0!'; say('p_cherche'); },1300);
+  }
+}
+
+/* 5 — Le prénom de Lila */
+const FAUX=['Lola','Lili','Lalo','Lilo','Lalu','Lilu'];
+function lila(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais lire le prénom de Lila.')}
+  const ch=mix(['Lila'].concat(mix(FAUX).slice(0,2)));
+  B.innerHTML='<p class="cons">Montre le prénom <b>Lila</b>.</p>'+
+    '<div class="btns top"><button class="btn sec" onclick="say(\'s_lila\')">🔊 Écouter</button></div>'+
+    '<div class="meet"><div class="mletter gold">Li</div><span class="msign">+</span><div class="mletter gold">la</div></div>'+
+    '<div class="srow">'+ch.map(m=>'<button class="scard" data-m="'+m+'" style="font-size:min(10vw,44px)">'+m+'</button>').join('')+'</div>'+
+    '<div class="fb" id="fb"></div>';
+  B.querySelectorAll('.scard').forEach(b=>{ b.onclick=()=>{
+    const fb=document.getElementById('fb');
+    if(b.dataset.m==='Lila'){ B.querySelectorAll('.scard').forEach(x=>x.disabled=true); b.classList.add('good');
+      fb.className='fb ok'; fb.textContent='Oui : Li + la = Lila\u00a0!'; score++; stars();
+      say('s_lila',()=>oui(()=>{queue.shift(); lila()})); }
+    else{ b.classList.add('bad'); b.disabled=true; fb.className='fb ko'; fb.textContent='Cherche encore\u00a0!'; say('p_cherche'); } }; });
+  setTimeout(()=>say('s_lila'),350);
+}
+</script>
+<script data-goatcounter="https://lisaveclila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
