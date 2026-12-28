@@ -1,0 +1,17 @@
+{
+ "name": "Le mix des syllabes",
+ "short_name": "Mix syllabes",
+ "lang": "fr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F7F8FC",
+ "theme_color": "#0F7F5B",
+ "icons": [
+  {
+   "src": "../favicon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  }
+ ]
+}

@@ -22,6 +22,7 @@ let e='min';try{e=localStorage.getItem('syl-ecriture')||'min';}catch(x){}
 let d=[],k=0,state='start';
 function msg(t){if($('msg').textContent===t)return;$('msg').textContent=t;const f=$('ines');f.classList.remove('talk');void f.offsetWidth;f.classList.add('talk');}
 function paint(){
+  document.body.classList.toggle('enrappel',state==='rappel');
   document.querySelectorAll('#ecr button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===e));
   $('m').className=e==='cur'?'cur':'';
   const s=$('syl');if(s)s.textContent=e==='maj'?d[k].toUpperCase():d[k];
@@ -42,8 +43,28 @@ function show(){
 }
 function answer(){state='lu';paint();acts();msg('Écoute la réponse.');say(F('s_'+son(d[k])));}
 function next(){k++;k<d.length?show():win();}
-function start(){
-  stop();d=deck();k=0;state='start';
+/* rappel avant le jeu (pages c et g) : a, o, u d'un côté ; e, i, y de l'autre */
+const cas=t=>e==='maj'?t.toUpperCase():t;
+async function lireRappel(l){
+  stop();const r=run;
+  for(const i of l){
+    document.querySelectorAll('.rg').forEach((x,j)=>x.classList.toggle('on',j===i));
+    await one(F(JEU.r[i].snd));if(r!==run)return;await wait(450);if(r!==run)return;
+  }
+  document.querySelectorAll('.rg').forEach(x=>x.classList.remove('on'));
+}
+function rappel(){
+  stop();state='rappel';msg('Rappel : regarde et écoute.');
+  $('m').innerHTML=`<div class="rap">${JEU.r.map(x=>`<button class="rg" style="--k:${x.k}"><span class="eq"><b>${cas(JEU.l)}</b>${NEXT}<span>${x.v.map(v=>`<i>${cas(v)}</i>`).join('')}</span></span><img src="${x.img}" alt="${x.mot}"><p>${x.txt} <em>${x.son}</em> <br>comme <em>${x.mot[0]}</em>${x.mot.slice(1)}</p></button>`).join('')}</div>
+  <div class="acts" style="margin-bottom:22px"><button class="ear w" id="er">${SOUND}Écouter</button><button class="ear" id="gj">${PLAY}Jouer</button></div>`;
+  paint();
+  document.querySelectorAll('.rg').forEach((b,i)=>b.onclick=()=>lireRappel([i]));
+  $('er').onclick=()=>lireRappel([0,1]);$('gj').onclick=()=>{start(true);show();say(F('p_lire'));};
+}
+function start(jeu){
+  stop();d=deck();k=0;
+  if(JEU.r&&!jeu)return rappel();
+  state='start';
   $('m').innerHTML='<div class="card" id="card"><div class="syl" id="syl" aria-live="polite"></div><div class="acts" id="acts"></div></div>';
   msg('On lit les syllabes ?');paint();acts();
 }
@@ -52,10 +73,11 @@ function win(){
   $('m').innerHTML=`<div class="end"><img src="../../a/img/ines_bravo.jpg" alt="Inès"><div><h2>Tu as gagné !</h2><p>Tu as lu ${d.length} syllabes. Voici ta ceinture <span style="white-space:nowrap">arc-en-ciel</span>.</p>
   <svg class="belt" viewBox="0 0 420 110" role="img" aria-label="Ceinture arc-en-ciel"><defs><linearGradient id="gr">${g.map((c,i)=>`<stop offset="${i/5}" stop-color="${c}"/>`).join('')}</linearGradient></defs><rect x="4" y="22" width="412" height="34" rx="12" fill="url(#gr)"/><path d="M200 50l-46 50 32 6 34-50zM220 50l46 50-32 6-34-50z" fill="url(#gr)"/><rect x="186" y="14" width="48" height="50" rx="14" fill="#8B5CF6"/></svg>
   <button class="btn" id="again">Rejouer</button></div></div>`;
-  paint();$('again').onclick=()=>{start();show();};
+  paint();$('again').onclick=()=>{start(true);show();};
   for(let i=0;i<60;i++){const s=document.createElement('span');s.style.background=g[i%6];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()+'s';$('party').append(s);setTimeout(()=>s.remove(),4200);}
   scrollTo(0,0);say(F('p_gagne'));
 }
-document.querySelectorAll('#ecr button').forEach(b=>b.onclick=()=>{e=b.dataset.e;try{localStorage.setItem('syl-ecriture',e);}catch(x){}paint();});
-$('restart').onclick=()=>{start();show();};
+document.querySelectorAll('#ecr button').forEach(b=>b.onclick=()=>{e=b.dataset.e;try{localStorage.setItem('syl-ecriture',e);}catch(x){}state==='rappel'?rappel():paint();});
+$('restart').onclick=()=>{start(true);show();};
+if($('rappel'))$('rappel').onclick=rappel;
 start();
