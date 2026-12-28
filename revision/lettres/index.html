@@ -121,6 +121,8 @@ function one(src){return new Promise(res=>{done=res;const end=()=>{if(done===res
 async function say(...list){stop();const r=run;for(const s of list){if(r!==run)return false;typeof s==='number'?await wait(s):await one(s);}return r===run;}
 const LET=i=>`snd/l_${AZ[i].toLowerCase()}.mp3?v=2`,P=n=>`snd/p_${n}.mp3?v=2`,WORD=w=>`snd/${w}.mp3?v=2`,IMG=n=>`img/${n}.jpg`;
 
+/* félicitations dites par Inès, jamais deux fois de suite la même */
+const OK=[['juste','Oui, c’est juste !'],['super','Oui, super !'],['accord','D’accord !']];let last=-1;
 let mode=null,hard=false,order=[],found=[],target=-1,lock=false,miss=0,help=false,t0=0;
 const HOME='../../alphabet/#revision-26';
 const glyph=i=>mode.up?AZ[i]:AZ[i].toLowerCase();
@@ -176,13 +178,14 @@ async function pick(i,b){
     msg(miss>=2?'Regarde, la lettre bouge !':'Cherche encore !');
     say(P('cherche'),250,LET(target));return;
   }
-  /* juste : la carte se retourne tout de suite, puis lettre suivante */
-  lock=true;stop();const me=t0,c=card(i);
+  /* juste : la carte se retourne pendant qu'Inès félicite, puis lettre suivante */
+  lock=true;const me=t0,c=card(i);
+  last=(last+1+Math.floor(Math.random()*2))%3;msg(OK[last][1]);const bravo=say(P(OK[last][0]),150);
   b.classList.remove('hint','no');b.classList.add(hard?'yes':'ok');
   found.push(i);order.shift();store.set(key(hard),found.length<26?found:[]);
   const off=c.getBoundingClientRect().bottom>innerHeight;if(off)c.scrollIntoView({block:'end'});
   c.classList.add('up');c.setAttribute('aria-label',animal(i)[1]);
-  await wait(off?1100:order.length?750:1300);
+  await Promise.all([bravo,wait(off?1100:700)]);
   if(me!==t0)return;
   if(off)scrollTo(0,0);
   next();
