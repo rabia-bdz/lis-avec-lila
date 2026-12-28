@@ -119,7 +119,7 @@ const au=new Audio();let run=0,done=null;
 function stop(){run++;au.pause();if(done){done();done=null;}}
 function one(src){return new Promise(res=>{done=res;const end=()=>{if(done===res)done=null;res();};au.onended=end;au.onerror=end;au.src=src;const p=au.play();if(p)p.catch(end);});}
 async function say(...list){stop();const r=run;for(const s of list){if(r!==run)return false;typeof s==='number'?await wait(s):await one(s);}return r===run;}
-const LET=i=>`snd/l_${AZ[i].toLowerCase()}.mp3`,P=n=>`snd/p_${n}.mp3`,WORD=w=>`snd/${w}.mp3`,IMG=n=>`img/${n}.jpg`;
+const LET=i=>`snd/l_${AZ[i].toLowerCase()}.mp3?v=2`,P=n=>`snd/p_${n}.mp3?v=2`,WORD=w=>`snd/${w}.mp3?v=2`,IMG=n=>`img/${n}.jpg`;
 
 let mode=null,hard=false,order=[],found=[],target=-1,lock=false,miss=0,help=false,t0=0;
 const HOME='../../alphabet/#revision-26';
@@ -153,11 +153,11 @@ function begin(h){
 }
 const btn=i=>document.querySelector(`.l[data-i="${i}"]`),card=i=>document.querySelector(`.c[data-i="${i}"]`);
 function msg(t){if($('msg').textContent===t)return;$('msg').textContent=t;const f=$('ines');f.classList.remove('talk');void f.offsetWidth;f.classList.add('talk');}
-function ask(){msg('Écoute, et touche la lettre.');return say(LET(target));}
+function ask(){msg('Appuie sur la lettre que tu entends.');return say(LET(target));}
 function next(first){
   if(!order.length)return win();
   target=order[0];miss=0;lock=false;narrow();
-  if(first){msg('Écoute, et touche la lettre.');say(P('atoi'),250,LET(target));}else ask();
+  if(first){msg('Appuie sur la lettre que tu entends.');say(P('appuie'),250,LET(target));}else ask();
 }
 /* coup de pouce : 3 lettres au choix */
 function narrow(){
@@ -169,7 +169,7 @@ function narrow(){
 }
 async function pick(i,b){
   if(lock)return;
-  if(!hard&&found.includes(i)){say(LET(i),500,LET(target));return;}
+  if(!hard&&found.includes(i)){say(LET(target));return;}
   if(i!==target){
     miss++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),600);
     if(miss>=2)btn(target).classList.add('hint');
