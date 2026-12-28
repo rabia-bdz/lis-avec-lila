@@ -137,17 +137,19 @@ function choose(){
   $('m').innerHTML=`<section class="h"><img src="../../a/img/ines_face.jpg" alt="Inès"><div><h1>${mode.t}</h1><p>Écoute la lettre, trouve-la, et découvre l'animal caché.</p></div></section>
   <div class="ns"><button class="n" data-h="" style="--c1:#5ED3A8;--c2:#0F7F5B;--c3:#0A5A40"><div class="ex">${ex(false)}</div><b>Facile</b><span>Les lettres trouvées sont en couleur.</span><small>${st(false)}</small></button>
   <button class="n" data-h="1" style="--c1:#FFA05C;--c2:#D95A12;--c3:#A33F08"><div class="ex">${ex(true)}</div><b>Défi</b><span>Les lettres trouvées ne sont pas montrées.</span><small>${st(true)}</small></button></div>
-  <div class="parents"><b>Pour les parents</b>Objectif : reconnaître la lettre que l'on entend. L'ordre des lettres change à chaque partie. Pour simplifier, activez « Coup de pouce » pendant le jeu : il n'y a plus que 3 lettres au choix. Pour aller plus loin, passez au niveau Défi, puis au script et au cursif. Quand une carte est retournée, touchez-la pour entendre le nom de l'animal.</div>`;
+  <div class="parents"><b>Pour les parents</b>Objectif : reconnaître la lettre que l'on entend. Les lettres changent de place et d'ordre à chaque partie. Pour simplifier, activez « Coup de pouce » pendant le jeu : il n'y a plus que 3 lettres au choix. Pour aller plus loin, passez au niveau Défi, puis au script et au cursif. Quand une carte est retournée, touchez-la pour entendre le nom de l'animal.</div>`;
   document.querySelectorAll('.n').forEach(b=>b.onclick=()=>begin(!!b.dataset.h));
   scrollTo(0,0);
 }
+/* places mélangées à chaque partie, pour les lettres et pour les cartes */
+const mix=()=>shuffle(AZ.map((_,i)=>i));
 function begin(h){
   hard=h;t0++;found=store.get(key(h)).filter(i=>i>=0&&i<26);if(found.length>=26)found=[];
   order=shuffle(AZ.map((_,i)=>i).filter(i=>!found.includes(i)));
   $('aide').hidden=$('restart').hidden=false;$('back').querySelector('span').textContent='Les niveaux';
   $('m').innerHTML=`<div class="ask"><img id="ines" src="../../a/img/ines_face.jpg" alt="Inès"><div class="msg" id="msg" aria-live="polite"></div><button class="ear" id="ear">${SOUND}Écouter</button></div>
-  <div class="ls">${AZ.map((_,i)=>`<button class="l ${mode.cls}${!hard&&found.includes(i)?' ok':''}" data-i="${i}" aria-label="${glyph(i)}" style="--c2:${COLS[i][1]};--c3:${COLS[i][2]}">${glyph(i)}</button>`).join('')}</div>
-  <div class="cs">${AZ.map((_,i)=>`<button class="c${found.includes(i)?' up':''}" data-i="${i}" aria-label="${found.includes(i)?animal(i)[1]:'Carte cachée'}"><div><span>★</span><img src="${IMG(animal(i)[2])}" alt=""></div></button>`).join('')}</div>`;
+  <div class="ls">${mix().map(i=>`<button class="l ${mode.cls}${!hard&&found.includes(i)?' ok':''}" data-i="${i}" aria-label="${glyph(i)}" style="--c2:${COLS[i][1]};--c3:${COLS[i][2]}">${glyph(i)}</button>`).join('')}</div>
+  <div class="cs">${mix().map(i=>`<button class="c${found.includes(i)?' up':''}" data-i="${i}" aria-label="${found.includes(i)?animal(i)[1]:'Carte cachée'}"><div><span>★</span><img src="${IMG(animal(i)[2])}" alt=""></div></button>`).join('')}</div>`;
   document.querySelectorAll('.l').forEach(b=>b.onclick=()=>pick(+b.dataset.i,b));
   document.querySelectorAll('.c').forEach(c=>c.onclick=()=>{if(c.classList.contains('up')&&!lock)say(WORD(animal(+c.dataset.i)[0]));});
   $('ear').onclick=()=>{if(!lock)ask();};
