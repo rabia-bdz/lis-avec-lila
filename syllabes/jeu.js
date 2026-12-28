@@ -58,8 +58,19 @@ function rappel(){
   $('m').innerHTML=`<div class="rap">${JEU.r.map(x=>`<button class="rg" style="--k:${x.k}"><span class="eq"><b>${cas(JEU.l)}</b>${NEXT}<span>${x.v.map(v=>`<i>${cas(v)}</i>`).join('')}</span></span><img src="${x.img}" alt="${x.mot}"><p>${x.txt} <em>${x.son}</em> <br>comme <em>${x.mot[0]}</em>${x.mot.slice(1)}</p></button>`).join('')}</div>
   <div class="acts" style="margin-bottom:22px"><button class="ear w" id="er">${SOUND}Écouter</button><button class="ear" id="gj">${PLAY}Jouer</button></div>`;
   paint();
+  if(JEU.r[0].s)return rappelLignes();
   document.querySelectorAll('.rg').forEach((b,i)=>b.onclick=()=>lireRappel([i]));
   $('er').onclick=()=>lireRappel([0,1]);$('gj').onclick=()=>{start(true);show();say(F('p_lire'));};
+}
+/* rappel en lignes : c → a = ca, c → o = co… puis l'animal ; chaque ligne s'allume quand Inès la lit */
+function rappelLignes(){
+  document.querySelector('.rap').outerHTML=`<div class="rap rd">${JEU.r.map((x,n)=>`<div class="rg d" style="--k:${x.k}"><div class="add">${x.s.map(t=>`<button class="ad" data-s="s_${son(t)}" aria-label="${JEU.l} et ${t[1]}, ${t}"><b>${cas(t[0])}</b>${NEXT}<span>${cas(t[1])}</span><u>=</u><span class="sy"><i>${cas(t[0])}</i>${cas(t[1])}</span></button>`).join('')}</div><button class="fin" data-s="${x.snd}"><img src="${x.img}" alt="${x.mot}"><p>comme <em>${x.mot[0]}</em>${x.mot.slice(1)}</p></button></div>`).join('')}</div>`;
+  const tous=[...document.querySelectorAll('.ad,.fin')];
+  const lire=async l=>{stop();const r=run;
+    for(const b of l){tous.forEach(x=>x.classList.toggle('on',x===b));await wait(l.length>1?500:0);if(r!==run)return;await one(F(b.dataset.s));if(r!==run)return;await wait(500);if(r!==run)return;}
+    tous.forEach(x=>x.classList.remove('on'));};
+  tous.forEach(b=>b.onclick=()=>lire([b]));
+  $('er').onclick=()=>lire(tous);$('gj').onclick=()=>{start(true);show();say(F('p_lire'));};
 }
 function start(jeu){
   stop();d=deck();k=0;

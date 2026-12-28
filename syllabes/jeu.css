@@ -57,6 +57,19 @@ main .rap{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0 18px
 .cur .eq{font-family:Cursif;font-weight:400}.cur .eq b{font-size:clamp(50px,9.5vh,80px);line-height:2.5;margin:-.55em 0 0;padding-bottom:.18em;font-weight:400}.cur .eq i{font-size:clamp(24px,3.2vw,34px);padding:14px 12px 24px}
 .rg img{height:clamp(150px,30vh,330px);max-width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:22px;margin:0 auto}
 @media (min-width:761px){.rg br{display:none}}
+.add{display:grid;gap:8px;margin-bottom:14px}
+.ad{display:grid;grid-template-columns:1fr .7fr 1fr .7fr 1.9fr;align-items:center;justify-items:center;width:100%;max-width:430px;margin:0 auto;border-radius:20px;padding:0 10px;font-family:Andika;font-weight:700;font-size:clamp(40px,4.6vw,56px);line-height:1.5;transition:background .2s}
+.ad b,.ad .sy i{color:var(--k);font-style:normal}
+.ad svg{font-size:.55em;color:var(--muted);stroke-width:3}
+.ad u{text-decoration:none;color:var(--muted);font-family:Fredoka;font-size:.8em}
+.ad .sy{background:#F1F4FA;border-radius:18px;width:100%;text-align:center;box-shadow:0 0 0 2px var(--line)}
+.ad.on{background:#FFF1C2}.ad.on .sy{background:#fff;box-shadow:0 0 0 4px var(--k)}
+.cur .ad{font-family:Cursif;font-weight:400;font-size:clamp(28px,3.2vw,38px);line-height:2.2}
+.rg.d{cursor:default}.rg.d .fin{display:block;border-radius:22px;width:100%}
+.rg.d .fin.on{background:#FFF1C2;box-shadow:0 0 0 8px #FFF1C2}
+.rg.d{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:center;padding:20px 18px}.rg.d .add{margin:0;gap:14px}.rg.d img{width:100%;height:auto;aspect-ratio:1;object-position:72% 50%}.cur .ad b,.cur .ad .sy i{font-weight:400}
+@media (min-width:761px){.rg.d br{display:block}}
+@media (max-width:760px){main .rap.rd{grid-template-columns:1fr}.rg.d{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;align-items:center;padding:12px}.rg.d .add{margin:0;gap:6px}.ad{font-size:35px;padding:0 5px;border-radius:14px}.cur .ad{font-size:24px}.ad .sy{border-radius:12px}.rg.d img{aspect-ratio:1}.rg.d p{font-size:17px}}
 body.enrappel .acts{position:sticky;bottom:10px;z-index:4;min-height:0}
 body.enrappel .bar,body.enrappel #restart,body.enrappel #rappel{display:none}
 .rg p{font-size:clamp(20px,2.7vw,29px);line-height:1.25;margin-top:12px}
