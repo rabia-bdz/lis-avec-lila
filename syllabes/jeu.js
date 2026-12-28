@@ -5,8 +5,8 @@ const PLAY='<svg viewBox="0 0 24 24" style="fill:currentColor"><path d="M8 5v14l
 const NEXT='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const $=id=>document.getElementById(id),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-/* même son, même fichier : y se lit i, qua se lit ca, quo se lit co */
-const SAME={cy:'ci',gy:'gi',by:'bi',dy:'di',py:'pi',qua:'ca',quo:'co'},son=s=>SAME[s]||s;
+/* même son, même fichier : y se lit i, qa se lit ca, qo se lit co, qu se lit cu */
+const SAME={cy:'ci',gy:'gi',by:'bi',dy:'di',py:'pi',qa:'ca',qe:'que',qi:'qui',qo:'co',qu:'cu',qy:'qui'},son=s=>SAME[s]||s;
 /* désordre, sans deux fois de suite le même son */
 function deck(){
   const all=[];for(let k=0;k<JEU.n;k++)all.push(...JEU.s);
