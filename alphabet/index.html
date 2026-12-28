@@ -98,13 +98,27 @@ footer{text-align:center;color:#A3AABA;font-size:15px;margin:26px 0 10px}
 .back{text-align:center;margin-top:30px}
 .back a{font-size:19px;font-weight:600;color:var(--mint);text-decoration:none;background:#fff;border-radius:999px;padding:12px 26px;box-shadow:var(--shadow);display:inline-block}
 @media (max-width:600px){.top{flex-direction:column;text-align:center}}
+@font-face{font-family:Cursif;src:url(../revision/lettres/fonts/playwrite-fr-trad-az.woff2) format('woff2')}
+h2{scroll-margin-top:16px}
+.letters.rv{grid-template-columns:repeat(3,1fr)}
+.jump{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.jump a{display:inline-flex;align-items:center;min-height:44px;font-size:18px;font-weight:600;color:#13976C;background:#EAFBF4;border-radius:999px;padding:8px 18px;text-decoration:none}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:44px}
+.V{border-radius:34px;padding:20px;color:#fff;text-decoration:none;background:linear-gradient(150deg,var(--c1),var(--c2));box-shadow:0 14px 0 var(--c3),0 22px 34px rgba(31,42,68,.16);display:flex;flex-direction:column;align-items:center;gap:14px;transition:transform .18s}
+.V:hover{transform:translateY(-6px)}.V:active{transform:translateY(8px)}
+.V .gl{background:#fff;color:#1F2A44;border-radius:24px;width:100%;height:126px;display:flex;align-items:center;justify-content:center;gap:20px;font:700 64px/1 Andika;overflow:hidden}
+.V .gl i{font-style:normal}.V .gl.cur{font:400 50px/1 Cursif}
+.V .im{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.V .im img{width:100%;aspect-ratio:1;border-radius:16px;object-fit:cover}
+.V b{font-size:clamp(23px,2.6vw,30px);font-weight:700;text-align:center}
+.V span{font-size:20px;font-weight:600;background:rgba(255,255,255,.22);border-radius:999px;padding:7px 18px}
+@media (max-width:760px){.vs{grid-template-columns:1fr}.letters.rv{grid-template-columns:repeat(2,1fr)}.jump{justify-content:center}.V .im{max-width:300px}}
 </style>
 </head>
 <body>
 <div class="blob"></div>
 <div class="wrap">
   <section class="top"><img src="../a/img/abeille_n.jpg" alt="Une abeille">
-    <div><h1>Saison 1 &mdash; l’alphabet</h1><p>Une lettre à la fois, de A à Z, avec ses jeux et sa vidéo.</p></div></section>
+    <div><h1>Saison 1 &mdash; l’alphabet</h1><p>Une lettre à la fois, de A à Z, avec ses jeux et sa vidéo.</p><div class="jump"><a href="#revision">Réviser quelques lettres</a><a href="#revision-26">Réviser les 26 lettres</a></div></div></section>
 <div class="letters">
     <a class="L" href="../a/" style="--c1:#FFA05C;--c2:#FF7A2F;--c3:#D9561A">
       <b>A<i>a</i></b><div class="pic"><img src="../a/img/abeille_n.jpg" alt=""></div><span>On joue !</span></a>
@@ -114,8 +128,6 @@ footer{text-align:center;color:#A3AABA;font-size:15px;margin:26px 0 10px}
       <b>C<i>c</i></b><div class="pic"><img src="../c/img/castor_n.jpg" alt=""></div><span>On joue !</span></a>
     <a class="L" href="../d/" style="--c1:#4FD6A5;--c2:#1DB584;--c3:#11916A">
       <b>D<i>d</i></b><div class="pic"><img src="../d/img/dinosaure_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L R" href="../revision-a-d/" style="--c1:#FFD166;--c2:#F4A100;--c3:#C27C00">
-      <b>A→D</b><div class="pic"><img src="../a/img/abeille_n.jpg" alt=""><img src="../b/img/bison_n.jpg" alt=""><img src="../c/img/castor_n.jpg" alt=""><img src="../d/img/dromadaire_n.jpg" alt=""></div><span>Je révise !</span></a>
     <a class="L" href="../e/" style="--c1:#C08BE0;--c2:#9250AF;--c3:#6E3A8A">
       <b>E<i>e</i></b><div class="pic"><img src="../e/img/ecureuil_n.jpg" alt=""></div><span>On joue !</span></a>
     <a class="L" href="../f/" style="--c1:#B8BEC9;--c2:#8A93A3;--c3:#6B7280">
@@ -124,8 +136,6 @@ footer{text-align:center;color:#A3AABA;font-size:15px;margin:26px 0 10px}
       <b>G<i>g</i></b><div class="pic"><img src="../g/img/gorille_n.jpg" alt=""></div><span>On joue !</span></a>
     <a class="L" href="../h/" style="--c1:#7FE3D6;--c2:#14B8A6;--c3:#0E8C80">
       <b>H<i>h</i></b><div class="pic"><img src="../h/img/herisson_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L R" href="../revision-e-h/" style="--c1:#FFD166;--c2:#F4A100;--c3:#C27C00">
-      <b>E→H</b><div class="pic"><img src="../e/img/elan_n.jpg" alt=""><img src="../f/img/flamant_n.jpg" alt=""><img src="../g/img/gorille_n.jpg" alt=""><img src="../h/img/hibou_n.jpg" alt=""></div><span>Je révise !</span></a>
     <a class="L" href="../i/" style="--c1:#F2D08A;--c2:#C9972B;--c3:#96690C">
       <b>I<i>i</i></b><div class="pic"><img src="../i/img/iguane_n.jpg" alt=""></div><span>On joue !</span></a>
     <a class="L" href="../j/" style="--c1:#FCD34D;--c2:#F59E0B;--c3:#B45309">
@@ -134,8 +144,6 @@ footer{text-align:center;color:#A3AABA;font-size:15px;margin:26px 0 10px}
       <b>K<i>k</i></b><div class="pic"><img src="../k/img/koala_n.jpg" alt=""></div><span>On joue !</span></a>
     <a class="L" href="../l/" style="--c1:#BEF264;--c2:#65A30D;--c3:#3F6212">
       <b>L<i>l</i></b><div class="pic"><img src="../l/img/lama_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L R" href="../revision-i-l/" style="--c1:#FFD166;--c2:#F4A100;--c3:#C27C00">
-      <b>I→L</b><div class="pic"><img src="../i/img/iguane_n.jpg" alt=""><img src="../j/img/jaguar_n.jpg" alt=""><img src="../k/img/koala_n.jpg" alt=""><img src="../l/img/lama_n.jpg" alt=""></div><span>Je révise !</span></a>
     <a class="L" href="../m/" style="--c1:#F472B6;--c2:#DB2777;--c3:#9D174D">
       <b>M<i>m</i></b><div class="pic"><img src="../m/img/mouton_n.jpg" alt=""></div><span>On joue !</span></a>
     <a class="L" href="../n/" style="--c1:#7DD3FC;--c2:#0284C7;--c3:#075985">
@@ -144,8 +152,6 @@ footer{text-align:center;color:#A3AABA;font-size:15px;margin:26px 0 10px}
       <b>O<i>o</i></b><div class="pic"><img src="../o/img/otarie_n.jpg" alt=""></div><span>On joue !</span></a>
     <a class="L" href="../p/" style="--c1:#E879F9;--c2:#86198F;--c3:#581C64">
       <b>P<i>p</i></b><div class="pic"><img src="../p/img/panda_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L R" href="../revision-m-p/" style="--c1:#FFD166;--c2:#F4A100;--c3:#C27C00">
-      <b>M→P</b><div class="pic"><img src="../m/img/mouton_n.jpg" alt=""><img src="../n/img/narval_n.jpg" alt=""><img src="../o/img/otarie_n.jpg" alt=""><img src="../p/img/panda_n.jpg" alt=""></div><span>Je révise !</span></a>
     <a class="L" href="../q/" style="--c1:#D7DCE3;--c2:#9AA4B2;--c3:#5F6875">
       <b>Q<i>q</i></b><div class="pic"><img src="../q/img/quetzal_n.jpg" alt=""></div><span>On joue !</span></a>
     <a class="L" href="../r/" style="--c1:#E8C9A0;--c2:#C68642;--c3:#8A5A24">
@@ -154,8 +160,6 @@ footer{text-align:center;color:#A3AABA;font-size:15px;margin:26px 0 10px}
       <b>S<i>s</i></b><div class="pic"><img src="../s/img/singe_n.jpg" alt=""></div><span>On joue !</span></a>
     <a class="L" href="../t/" style="--c1:#93C5FD;--c2:#2563EB;--c3:#1E3A8A">
       <b>T<i>t</i></b><div class="pic"><img src="../t/img/tortue_n.jpg" alt=""></div><span>On joue !</span></a>
-    <a class="L R" href="../revision-q-t/" style="--c1:#FFD166;--c2:#F4A100;--c3:#C27C00">
-      <b>Q→T</b><div class="pic"><img src="../q/img/quetzal_n.jpg" alt=""><img src="../r/img/renard_n.jpg" alt=""><img src="../s/img/singe_n.jpg" alt=""><img src="../t/img/tortue_n.jpg" alt=""></div><span>Je révise !</span></a>
     <a class="L" href="../u/" style="--c1:#BBF7D0;--c2:#22C55E;--c3:#15803D">
       <b>U<i>u</i></b><div class="pic"><img src="../u/img/urubu_n.jpg" alt=""></div><span>On joue !</span></a>
     <a class="L" href="../v/" style="--c1:#DDD6FE;--c2:#8B5CF6;--c3:#5B21B6">
@@ -168,8 +172,37 @@ footer{text-align:center;color:#A3AABA;font-size:15px;margin:26px 0 10px}
       <b>Y<i>y</i></b><div class="pic"><img src="../y/img/yak_n.jpg" alt=""></div><span>On joue !</span></a>
     <a class="L" href="../z/" style="--c1:#CBD5E1;--c2:#374151;--c3:#1F2937">
       <b>Z<i>z</i></b><div class="pic"><img src="../z/img/zebre_n.jpg" alt=""></div><span>On joue !</span></a>
+  </div>
+  <h2 id="revision">Réviser quelques lettres</h2>
+  <div class="letters rv">
+    <a class="L R" href="../revision-a-d/" style="--c1:#FFD166;--c2:#F4A100;--c3:#C27C00">
+      <b>A→D</b><div class="pic"><img src="../a/img/abeille_n.jpg" alt=""><img src="../b/img/bison_n.jpg" alt=""><img src="../c/img/castor_n.jpg" alt=""><img src="../d/img/dromadaire_n.jpg" alt=""></div><span>Je révise !</span></a>
+    <a class="L R" href="../revision-e-h/" style="--c1:#FFD166;--c2:#F4A100;--c3:#C27C00">
+      <b>E→H</b><div class="pic"><img src="../e/img/elan_n.jpg" alt=""><img src="../f/img/flamant_n.jpg" alt=""><img src="../g/img/gorille_n.jpg" alt=""><img src="../h/img/hibou_n.jpg" alt=""></div><span>Je révise !</span></a>
+    <a class="L R" href="../revision-i-l/" style="--c1:#FFD166;--c2:#F4A100;--c3:#C27C00">
+      <b>I→L</b><div class="pic"><img src="../i/img/iguane_n.jpg" alt=""><img src="../j/img/jaguar_n.jpg" alt=""><img src="../k/img/koala_n.jpg" alt=""><img src="../l/img/lama_n.jpg" alt=""></div><span>Je révise !</span></a>
+    <a class="L R" href="../revision-m-p/" style="--c1:#FFD166;--c2:#F4A100;--c3:#C27C00">
+      <b>M→P</b><div class="pic"><img src="../m/img/mouton_n.jpg" alt=""><img src="../n/img/narval_n.jpg" alt=""><img src="../o/img/otarie_n.jpg" alt=""><img src="../p/img/panda_n.jpg" alt=""></div><span>Je révise !</span></a>
+    <a class="L R" href="../revision-q-t/" style="--c1:#FFD166;--c2:#F4A100;--c3:#C27C00">
+      <b>Q→T</b><div class="pic"><img src="../q/img/quetzal_n.jpg" alt=""><img src="../r/img/renard_n.jpg" alt=""><img src="../s/img/singe_n.jpg" alt=""><img src="../t/img/tortue_n.jpg" alt=""></div><span>Je révise !</span></a>
     <a class="L R" href="../revision-u-z/" style="--c1:#FFD166;--c2:#F4A100;--c3:#C27C00">
       <b>U→Z</b><div class="pic"><img src="../u/img/urubu_n.jpg" alt=""><img src="../v/img/vautour_n.jpg" alt=""><img src="../x/img/xerus_n.jpg" alt=""><img src="../z/img/zebre_n.jpg" alt=""></div><span>Je révise !</span></a>
+  </div>
+  <h2 id="revision-26">Réviser les 26 lettres</h2>
+  <p class="season">Écoute la lettre, trouve-la, et découvre l'animal caché.</p>
+  <div class="vs">
+    <a class="V" href="../revision/lettres/#grandes" style="--c1:#FFA05C;--c2:#D95A12;--c3:#A33F08">
+      <div class="gl"><i>A</i><i>B</i><i>C</i></div>
+      <div class="im"><img src="../revision/lettres/img/bison.jpg" alt=""><img src="../revision/lettres/img/lion.jpg" alt=""><img src="../revision/lettres/img/singe.jpg" alt=""></div>
+      <b>Les grandes lettres</b><span>On joue&nbsp;!</span></a>
+    <a class="V" href="../revision/lettres/#script" style="--c1:#7DB2FF;--c2:#2F6BD4;--c3:#1D4796">
+      <div class="gl"><i>a</i><i>b</i><i>c</i></div>
+      <div class="im"><img src="../revision/lettres/img/baleine.jpg" alt=""><img src="../revision/lettres/img/lapin.jpg" alt=""><img src="../revision/lettres/img/serpent.jpg" alt=""></div>
+      <b>Les lettres en script</b><span>On joue&nbsp;!</span></a>
+    <a class="V" href="../revision/lettres/#cursif" style="--c1:#C9A6FF;--c2:#7E52DB;--c3:#5631A6">
+      <div class="gl cur"><i>a</i><i>b</i><i>c</i></div>
+      <div class="im"><img src="../revision/lettres/img/biche.jpg" alt=""><img src="../revision/lettres/img/libellule.jpg" alt=""><img src="../revision/lettres/img/souris.jpg" alt=""></div>
+      <b>Les lettres en cursif</b><span>On joue&nbsp;!</span></a>
   </div>
   <p class="back"><a href="../">&larr; Retour à l'accueil</a></p>
   <footer>Lis avec Lila · fait avec amour 💚</footer>
