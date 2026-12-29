@@ -148,6 +148,11 @@ footer{text-align:center;color:var(--muted);font-size:15px;margin:24px 0 8px}
 @media(min-width:861px){.hero{grid-template-columns:1fr 210px}.hero>img{width:210px}.hero>div{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:20px}.hero .big{grid-area:1/2/3/3}.hero p{margin-bottom:0}h2{margin:18px 4px 4px}}
 @media(max-width:860px){.arr{display:none}}
 @media(max-width:640px){.grille,.grille.g5{grid-template-columns:repeat(2,1fr);gap:12px}.grille.g5{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr 112px}.hero>img{width:112px}.hero>div{padding:16px 14px 20px 18px}.hero p{font-size:16px}.hero .big{font-size:18px;padding:11px 20px}h2{margin:20px 4px 6px}.st{width:150px}.apercu{grid-template-columns:1fr;padding:16px}.zoo{order:-1}.zoo img{width:72px;height:72px}.games{grid-template-columns:1fr;gap:12px}.g{min-height:0;padding:13px;gap:13px}.g .pic{width:88px;height:66px;font-size:20px}.g strong{font-size:19px}.pill{padding:8px 14px;font-size:16px}.ear span{display:none}.ear{padding:10px 17px}.ask img{width:52px;height:52px}.tile{min-width:92px;min-height:80px;padding:2px 14px 6px}.row,.pics{gap:12px}.row:has(.tile:nth-child(4)){display:grid;grid-template-columns:1fr 1fr;max-width:290px;margin:0 auto}.seg button{padding:0 11px;font-size:15px}.set>span{width:100%}}
+/* téléphone : les étapes l'une sous l'autre, l'aperçu s'ouvre sous la carte */
+@media(max-width:640px){.steps{flex-direction:column;overflow:visible;gap:10px;padding:6px 0}.dots{display:none}
+.st{width:100%;display:grid;grid-template-columns:112px 1fr;grid-template-rows:auto 1fr auto;border-radius:22px}.st:hover,.st.on{transform:none}
+.st img{grid-row:1/4;height:100%;min-height:94px;aspect-ratio:auto;position:static}.st .lt{font-size:25px;padding:5px 14px 8px}.st .nm{padding:7px 14px 0;font-size:16px}.st .stars{padding:5px 12px 9px}
+.steps .apercu{margin-top:-2px;border-left:0;border-top:8px solid var(--c);border-radius:22px;padding:14px}.steps .apercu .ti,.steps .apercu .jeux{display:none}.steps .apercu .syl{margin-top:0}.steps .apercu .big{justify-self:stretch;justify-content:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -159,6 +164,8 @@ footer{text-align:center;color:var(--muted);font-size:15px;margin:24px 0 8px}
 /* ---------- outils ---------- */
 const APP=document.getElementById('app');
 const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+/* où regarder dans l'image quand la vignette est carrée (sinon : au milieu) */
+const CADRE={souris:100,urubu:92,vautour:96,suricate:96,vache:96,taureau:90,zebre:88,tatou:84,gazelle:74,lama:66,yeti:60},cadrer=w=>CADRE[w]?` style="object-position:${CADRE[w]}% 50%"`:'';
 /* étapes en attente d'écoute (attente:1 dans mots.js) : visibles seulement avec ?tout */
 if(!/[?&]tout/.test(location.search))for(let i=ETAPES.length;i--;)if(ETAPES[i].attente)ETAPES.splice(i,1);
 const uniq=a=>[...new Set(a)],wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -202,10 +209,10 @@ let effacer=false;
 function accueil(){
   const now=Math.max(0,ETAPES.findIndex((e,i)=>nbE(i)<4));effacer=false;
   ecran(`<nav class="nav"><a class="pill" href="../">${ICO.back}Lis avec Lila</a><span class="sp"></span><button class="pill" id="alb">Mes images&nbsp;: ${S.album.length}</button></nav>
-  <section class="hero"><div><h1>Le méli-mélo des syllabes</h1><p>Lis une syllabe, trouve l'animal, et remplis ton album&nbsp;!</p><button class="big" id="go">${ICO.play}${S.album.length?'Continuer':'Commencer'}</button></div><img src="${art('lama')}" alt="Un lama dans la montagne"></section>
+  <section class="hero"><div><h1>Le méli-mélo des syllabes</h1><p>Lis une syllabe, trouve l'animal, et remplis ton album&nbsp;!</p><button class="big" id="go">${ICO.play}${S.album.length?'Continuer':'Commencer'}</button></div><img src="${art('lama')}" style="object-position:66% 50%" alt="Un lama dans la montagne"></section>
   <h2>Les ${ETAPES.length} étapes</h2>
   <div class="rail"><button class="arr l" id="al" aria-label="Étapes précédentes">${ICO.back}</button><button class="arr r" id="ar" aria-label="Étapes suivantes">${ICO.next}</button>
-  <div class="steps" id="steps">${ETAPES.map((e,i)=>`<button class="st ${i===now?'now':''}" data-i="${i}" style="--c:${e.c}" aria-label="Étape ${i+1}, ${e.nom}"><img src="${art(e.img||e.t[0][0])}" alt="" loading="lazy"><span class="lt">${e.n}</span><span class="nm">${e.nom}</span>${etoiles(nbE(i))}</button>`).join('')}</div></div>
+  <div class="steps" id="steps">${ETAPES.map((e,i)=>`<button class="st ${i===now?'now':''}" data-i="${i}" style="--c:${e.c}" aria-label="Étape ${i+1}, ${e.nom}"><img src="${art(e.img||e.t[0][0])}"${cadrer(e.img||e.t[0][0])} alt="" loading="lazy"><span class="lt">${e.n}</span><span class="nm">${e.nom}</span>${etoiles(nbE(i))}</button>`).join('')}</div></div>
   <div class="dots" id="dots" aria-hidden="true"></div>
   <section class="apercu" id="ap" aria-live="polite"></section>
   <details class="par" id="par"><summary>Pour les parents</summary>
@@ -218,18 +225,22 @@ function accueil(){
     <button class="reset" id="rz">Effacer les étoiles et l'album</button></details>
   <footer>Lis avec Lila et Inès</footer>`);
   $('#go').onclick=()=>etape(now);$('#alb').onclick=album;
-  const steps=$('#steps'),ap=$('#ap');let sel=-1,vu=true;
-  const voir=i=>{sel=i;const e=ETAPES[i],sy=uniq([...e.t.filter(t=>!t[2]).map(syl),...e.plus]).slice(0,6),an=uniq(e.t.map(t=>t[0])).slice(0,4);
-    $$('.st').forEach((b,j)=>b.classList.toggle('on',j===i));ap.style.setProperty('--c',e.c);
+  const steps=$('#steps'),ap=$('#ap'),avantAp=ap.nextElementSibling,tel=matchMedia('(max-width:640px)');let sel=-1,vu=true;
+  const place=()=>{const b=$$('.st')[sel];if(tel.matches)b.after(ap);else if(ap.parentNode===steps)avantAp.before(ap);};
+  tel.onchange=()=>{if(!ap.isConnected)return;if(sel<0)voir(now);else place();};
+  const voir=i=>{sel=i;ap.hidden=false;const e=ETAPES[i],sy=uniq([...e.t.filter(t=>!t[2]).map(syl),...e.plus]).slice(0,6),an=uniq(e.t.map(t=>t[0])).slice(0,4);
+    $$('.st').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-expanded',j===i);});ap.style.setProperty('--c',e.c);
     ap.innerHTML=`<div><p class="ti">Étape ${i+1} · <b>${e.nom}</b></p><div class="syl">${sy.map(x=>`<span>${ecr(x)}</span>`).join('')}</div>
     <div class="jeux"><span>Je découvre</span><span>Quelle syllabe manque&nbsp;?</span><span>Où est la syllabe&nbsp;?</span><span>Le mot mélangé</span><span>Attrape les syllabes</span></div></div>
-    <div class="zoo">${an.map(w=>`<img src="${art(w)}" alt="" loading="lazy">`).join('')}</div><button class="big" id="ok">${ICO.play}${nbE(i)?'Continuer':'On y va'}&nbsp;!</button>`;
-    $('#ok').onclick=()=>etape(i);$('#dots').innerHTML=ETAPES.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('');};
+    <div class="zoo">${an.map(w=>`<img src="${art(w)}"${cadrer(w)} alt="" loading="lazy">`).join('')}</div><button class="big" id="ok">${ICO.play}${nbE(i)?'Continuer':'On y va'}&nbsp;!</button>`;
+    $('#ok').onclick=()=>etape(i);$('#dots').innerHTML=ETAPES.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('');place();};
   $$('.st').forEach(b=>{const i=+b.dataset.i;
-    b.onpointerenter=ev=>{if(ev.pointerType==='mouse')voir(i);};b.onpointerdown=ev=>{vu=ev.pointerType==='mouse'||i===sel;};b.onfocus=()=>{if(i!==sel)voir(i);};
-    b.onclick=()=>{const ok=vu;vu=true;if(!ok){voir(i);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});return;}etape(i);};});
+    b.onpointerenter=ev=>{if(ev.pointerType==='mouse')voir(i);};b.onpointerdown=ev=>{vu=ev.pointerType==='mouse'||i===sel;};b.onfocus=()=>{if(i!==sel&&b.matches(':focus-visible'))voir(i);};
+    b.onclick=()=>{const ok=vu;vu=true;if(!ok){const y=b.getBoundingClientRect().top;voir(i);
+      if(tel.matches){scrollBy(0,b.getBoundingClientRect().top-y);const d=ap.getBoundingClientRect().bottom-innerHeight+14,h=b.getBoundingClientRect().top-14;if(d>0)scrollBy({top:Math.min(d,h),behavior:'smooth'});}
+      else b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});return;}etape(i);};});
   $('#al').onclick=()=>steps.scrollBy({left:-steps.clientWidth*.8,behavior:'smooth'});$('#ar').onclick=()=>steps.scrollBy({left:steps.clientWidth*.8,behavior:'smooth'});
-  voir(now);$$('.st')[now].scrollIntoView({inline:'center',block:'nearest'});window.scrollTo(0,0);
+  ap.hidden=tel.matches&&!now&&!nbE(0);if(!ap.hidden)voir(now);$$('.st')[now].scrollIntoView({inline:'center',block:'nearest'});window.scrollTo(0,tel.matches&&now?$$('.st')[now].getBoundingClientRect().top+scrollY-90:0);
   const seg=()=>{$$('#niv button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='1')===S.defi));$$('#ecr button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.ecr));};seg();
   $$('#niv button').forEach(b=>b.onclick=()=>{S.defi=b.dataset.v==='1';save();seg();});
   $$('#ecr button').forEach(b=>b.onclick=()=>{S.ecr=b.dataset.v;save();police();seg();});
