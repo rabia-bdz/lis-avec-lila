@@ -35,6 +35,6 @@ const ETAPES=[
 ];
 /* LES VOIX DES SYLLABES : toutes dites par Inès (snd/s_….mp3 ; é s'écrit e_ : lé = s_le_.mp3).
    Pour un nouveau mot, enregistrer les syllabes qui ne sont pas dans cette liste. */
-const VOIX=['a','al','ba','bel','bi','bo','bou','bu','bé','ca','can','co','da','di','do','dro','dé','fa','fau','fou','four','fu','ga','go','gou','i','ja','jo','ju','la','lan','li','lin','lo','lon','lou','lu','lé','ma','man','mi','mo','mou','mu','mé','na','no','o','pa','pan','per','pi','pin','po','pon','pu','pé','ra','rai','ran','ri','ro','rou','ru','sa','si','so','son','sou','su','ta','ti','to','ton','tou','u','va','vi','vin','vo','vou','yé','zé','é'];
+const VOIX=['a','al','ba','bé','beille','bel','bi','bo','bou','bouin','bu','ca','can','cate','che','chot','co','con','da','daire','dé','di','do','dro','é','ette','fa','fo','fou','four','fu','ga','gloo','gnee','go','gou','gre','guane','guar','i','ja','jo','ju','la','lan','lé','leine','li','lin','lo','lon','lou','lu','lule','ma','man','mé','mi','mo','mou','mu','na','nard','ne','no','o','on','pa','pan','pé','per','phant','phin','pi','pin','po','pon','pu','quet','ra','rai','ran','ri','rille','ro','rou','ru','sa','saure','so','son','sou','su','ta','ti','to','ton','tor','tou','tour','u','va','veur','vi','vin','vion','vo','vou','yé','zé','zelle','zi'];
 /* même son, même fichier */
-const MEME={kan:'can',tau:'to',dau:'do',vau:'vo',rau:'ro',ka:'ca',ko:'co',hi:'i'};
+const MEME={kan:'can',tau:'to',dau:'do',vau:'vo',rau:'ro',reau:'ro',fau:'fo',ka:'ca',ko:'co',hi:'i',rie:'ri',ris:'ri',ment:'man',si:'zi','sée':'ze_','gnée':'gnee'};

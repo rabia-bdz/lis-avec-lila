@@ -138,7 +138,7 @@ footer{text-align:center;color:var(--muted);font-size:15px;margin:24px 0 8px}
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<script src="mots.js?v=2"></script>
+<script src="mots.js?v=3"></script>
 <script>const F=new Proxy({},{get:(_,p)=>p}); /* chemin du fichier */</script>
 <script>
 /* ---------- outils ---------- */
@@ -161,7 +161,7 @@ const gagne=w=>{if(!S.album.includes(w)){S.album.push(w);save();}};
 /* ---------- sons : un seul à la fois, le nouveau coupe l'ancien ---------- */
 const au=new Audio();let tour=0,fin=null;
 function stop(){tour++;au.pause();if(fin){const f=fin;fin=null;f();}}
-function jouer(src){return new Promise(r=>{const e=()=>{if(fin===e)fin=null;r();};fin=e;au.onended=au.onerror=e;au.src=F[src];const p=au.play();if(p)p.catch(e);});}
+function jouer(src){return new Promise(r=>{const e=()=>{if(fin===e)fin=null;r();};fin=e;au.onended=au.onerror=e;au.src=F[src]+(src.startsWith('snd/s_')||src.startsWith('snd/p_')?'?s=3':'');const p=au.play();if(p)p.catch(e);});}
 /* s:syllabe · m:mot · p:phrase d'Inès · nombre:pause. Les é des fichiers s'écrivent e_ (lé = s_le_.mp3). */
 const fs=x=>`snd/s_${(MEME[x]||x).replace('é','e_')}.mp3`;
 async function dire(...l){stop();const moi=tour;for(const x of l){if(moi!==tour)return false;
