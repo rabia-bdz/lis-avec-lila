@@ -18,13 +18,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<link rel="stylesheet" href="../jeu.css?v=6">
+<link rel="stylesheet" href="../jeu.css?v=7">
 </head>
 <body>
 <div class="wrap">
   <div class="nav">
     <a class="pill" href="../"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Les syllabes</a>
-    <button class="pill" id="restart" aria-label="Recommencer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Recommencer</button>
+    <button class="pill i" id="restart" aria-label="Recommencer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Recommencer</button><button class="pill" id="rappel">Rappel</button>
     <span class="sp"></span>
     <div class="seg" id="ecr" role="group" aria-label="Écriture"><button data-e="min">Minuscules</button><button data-e="maj">Majuscules</button><button data-e="cur">Cursive</button></div>
   </div>
@@ -34,8 +34,8 @@
   <div class="parents"><b>Pour les parents</b>Objectif : ne plus confondre p et q. Les lettres p et q se ressemblent : on regarde de quel côté est le rond. Votre enfant lit la syllabe à voix haute, puis il appuie sur « Réponse » pour vérifier avec Inès. Plus simple : appuyez d'abord sur « Réponse » et il répète. Plus difficile : passez à la cursive.</div>
 </div>
 <div class="party" id="party" aria-hidden="true"></div>
-<script>window.JEU={s:['pa','pe','pi','po','pu','py','qa','qe','qi','qo','qu','qy'],n:3};</script>
-<script src="../jeu.js?v=7"></script>
+<script>window.JEU={s:['pa','pe','pi','po','pu','py','qa','qe','qi','qo','qu','qy'],n:3,m:[{l:'p',ms:2800,v:'#2BEB45',k:'#2BEB45',img:'../../p/img/panda_n.jpg',mot:'panda',voix:'m_p',snd:'a_p'},{l:'q',ms:3600,v:'#4DBDFF',k:'#4DBDFF',img:'../../q/img/quokka_n.jpg',mot:'quokka',voix:'m_q',snd:'a_q'}]};</script>
+<script src="../jeu.js?v=8"></script>
 <script data-goatcounter="https://lisaveclila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -22,6 +22,7 @@ let e='min';try{e=localStorage.getItem('syl-ecriture')||'min';}catch(x){}
 let d=[],k=0,state='start';
 function msg(t){if($('msg').textContent===t)return;$('msg').textContent=t;const f=$('ines');f.classList.remove('talk');void f.offsetWidth;f.classList.add('talk');}
 function paint(){
+  document.body.classList.toggle('forme',!!JEU.m&&state==='rappel');
   document.body.classList.toggle('enrappel',state==='rappel');
   document.querySelectorAll('#ecr button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===e));
   $('m').className=e==='cur'?'cur':'';
@@ -53,8 +54,48 @@ async function lireRappel(l){
   }
   document.querySelectorAll('.rg').forEach(x=>x.classList.remove('on'));
 }
+/* rappel de forme (page p et q). La lettre ne fait que rapetisser, jamais l'inverse.
+   P : le grand P rapetisse sur la ligne, puis il glisse en dessous, sans changer de taille.
+   Q : le grand Q rapetisse, puis la barre oblique glisse à droite et devient la barre du petit q (calé sur la voix). */
+const entre=(a,b,t)=>a+(b-a)*t,doux=t=>t<.5?2*t*t:1-(2-2*t)**2/2,part=(t,a,b)=>doux(Math.min(1,Math.max(0,(t-a)/(b-a))));
+const FORME={
+  p:t=>{const u=part(t,0,.5),v=part(t,.64,.92),x=entre(88,104,u),h=entre(6,46,u)+66*v,b=196+66*v,k=entre(52,42,u),z=entre(222,190,u);
+    return[`M${x} ${h}V${b}`,`M${x} ${h}H${z-k}A${k} ${k} 0 0 1 ${z-k} ${h+2*k}H${x}`];},
+  q:t=>{const u=part(t,0,.38),w=part(t,.64,1),x=146,a=entre(entre(92,64,u),44,w),b=entre(entre(90,62,u),42,w),y=196-b,g=entre(45,90,w)*Math.PI/180,l=entre(entre(79,76,u),75,w),cx=entre(186,190,w),cy=entre(162,187,w),dx=l*Math.cos(g),dy=l*Math.sin(g);
+    return[`M${cx-dx} ${cy-dy}L${cx+dx} ${cy+dy}`,`M${x-a} ${y}a${a} ${b} 0 1 0 ${2*a} 0a${a} ${b} 0 1 0 ${-2*a} 0Z`];}};
+function rappelForme(){
+  const G=JEU.m;
+  $('m').innerHTML=`<div class="sc" id="sc">${G.map(g=>`<div class="mo fo" style="--k:${g.k}"><button class="fm" aria-label="Le grand ${g.l.toUpperCase()} devient le petit ${g.l}"><svg viewBox="26 -16 248 298" style="--v:${g.v}"><path class="lg" d="M30 210H270"/><path class="ro"/><path class="ba"/></svg></button><button class="an"><img src="${g.img}" alt=""><p><em>${g.mot[0]}</em>${g.mot.slice(1)}</p></button></div>`).join('')}</div>
+  <div class="acts" style="margin-bottom:22px"><button class="ear go" id="er">${PLAY}Regarder</button><button class="ear w" id="gj">Jouer</button></div>`;
+  paint();
+  const fm=[...document.querySelectorAll('.fm')],an=[...document.querySelectorAll('.an')];
+  const trace=(i,t)=>{const [b,o]=FORME[G[i].l](t);fm[i].querySelectorAll('.ba').forEach(x=>x.setAttribute('d',b));fm[i].querySelectorAll('.ro').forEach(x=>x.setAttribute('d',o));};
+  const fini=i=>{trace(i,1);fm[i].classList.remove('va');};
+  const passe=(i,ms,r)=>new Promise(res=>{const t0=performance.now();(function pas(n){if(r!==run)return res(false);const t=Math.min(1,Math.max(0,(n-t0)/ms));trace(i,t);t<1?requestAnimationFrame(pas):res(true);})(t0);});
+  async function forme(i,r){
+    trace(i,0);fm[i].style.visibility='';await wait(700);if(r!==run)return false;
+    fm[i].classList.add('va');const voix=one(F(G[i].voix));
+    if(!await passe(i,G[i].ms,r))return false;
+    await voix;if(r!==run)return false;fm[i].classList.remove('va');await wait(150);return r===run;
+  }
+  async function animal(i,r){an[i].classList.add('vu');await one(F(G[i].snd));if(r!==run)return false;await wait(400);return r===run;}
+  async function tout(){
+    stop();const r=run;an.forEach(a=>a.classList.remove('vu'));fm.forEach((f,i)=>{f.classList.remove('va');f.style.visibility=i?'hidden':'';});
+    $('er').className='ear w';$('er').innerHTML=SOUND+'Revoir';$('gj').className='ear';$('gj').innerHTML=PLAY+'Jouer';
+    msg('Regarde, la grande lettre devient petite !');
+    for(let i=0;i<G.length;i++)if(!await forme(i,r)||!await animal(i,r))return;
+    msg('Tu es prêt ? On joue !');$('gj').classList.add('go');
+  }
+  trace(0,0);fm[1].style.visibility='hidden';
+  const vues=()=>an.forEach((a,j)=>{if(a.classList.contains('vu'))fini(j);});
+  $('er').onclick=tout;
+  fm.forEach((f,i)=>f.onclick=async()=>{if(!an[i].classList.contains('vu'))return;stop();vues();await forme(i,run);});
+  an.forEach((a,i)=>a.onclick=()=>{stop();vues();one(F(G[i].snd));});
+  $('gj').onclick=()=>{start(true);show();say(F('p_lire'));};
+}
 function rappel(){
   stop();state='rappel';msg('Rappel : regarde et écoute.');
+  if(JEU.m)return rappelForme();
   $('m').innerHTML=`<div class="rap">${JEU.r.map(x=>`<button class="rg" style="--k:${x.k}"><span class="eq"><b>${cas(JEU.l)}</b>${NEXT}<span>${x.v.map(v=>`<i>${cas(v)}</i>`).join('')}</span></span><img src="${x.img}" alt="${x.mot}"><p>${x.txt} <em>${x.son}</em> <br>comme <em>${x.mot[0]}</em>${x.mot.slice(1)}</p></button>`).join('')}</div>
   <div class="acts" style="margin-bottom:22px"><button class="ear w" id="er">${SOUND}Écouter</button><button class="ear" id="gj">${PLAY}Jouer</button></div>`;
   paint();
@@ -105,7 +146,7 @@ function rappelAnime(){
 }
 function start(jeu){
   stop();d=deck();k=0;
-  if(JEU.r&&!jeu)return rappel();
+  if((JEU.r||JEU.m)&&!jeu)return rappel();
   state='start';
   $('m').innerHTML='<div class="card" id="card"><div class="syl" id="syl" aria-live="polite"></div><div class="acts" id="acts"></div></div>';
   msg('On lit les syllabes ?');paint();acts();
