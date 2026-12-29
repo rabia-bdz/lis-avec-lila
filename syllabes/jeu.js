@@ -33,7 +33,7 @@ function etapes(){
 }
 function paint(){
   etapes();
-  document.body.classList.toggle('forme',!!JEU.m&&state==='rappel');
+  document.body.classList.toggle('forme',!!(JEU.m||JEU.a)&&state==='rappel');
   document.body.classList.toggle('enrappel',state==='rappel');
   document.querySelectorAll('#ecr button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===e));
   $('m').className=e==='cur'?'cur':'';
@@ -104,9 +104,32 @@ function rappelForme(){
   an.forEach((a,i)=>a.onclick=()=>{stop();vues();one(F(G[i].snd));});
   $('gj').onclick=()=>{start(true);show();say(F('p_lire'));};
 }
+/* rappel b et d : Adem, face à nous, lève les deux pouces (b à gauche, d à droite). La lettre se dessine sur sa main, puis en grand avec l'animal. */
+function rappelAdem(){
+  const G=JEU.a,ld=(i,x,y,h,r)=>`M${x} ${y}V${y+h}`,rond=(i,x,y,h,r)=>{const c=i?x-r:x+r,b=y+h-r;return`M${x} ${b}a${r} ${r} 0 1 ${i?0:1} ${i?-2*r:2*r} 0a${r} ${r} 0 1 ${i?0:1} ${i?2*r:-2*r} 0`;};
+  const lettre=(i,x,y,h,r)=>`<path pathLength="1" d="${ld(i,x,y,h,r)}"/><path pathLength="1" d="${rond(i,x,y,h,r)}"/>`;
+  $('m').innerHTML=`<div class="sc ad" id="sc"><div class="ham"><svg viewBox="0 0 622 824" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Adem lève les deux pouces"><image href="../img/adem_pouces.webp" width="622" height="824"/>${G.map((g,i)=>`<g class="tr" style="--k:${g.k}">${lettre(i,i?384:238,512,140,30)}</g>`).join('')}</svg></div>
+  ${G.map((g,i)=>`<button class="sd sd${i}" style="--k:${g.k}" aria-label="${g.l} comme ${g.mot}"><svg viewBox="0 0 120 200">${lettre(i,i?96:24,14,172,42)}</svg><span class="an2"><img src="${g.img}" alt=""><p><em>${g.mot[0]}</em>${g.mot.slice(1)}</p></span></button>`).join('')}</div>
+  <div class="acts" style="margin-bottom:22px"><button class="ear go" id="er">${PLAY}Regarder</button><button class="ear w" id="gj">${AT}</button></div>`;
+  paint();
+  const tr=[...document.querySelectorAll('.tr')],sd=[...document.querySelectorAll('.sd')];
+  async function cote(i,r){
+    tr[i].classList.add('vu');sd[i].classList.add('lt');const v=one(F(G[i].snd));await wait(G[i].t);if(r!==run)return false;sd[i].classList.add('vu');await v;await wait(700);return r===run;
+  }
+  async function tout(){
+    stop();const r=run;[...tr,...sd].forEach(x=>x.classList.remove('vu','lt'));$('sc').classList.remove('hop');void $('sc').offsetWidth;$('sc').classList.add('hop');
+    $('er').className='ear w';$('er').innerHTML=SOUND+'Revoir';$('gj').className='ear';
+    msg('Fais comme Adem : lève les deux pouces !');await wait(400);if(r!==run)return;await one(F('p_adem'));await wait(2500);if(r!==run)return;
+    for(let i=0;i<2;i++){msg(`${i?'Et ici':'Ici'}, c'est la lettre ${G[i].l.toUpperCase()}, comme ${G[i].mot} !`);if(!await cote(i,r))return;}
+    msg('À toi, super ninja !');$('gj').classList.add('go');await one(F('e_pret'));
+  }
+  $('er').onclick=tout;
+  sd.forEach((b,i)=>b.onclick=()=>{if(!b.classList.contains('vu'))return;stop();one(F(G[i].snd));});
+  $('gj').onclick=()=>{start(true);show();say(F('p_lire'));};
+}
 function rappel(){
   stop();state='rappel';msg('Rappel : regarde et écoute.');
-  if(JEU.m)return rappelForme();
+  if(JEU.a)return rappelAdem();if(JEU.m)return rappelForme();
   $('m').innerHTML=`<div class="rap">${JEU.r.map(x=>`<button class="rg" style="--k:${x.k}"><span class="eq"><b>${cas(JEU.l)}</b>${NEXT}<span>${x.v.map(v=>`<i>${cas(v)}</i>`).join('')}</span></span><img src="${x.img}" alt="${x.mot}"><p>${x.txt} <em>${x.son}</em> <br>comme <em>${x.mot[0]}</em>${x.mot.slice(1)}</p></button>`).join('')}</div>
   <div class="acts" style="margin-bottom:22px"><button class="ear w" id="er">${SOUND}Écouter</button><button class="ear" id="gj">${AT}</button></div>`;
   paint();
@@ -176,7 +199,7 @@ function rappelAnime(){
 }
 function start(jeu){
   stop();d=deck();k=0;
-  if((JEU.r||JEU.m)&&!jeu)return rappel();
+  if((JEU.r||JEU.m||JEU.a)&&!jeu)return rappel();
   state='start';
   $('m').innerHTML='<div class="card" id="card"><div class="syl" id="syl" aria-live="polite"></div><div class="acts" id="acts"></div></div>';
   msg('On lit les syllabes ?');paint();acts();

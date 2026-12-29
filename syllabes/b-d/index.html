@@ -12,30 +12,30 @@
 <meta property="og:title" content="Les syllabes avec b et d – jeu de lecture | Lis avec Lila">
 <meta property="og:description" content="Lis ba, be, bi, bo, bu, by… puis écoute la réponse. Un jeu gratuit pour apprendre à lire les syllabes avec b et d.">
 <meta property="og:url" content="https://lis-avec-lila.com/syllabes/b-d/">
-<meta property="og:image" content="https://lis-avec-lila.com/b/img/baleine_n.jpg">
+<meta property="og:image" content="https://lis-avec-lila.com/b/img/belette_n.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.ico?v=3" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png?v=3">
 <link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192.png?v=3">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=3">
-<link rel="stylesheet" href="../jeu.css?v=10">
+<link rel="stylesheet" href="../jeu.css?v=11">
 </head>
 <body>
 <div class="wrap">
   <div class="nav">
     <a class="pill" href="../"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Les syllabes</a>
-    <button class="pill" id="restart" aria-label="Recommencer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Recommencer</button>
+    <button class="pill i" id="restart" aria-label="Recommencer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Recommencer</button><button class="pill" id="rappel">Rappel</button>
     <span class="sp"></span>
     <div class="seg" id="ecr" role="group" aria-label="Écriture"><button data-e="min">Minuscules</button><button data-e="maj">Majuscules</button><button data-e="cur">Cursive</button></div>
   </div>
   <div class="ask"><img id="ines" src="../../a/img/ines_face.jpg" alt="Inès"><h1 class="msg" id="msg" aria-live="polite"></h1></div>
   <div class="bar"><div><i id="fill"></i></div><span id="count"></span></div>
   <main id="m"></main>
-  <div class="parents"><b>Pour les parents</b>Objectif : ne plus confondre b et d. Les lettres b et d se ressemblent : on regarde de quel côté est le rond. Votre enfant lit la syllabe à voix haute, puis il appuie sur « Réponse » pour vérifier avec Inès. Plus simple : appuyez d'abord sur « Réponse » et il répète. Plus difficile : passez à la cursive.</div>
+  <div class="parents"><b>Pour les parents</b>Objectif : ne plus confondre b et d. Les lettres b et d se ressemblent : on regarde de quel côté est le rond. Votre enfant ferme les poings et lève les pouces, les paumes tournées vers lui, comme Adem : il voit b, puis d. Pendant le jeu, il peut vérifier avec ses mains, lire la syllabe à voix haute, puis appuyer sur « Réponse ». Plus simple : aidez-le à placer ses mains et travaillez seulement le b et la belette. Plus difficile : il lit sans ses mains, puis il passe à la cursive.</div>
 </div>
 <div class="party" id="party" aria-hidden="true"></div>
-<script>window.JEU={s:['ba','be','bi','bo','bu','by','da','de','di','do','du','dy'],n:3};</script>
-<script src="../jeu.js?v=13"></script>
+<script>window.JEU={s:['ba','be','bi','bo','bu','by','da','de','di','do','du','dy'],n:3,a:[{l:'b',k:'#F0468F',img:'../../b/img/belette_n.jpg',mot:'belette',snd:'p_b',t:2000},{l:'d',k:'#8B5CF6',img:'../../d/img/dinosaure_n.jpg',mot:'dinosaure',snd:'p_d',t:2290}]};</script>
+<script src="../jeu.js?v=14"></script>
 <script data-goatcounter="https://lisaveclila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
