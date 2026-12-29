@@ -17,7 +17,7 @@ const au=new Audio();let run=0,done=null;
 function stop(){run++;au.pause();if(done){done();done=null;}}
 function one(src){return new Promise(res=>{done=res;const end=()=>{if(done===res)done=null;res();};au.onended=end;au.onerror=end;au.src=src;const p=au.play();if(p)p.catch(end);});}
 async function say(...l){stop();const r=run;for(const s of l){if(r!==run)return;typeof s==='number'?await wait(s):await one(s);}}
-const F=n=>`../snd/${n}.mp3`;
+const F=n=>(window.SND||{})[n]||`../snd/${n}.mp3`;
 let e='min';try{e=localStorage.getItem('syl-ecriture')||'min';}catch(x){}
 let d=[],k=0,state='start';
 function msg(t){if($('msg').textContent===t)return;$('msg').textContent=t;const f=$('ines');f.classList.remove('talk');void f.offsetWidth;f.classList.add('talk');}
@@ -58,19 +58,50 @@ function rappel(){
   $('m').innerHTML=`<div class="rap">${JEU.r.map(x=>`<button class="rg" style="--k:${x.k}"><span class="eq"><b>${cas(JEU.l)}</b>${NEXT}<span>${x.v.map(v=>`<i>${cas(v)}</i>`).join('')}</span></span><img src="${x.img}" alt="${x.mot}"><p>${x.txt} <em>${x.son}</em> <br>comme <em>${x.mot[0]}</em>${x.mot.slice(1)}</p></button>`).join('')}</div>
   <div class="acts" style="margin-bottom:22px"><button class="ear w" id="er">${SOUND}Écouter</button><button class="ear" id="gj">${PLAY}Jouer</button></div>`;
   paint();
-  if(JEU.r[0].s)return rappelLignes();
+  if(JEU.r[0].s)return rappelAnime();
   document.querySelectorAll('.rg').forEach((b,i)=>b.onclick=()=>lireRappel([i]));
   $('er').onclick=()=>lireRappel([0,1]);$('gj').onclick=()=>{start(true);show();say(F('p_lire'));};
 }
-/* rappel en lignes : c → a = ca, c → o = co… puis l'animal ; chaque ligne s'allume quand Inès la lit */
-function rappelLignes(){
-  document.querySelector('.rap').outerHTML=`<div class="rap rd">${JEU.r.map((x,n)=>`<div class="rg d" style="--k:${x.k}"><div class="add">${x.s.map(t=>`<button class="ad" data-s="s_${son(t)}" aria-label="${JEU.l} et ${t[1]}, ${t}"><b>${cas(t[0])}</b>${NEXT}<span>${cas(t[1])}</span><u>=</u><span class="sy"><i>${cas(t[0])}</i>${cas(t[1])}</span></button>`).join('')}</div><button class="fin" data-s="${x.snd}"><img src="${x.img}" alt="${x.mot}"><p>comme <em>${x.mot[0]}</em>${x.mot.slice(1)}</p></button></div>`).join('')}</div>`;
-  const tous=[...document.querySelectorAll('.ad,.fin')];
-  const lire=async l=>{stop();const r=run;
-    for(const b of l){tous.forEach(x=>x.classList.toggle('on',x===b));await wait(l.length>1?500:0);if(r!==run)return;await one(F(b.dataset.s));if(r!==run)return;await wait(500);if(r!==run)return;}
-    tous.forEach(x=>x.classList.remove('on'));};
-  tous.forEach(b=>b.onclick=()=>lire([b]));
-  $('er').onclick=()=>lire(tous);$('gj').onclick=()=>{start(true);show();say(F('p_lire'));};
+/* rappel animé, comme dans les leçons : la consonne vient de la gauche, la voyelle attend à droite, elles se touchent,
+   on entend la syllabe. À gauche ca, co, cu puis le caméléon ; à droite ce, ci, cy puis le cygne. Tout reste visible. */
+const VA=600; /* durée du trajet de la consonne, en millisecondes */
+function rappelAnime(){
+  const G=JEU.r;
+  $('m').innerHTML=`<div class="sc" id="sc">${G.map(g=>`<div class="mo" style="--k:${g.k}"><div class="li">${g.s.map(t=>`<button disabled data-t="${t}" aria-label="${t}"></button>`).join('')}</div><button class="an"><img src="${g.img}" alt=""><p>comme <em>${g.mot[0]}</em>${g.mot.slice(1)}</p></button></div>`).join('')}</div>
+  <div class="acts" style="margin-bottom:22px"><button class="ear go" id="er">${PLAY}Regarder</button><button class="ear w" id="gj">Jouer</button></div>`;
+  paint();
+  const li=[...document.querySelectorAll('.li button')],an=[...document.querySelectorAll('.an')];
+  const eteint=()=>document.querySelectorAll('.duo').forEach(d=>d.classList.remove('va','lu'));
+  /* place les deux lettres : la voyelle à droite de la ligne, la consonne tout à gauche */
+  function pose(b){
+    const t=b.dataset.t;b.innerHTML=`<div class="duo"><span class="co">${cas(t[0])}</span><span>${cas(t[1])}</span></div>`;
+    const d=b.firstChild,marge=Math.max(0,(b.clientWidth-d.offsetWidth)/2-2);
+    d.style.transition='none';d.style.left=marge+'px';void d.offsetWidth;d.style.transition='';d.loin=marge*2;d.firstChild.style.transform=`translateX(${-d.loin}px)`;return d;
+  }
+  async function rencontre(b,r){
+    eteint();const d=pose(b),c=d.firstChild;await wait(250);if(r!==run)return false;
+    d.classList.add('va');c.style.transform='';
+    c.animate([{transform:`translateX(${-d.loin}px)`},{transform:'none'}],{duration:VA,easing:'ease-in-out'});
+    await wait(VA+20);if(r!==run)return false;
+    d.classList.add('lu');d.style.left='0px';b.disabled=false;
+    await one(F('s_'+son(b.dataset.t)));if(r!==run)return false;
+    await wait(350);if(r===run)eteint();return r===run;
+  }
+  async function animal(i,r){an[i].classList.add('vu');await one(F(G[i].snd));if(r!==run)return false;await wait(400);return r===run;}
+  /* si l'enfant touche une syllabe pendant l'animation, les lettres en chemin sont réunies */
+  const range=()=>document.querySelectorAll('.duo .co').forEach(c=>{c.getAnimations().forEach(a=>a.cancel());c.style.transform='';c.parentNode.style.left='0px';});
+  async function tout(){
+    stop();const r=run;li.forEach(b=>{b.innerHTML='';b.disabled=true;});an.forEach(a=>a.classList.remove('vu'));
+    $('er').className='ear w';$('er').innerHTML=SOUND+'Revoir';$('gj').className='ear';$('gj').innerHTML=PLAY+'Jouer';
+    msg('Regarde, les lettres se rencontrent !');
+    for(let i=0,k=0;i<G.length;i++){for(const _ of G[i].s)if(!await rencontre(li[k++],r))return;if(!await animal(i,r))return;}
+    msg('Tu es prêt ? On joue !');$('gj').classList.add('go');
+  }
+  pose(li[0]);
+  $('er').onclick=tout;
+  li.forEach(b=>b.onclick=()=>{stop();range();rencontre(b,run);});
+  an.forEach((a,i)=>a.onclick=()=>{stop();range();eteint();one(F(G[i].snd));});
+  $('gj').onclick=()=>{start(true);show();say(F('p_lire'));};
 }
 function start(jeu){
   stop();d=deck();k=0;
