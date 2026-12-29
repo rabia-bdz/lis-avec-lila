@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png?v=3">
 <link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192.png?v=3">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=3">
-<link rel="stylesheet" href="../jeu.css?v=11">
+<link rel="stylesheet" href="../jeu.css?v=14">
 </head>
 <body>
 <div class="wrap">
@@ -31,11 +31,11 @@
   <div class="ask"><img id="ines" src="../../a/img/ines_face.jpg" alt="Inès"><h1 class="msg" id="msg" aria-live="polite"></h1></div>
   <div class="bar"><div><i id="fill"></i></div><span id="count"></span></div>
   <main id="m"></main>
-  <div class="parents"><b>Pour les parents</b>Objectif : ne plus confondre b et d. Les lettres b et d se ressemblent : on regarde de quel côté est le rond. Votre enfant ferme les poings et lève les pouces, les paumes tournées vers lui, comme Adem : il voit b, puis d. Pendant le jeu, il peut vérifier avec ses mains, lire la syllabe à voix haute, puis appuyer sur « Réponse ». Plus simple : aidez-le à placer ses mains et travaillez seulement le b et la belette. Plus difficile : il lit sans ses mains, puis il passe à la cursive.</div>
+  <div class="parents"><b>Pour les parents</b>Objectif : ne plus confondre b et d. Les lettres b et d se ressemblent : on regarde de quel côté est le rond. Votre enfant ferme les mains, lève les pouces et regarde ses doigts (les paumes sont tournées vers lui) : sa main gauche fait le b, sa main droite fait le d. Adem est en face, comme dans un miroir. Pendant le jeu, il peut vérifier avec ses mains, lire la syllabe à voix haute, puis appuyer sur « Réponse ». Plus simple : aidez-le à placer ses mains et travaillez seulement le b et la belette. Plus difficile : il lit sans ses mains, puis il passe à la cursive.</div>
 </div>
 <div class="party" id="party" aria-hidden="true"></div>
-<script>window.JEU={s:['ba','be','bi','bo','bu','by','da','de','di','do','du','dy'],n:3,a:[{l:'b',k:'#F0468F',img:'../../b/img/belette_n.jpg',mot:'belette',snd:'p_b',t:2000},{l:'d',k:'#8B5CF6',img:'../../d/img/dinosaure_n.jpg',mot:'dinosaure',snd:'p_d',t:2290}]};</script>
-<script src="../jeu.js?v=14"></script>
+<script>window.JEU={s:['ba','be','bi','bo','bu','by','da','de','di','do','du','dy'],n:3,a:[{l:'b',k:'#F0468F',img:'../../b/img/belette_n.jpg',mot:'belette',snd:'p_b',t:[1660,3220,4840,6220],main:'gauche'},{l:'d',k:'#8B5CF6',img:'../../d/img/dinosaure_n.jpg',mot:'dinosaure',snd:'p_d',t:[2660,4200,6500,7980],main:'droite'}],et:'B et D : regarde bien !',lec:[{l:'B',u:'https://youtu.be/viKVqkjKGy0',img:'../img/lecon-b.jpg'},{l:'D',u:'https://youtu.be/nMt4Abze6aU',img:'../img/lecon-d.jpg'}]};</script>
+<script src="../jeu.js?v=17"></script>
 <script data-goatcounter="https://lisaveclila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

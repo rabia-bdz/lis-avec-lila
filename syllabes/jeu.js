@@ -18,15 +18,15 @@ const au=new Audio();let run=0,done=null;
 function stop(){run++;au.pause();if(done){done();done=null;}}
 function one(src){return new Promise(res=>{done=res;const end=()=>{if(done===res)done=null;res();};au.onended=end;au.onerror=end;au.src=src;const p=au.play();if(p)p.catch(end);});}
 async function say(...l){stop();const r=run;for(const s of l){if(r!==run)return;typeof s==='number'?await wait(s):await one(s);}}
-const F=n=>(window.SND||{})[n]||`../snd/${n}.mp3?s=4`;
+const F=n=>(window.SND||{})[n]||`../snd/${n}.mp3?s=5`;
 let e='min';try{e=localStorage.getItem('syl-ecriture')||'min';}catch(x){}
 let d=[],k=0,state='start';
 function msg(t){if($('msg').textContent===t)return;$('msg').textContent=t;const f=$('ines');f.classList.remove('talk');void f.offsetWidth;f.classList.add('talk');}
 /* pages en deux étapes : 1. je révise la règle, 2. l'entraînement de ninja, avec la leçon YouTube à revoir */
 const L=JEU.lec;
-const carteLec=()=>L?L.map(x=>`<a class="lec" href="${x.u}" target="_blank" rel="noopener"><span class="im"><img src="${x.img}" alt=""></span><span><b>Tu veux revoir la leçon du&nbsp;${x.l}&nbsp;?</b><em>Tu peux la regarder autant de fois que tu veux&nbsp;!</em></span></a>`).join(''):'';
+const carteLec=()=>L?`<div class="lecs">${L.map(x=>`<a class="lec" href="${x.u}" target="_blank" rel="noopener"><span class="im"><img src="${x.img}" alt=""></span><span><b>Tu veux revoir la leçon du&nbsp;${x.l}&nbsp;?</b><em>Tu peux la regarder autant de fois que tu veux&nbsp;!</em></span></a>`).join('')}</div>`:'';
 function etapes(){
-  if(!L)return;document.body.classList.add('etapes');const un=state==='rappel';
+  if(!L&&!JEU.et)return;document.body.classList.add('etapes');const un=state==='rappel';
   if(!$('steps')){const d=document.createElement('div');d.className='steps';d.id='steps';d.innerHTML=`<button id="s1"><b>1</b>Je révise la règle</button>${NEXT}<button id="s2"><b>2</b>Entraînement de ninja</button>`;document.querySelector('.ask').before(d);
     $('s1').onclick=()=>{if(state!=='rappel')rappel();};$('s2').onclick=()=>{if(state==='rappel')$('gj').click();};}
   $('s1').toggleAttribute('aria-current',un);$('s2').toggleAttribute('aria-current',!un);$('s1').className=un?'':'ok';$('s1').firstChild.textContent=un?'1':'✓';
@@ -77,7 +77,7 @@ const FORME={
 function rappelForme(){
   const G=JEU.m;
   $('m').innerHTML=`<div class="sc" id="sc">${G.map(g=>`<div class="mo fo" style="--k:${g.k}"><button class="fm" aria-label="Le grand ${g.l.toUpperCase()} devient le petit ${g.l}"><svg viewBox="26 -16 248 298" style="--v:${g.v}"><path class="lg" d="M30 210H270"/><path class="ro"/><path class="ba"/></svg></button><button class="an"><img src="${g.img}" alt=""><p><em>${g.mot[0]}</em>${g.mot.slice(1)}</p></button></div>`).join('')}</div>
-  <div class="acts" style="margin-bottom:22px"><button class="ear go" id="er">${PLAY}Regarder</button><button class="ear w" id="gj">${AT}</button></div>`;
+  <div class="acts" style="margin-bottom:22px"><button class="ear go" id="er">${PLAY}Regarder</button><button class="ear w" id="gj">${AT}</button></div>${carteLec()}`;
   paint();
   const fm=[...document.querySelectorAll('.fm')],an=[...document.querySelectorAll('.an')];
   const trace=(i,t)=>{const [b,o]=FORME[G[i].l](t);fm[i].querySelectorAll('.ba').forEach(x=>x.setAttribute('d',b));fm[i].querySelectorAll('.ro').forEach(x=>x.setAttribute('d',o));};
@@ -108,19 +108,26 @@ function rappelForme(){
 function rappelAdem(){
   const G=JEU.a,ld=(i,x,y,h,r)=>`M${x} ${y}V${y+h}`,rond=(i,x,y,h,r)=>{const c=i?x-r:x+r,b=y+h-r;return`M${x} ${b}a${r} ${r} 0 1 ${i?0:1} ${i?-2*r:2*r} 0a${r} ${r} 0 1 ${i?0:1} ${i?2*r:-2*r} 0`;};
   const lettre=(i,x,y,h,r)=>`<path pathLength="1" d="${ld(i,x,y,h,r)}"/><path pathLength="1" d="${rond(i,x,y,h,r)}"/>`;
-  $('m').innerHTML=`<div class="sc ad" id="sc"><div class="ham"><svg viewBox="0 0 622 824" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Adem lève les deux pouces"><image href="../img/adem_pouces.webp" width="622" height="824"/>${G.map((g,i)=>`<g class="tr" style="--k:${g.k}">${lettre(i,i?384:238,512,140,30)}</g>`).join('')}</svg></div>
+  $('m').innerHTML=`<div class="sc ad" id="sc"><div class="ham"><svg viewBox="0 0 622 824" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Adem lève les deux pouces"><image class="rf" href="../img/adem_pouces.webp" width="622" height="824"/><image class="rb" href="../img/adem_b.webp" width="622" height="824"/><image class="rd" href="../img/adem_d.webp" width="622" height="824"/>${G.map((g,i)=>`<g class="tr" style="--k:${g.k}"><circle class="ha" cx="${i?376:240}" cy="578" r="92"/>${lettre(i,i?384:238,512,140,30)}</g>`).join('')}</svg></div>
   ${G.map((g,i)=>`<button class="sd sd${i}" style="--k:${g.k}" aria-label="${g.l} comme ${g.mot}"><svg viewBox="0 0 120 200">${lettre(i,i?96:24,14,172,42)}</svg><span class="an2"><img src="${g.img}" alt=""><p><em>${g.mot[0]}</em>${g.mot.slice(1)}</p></span></button>`).join('')}</div>
-  <div class="acts" style="margin-bottom:22px"><button class="ear go" id="er">${PLAY}Regarder</button><button class="ear w" id="gj">${AT}</button></div>`;
+  <div class="acts" style="margin-bottom:22px"><button class="ear go" id="er">${PLAY}Regarder</button><button class="ear w" id="gj">${AT}</button></div>${carteLec()}`;
   paint();
   const tr=[...document.querySelectorAll('.tr')],sd=[...document.querySelectorAll('.sd')];
+  /* Adem regarde sa main (b ou d), ou l'enfant (rien) */
+  const oeil=c=>{$('sc').classList.toggle('vb',c==='b');$('sc').classList.toggle('vd',c==='d');};
+  const trait=(i,n)=>[tr[i],sd[i]].forEach(x=>x.querySelectorAll('path')[n].classList.add('ok'));
+  /* n = 0 : la barre (le pouce), n = 1 : le rond (les doigts). Pour b, la barre d'abord ; pour d, le rond d'abord. */
   async function cote(i,r){
-    tr[i].classList.add('vu');sd[i].classList.add('lt');const v=one(F(G[i].snd));await wait(G[i].t);if(r!==run)return false;sd[i].classList.add('vu');await v;await wait(700);return r===run;
+    const g=G[i],v=one(F(g.snd));let t=0;tr[i].classList.add('main');oeil(g.l);msg(`Regarde ta main ${g.main}.`);
+    const suite=[()=>{msg(i?'Les doigts font le rond…':'Le pouce fait la barre…');trait(i,i?1:0);},()=>{msg(i?'… et le pouce fait la barre.':'… et les doigts font le rond.');trait(i,i?0:1);},()=>{tr[i].classList.remove('main');oeil();msg(`C'est la lettre ${g.l.toUpperCase()}, comme ${g.mot} !`);},()=>sd[i].classList.add('vu')];
+    for(let k=0;k<4;k++){await wait(g.t[k]-t);if(r!==run)return false;t=g.t[k];suite[k]();}
+    await v;await wait(800);return r===run;
   }
   async function tout(){
-    stop();const r=run;[...tr,...sd].forEach(x=>x.classList.remove('vu','lt'));$('sc').classList.remove('hop');void $('sc').offsetWidth;$('sc').classList.add('hop');
+    stop();const r=run;[...tr,...sd].forEach(x=>{x.classList.remove('vu','main');x.querySelectorAll('path').forEach(p=>p.classList.remove('ok'));});oeil();$('sc').classList.remove('hop');void $('sc').offsetWidth;$('sc').classList.add('hop');
     $('er').className='ear w';$('er').innerHTML=SOUND+'Revoir';$('gj').className='ear';
-    msg('Fais comme Adem : lève les deux pouces !');await wait(400);if(r!==run)return;await one(F('p_adem'));await wait(2500);if(r!==run)return;
-    for(let i=0;i<2;i++){msg(`${i?'Et ici':'Ici'}, c'est la lettre ${G[i].l.toUpperCase()}, comme ${G[i].mot} !`);if(!await cote(i,r))return;}
+    msg('Fais comme Adem : lève les pouces et regarde tes doigts !');await wait(400);if(r!==run)return;const v=one(F('p_adem'));await wait(4250);if(r!==run)return;oeil('b');await v;await wait(600);if(r!==run)return;oeil('d');await wait(1100);if(r!==run)return;oeil();await wait(800);if(r!==run)return;
+    for(let i=0;i<2;i++)if(!await cote(i,r))return;
     msg('À toi, super ninja !');$('gj').classList.add('go');await one(F('e_pret'));
   }
   $('er').onclick=tout;
@@ -128,7 +135,7 @@ function rappelAdem(){
   $('gj').onclick=()=>{start(true);show();say(F('p_lire'));};
 }
 function rappel(){
-  stop();state='rappel';msg('Rappel : regarde et écoute.');
+  stop();state='rappel';msg(JEU.et||'Rappel : regarde et écoute.');
   if(JEU.a)return rappelAdem();if(JEU.m)return rappelForme();
   $('m').innerHTML=`<div class="rap">${JEU.r.map(x=>`<button class="rg" style="--k:${x.k}"><span class="eq"><b>${cas(JEU.l)}</b>${NEXT}<span>${x.v.map(v=>`<i>${cas(v)}</i>`).join('')}</span></span><img src="${x.img}" alt="${x.mot}"><p>${x.txt} <em>${x.son}</em> <br>comme <em>${x.mot[0]}</em>${x.mot.slice(1)}</p></button>`).join('')}</div>
   <div class="acts" style="margin-bottom:22px"><button class="ear w" id="er">${SOUND}Écouter</button><button class="ear" id="gj">${AT}</button></div>`;
