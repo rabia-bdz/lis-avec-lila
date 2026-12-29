@@ -17,7 +17,7 @@ const au=new Audio();let run=0,done=null;
 function stop(){run++;au.pause();if(done){done();done=null;}}
 function one(src){return new Promise(res=>{done=res;const end=()=>{if(done===res)done=null;res();};au.onended=end;au.onerror=end;au.src=src;const p=au.play();if(p)p.catch(end);});}
 async function say(...l){stop();const r=run;for(const s of l){if(r!==run)return;typeof s==='number'?await wait(s):await one(s);}}
-const F=n=>(window.SND||{})[n]||`../snd/${n}.mp3?s=2`;
+const F=n=>(window.SND||{})[n]||`../snd/${n}.mp3?s=3`;
 let e='min';try{e=localStorage.getItem('syl-ecriture')||'min';}catch(x){}
 let d=[],k=0,state='start';
 function msg(t){if($('msg').textContent===t)return;$('msg').textContent=t;const f=$('ines');f.classList.remove('talk');void f.offsetWidth;f.classList.add('talk');}
