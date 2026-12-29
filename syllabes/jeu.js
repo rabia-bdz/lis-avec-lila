@@ -13,6 +13,7 @@ function deck(){
   for(let t=0;t<2000;t++){const d=shuffle(all);if(d.every((s,i)=>!i||son(s)!==son(d[i-1])))return d;}
   return shuffle(all);
 }
+const AT='<img class="kf" src="../img/ines_kungfu.webp" alt="">À toi !';
 const au=new Audio();let run=0,done=null;
 function stop(){run++;au.pause();if(done){done();done=null;}}
 function one(src){return new Promise(res=>{done=res;const end=()=>{if(done===res)done=null;res();};au.onended=end;au.onerror=end;au.src=src;const p=au.play();if(p)p.catch(end);});}
@@ -42,7 +43,7 @@ function paint(){
 }
 function acts(){
   $('card').classList.toggle('lu',state==='lu');
-  $('acts').innerHTML=state==='start'?`<button class="ear go" id="go">${PLAY}Jouer</button>`:
+  $('acts').innerHTML=state==='start'?`<button class="ear go at" id="go">${AT}</button>`:
     state==='lire'?`<button class="ear" id="rep">${SOUND}Réponse</button>`:
     `<button class="ear w" id="re">${SOUND}Réécouter</button><button class="ear" id="nx">${NEXT}${k+1<d.length?'Suivante':'Terminer'}</button>`;
   const on=(id,f)=>{if($(id))$(id).onclick=f;};
@@ -76,7 +77,7 @@ const FORME={
 function rappelForme(){
   const G=JEU.m;
   $('m').innerHTML=`<div class="sc" id="sc">${G.map(g=>`<div class="mo fo" style="--k:${g.k}"><button class="fm" aria-label="Le grand ${g.l.toUpperCase()} devient le petit ${g.l}"><svg viewBox="26 -16 248 298" style="--v:${g.v}"><path class="lg" d="M30 210H270"/><path class="ro"/><path class="ba"/></svg></button><button class="an"><img src="${g.img}" alt=""><p><em>${g.mot[0]}</em>${g.mot.slice(1)}</p></button></div>`).join('')}</div>
-  <div class="acts" style="margin-bottom:22px"><button class="ear go" id="er">${PLAY}Regarder</button><button class="ear w" id="gj">Jouer</button></div>`;
+  <div class="acts" style="margin-bottom:22px"><button class="ear go" id="er">${PLAY}Regarder</button><button class="ear w" id="gj">${AT}</button></div>`;
   paint();
   const fm=[...document.querySelectorAll('.fm')],an=[...document.querySelectorAll('.an')];
   const trace=(i,t)=>{const [b,o]=FORME[G[i].l](t);fm[i].querySelectorAll('.ba').forEach(x=>x.setAttribute('d',b));fm[i].querySelectorAll('.ro').forEach(x=>x.setAttribute('d',o));};
@@ -91,10 +92,10 @@ function rappelForme(){
   async function animal(i,r){an[i].classList.add('vu');await one(F(G[i].snd));if(r!==run)return false;await wait(400);return r===run;}
   async function tout(){
     stop();const r=run;an.forEach(a=>a.classList.remove('vu'));fm.forEach((f,i)=>{f.classList.remove('va');f.style.visibility=i?'hidden':'';});
-    $('er').className='ear w';$('er').innerHTML=SOUND+'Revoir';$('gj').className='ear';$('gj').innerHTML=PLAY+'Jouer';
+    $('er').className='ear w';$('er').innerHTML=SOUND+'Revoir';$('gj').className='ear';$('gj').innerHTML=AT;
     msg('Regarde, la grande lettre devient petite !');
     for(let i=0;i<G.length;i++)if(!await forme(i,r)||!await animal(i,r))return;
-    msg('Tu es prêt ? On joue !');$('gj').classList.add('go');
+    msg('À toi, super ninja !');$('gj').classList.add('go');await one(F('e_pret'));
   }
   trace(0,0);fm[1].style.visibility='hidden';
   const vues=()=>an.forEach((a,j)=>{if(a.classList.contains('vu'))fini(j);});
@@ -107,7 +108,7 @@ function rappel(){
   stop();state='rappel';msg('Rappel : regarde et écoute.');
   if(JEU.m)return rappelForme();
   $('m').innerHTML=`<div class="rap">${JEU.r.map(x=>`<button class="rg" style="--k:${x.k}"><span class="eq"><b>${cas(JEU.l)}</b>${NEXT}<span>${x.v.map(v=>`<i>${cas(v)}</i>`).join('')}</span></span><img src="${x.img}" alt="${x.mot}"><p>${x.txt} <em>${x.son}</em> <br>comme <em>${x.mot[0]}</em>${x.mot.slice(1)}</p></button>`).join('')}</div>
-  <div class="acts" style="margin-bottom:22px"><button class="ear w" id="er">${SOUND}Écouter</button><button class="ear" id="gj">${PLAY}Jouer</button></div>`;
+  <div class="acts" style="margin-bottom:22px"><button class="ear w" id="er">${SOUND}Écouter</button><button class="ear" id="gj">${AT}</button></div>`;
   paint();
   if(JEU.r[0].s)return rappelAnime();
   document.querySelectorAll('.rg').forEach((b,i)=>b.onclick=()=>lireRappel([i]));
@@ -119,7 +120,7 @@ const VA=600; /* durée du trajet de la consonne, en millisecondes */
 function rappelAnime(){
   const G=JEU.r;
   $('m').innerHTML=`<div class="sc" id="sc">${G.map(g=>`<div class="mo" style="--k:${g.k}"><div class="li">${g.s.map(t=>`<button disabled data-t="${t}" aria-label="${t}"></button>`).join('')}</div><button class="an"><img src="${g.img}" alt=""${g.pos?` style="object-position:${g.pos} 40%"`:''}><p><em>${g.mot[0]}</em>${g.mot.slice(1)}</p></button></div>`).join('')}</div>
-  <div class="acts" style="margin-bottom:22px"><button class="ear go" id="er">${PLAY}Regarder</button><button class="ear w" id="gj">${L?"Commencer l'entraînement":'Jouer'}</button></div>${carteLec()}`;
+  <div class="acts" style="margin-bottom:22px"><button class="ear go" id="er">${PLAY}Regarder</button><button class="ear w" id="gj">${AT}</button></div>${carteLec()}`;
   if(L)msg(`La règle du ${L[0].l}`);paint();
   const li=[...document.querySelectorAll('.li button')],an=[...document.querySelectorAll('.an')];
   const eteint=()=>document.querySelectorAll('.duo').forEach(d=>d.classList.remove('va','lu'));
@@ -161,7 +162,7 @@ function rappelAnime(){
   }
   async function tout(){
     stop();const r=run;document.querySelectorAll('.dx').forEach(x=>x.remove());li.forEach(b=>{b.innerHTML='';b.disabled=true;});an.forEach(a=>a.classList.remove('vu'));
-    $('er').className='ear w';$('er').innerHTML=SOUND+'Revoir';$('gj').className='ear';$('gj').innerHTML=PLAY+(L?"Commencer l'entraînement":'Jouer');
+    $('er').className='ear w';$('er').innerHTML=SOUND+'Revoir';$('gj').className='ear';$('gj').innerHTML=AT;
     if(L){msg(`On révise la règle du ${L[0].l} !`);await one(F(JEU.dit));if(r!==run)return;await wait(250);if(r!==run)return;if(JEU.sons&&!await deuxSons(r))return;}
     msg('Regarde, les lettres se rencontrent !');
     for(let i=0,k=0;i<G.length;i++){for(const _ of G[i].s)if(!await rencontre(li[k++],r))return;if(!await animal(i,r))return;}
