@@ -122,6 +122,8 @@ footer{text-align:center;color:var(--muted);font-size:15px;margin:24px 0 8px}
 .off{pointer-events:none}
 .gone{visibility:hidden}
 .pics{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+/* 4 images : toutes visibles sans faire défiler */
+.pics:has(button:nth-child(3)){max-width:max(330px,calc((100vh - 370px)*1.75));margin:0 auto}
 .pics button{border-radius:24px;overflow:hidden;background:#fff;box-shadow:var(--shadow);transition:opacity .25s}
 .show{font-family:var(--ecr);font-weight:700;color:var(--red);font-size:clamp(60px,12vw,104px);line-height:1.25;margin-bottom:8px}
 /* découverte */
