@@ -39,19 +39,32 @@ svg{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:2.4;st
 .pill{display:inline-flex;align-items:center;gap:9px;min-height:48px;background:#fff;border-radius:999px;padding:8px 18px;font-size:17px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
 .sp{flex:1}
 /* accueil */
-.hero{position:relative;border-radius:34px;overflow:hidden;background:var(--mint-d);color:#fff;display:grid;grid-template-columns:1.05fr 1fr;align-items:stretch}
-.hero>div{padding:30px 32px;align-self:center}
-.hero>img{height:100%;min-height:250px;aspect-ratio:auto}
-h1{font-size:clamp(33px,5vw,54px);line-height:1.04;font-weight:700}
-.hero p{font-family:Andika;font-weight:400;font-size:19px;line-height:1.4;margin:12px 0 20px}
+.hero{position:relative;border-radius:34px;overflow:hidden;background:var(--mint-d);color:#fff;display:grid;grid-template-columns:1fr 300px;align-items:stretch}
+.hero>div{padding:18px 28px 22px;align-self:center}
+.hero>img{position:absolute;inset:0 0 0 auto;width:300px;height:100%;aspect-ratio:auto}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.04;font-weight:700}
+.hero p{font-family:Andika;font-weight:400;font-size:19px;line-height:1.4;margin:6px 0 12px}
 .big{display:inline-flex;align-items:center;gap:12px;background:#FFC83D;color:var(--ink);border-radius:999px;font-size:22px;padding:15px 28px;box-shadow:0 6px 0 #C58F0A;transition:transform .12s}
 .big:active{transform:translateY(5px);box-shadow:0 1px 0 #C58F0A}
 h2{font-size:clamp(25px,3.2vw,33px);font-weight:700;margin:30px 4px 14px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.st{background:#fff;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);text-align:left;display:flex;flex-direction:column;transition:transform .15s}
-.st:hover{transform:translateY(-3px)}
-.st .lt{background:var(--c);color:#fff;font-family:Andika;font-weight:700;font-size:clamp(32px,4vw,44px);line-height:1;padding:10px 16px 14px;white-space:nowrap}
-.st .nm{padding:11px 16px 0;font-size:17px;line-height:1.2;flex:1}
+.rail{position:relative}
+.steps{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:4px;padding:8px 4px 16px;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.arr{position:absolute;top:42%;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:var(--shadow);display:grid;place-items:center;z-index:2;transform:translateY(-50%)}
+.arr.l{left:-12px}.arr.r{right:-12px}.arr svg{width:1.5em;height:1.5em}
+.dots{display:flex;gap:6px;justify-content:center;margin:0 0 14px}.dots i{width:9px;height:9px;border-radius:999px;background:#CFD6E4;transition:width .2s}.dots i.on{background:var(--mint-d);width:24px}
+.apercu{background:#fff;border-radius:26px;box-shadow:var(--shadow);border-left:12px solid var(--c);padding:18px 22px;display:grid;grid-template-columns:1fr auto;gap:12px 22px;align-items:center}
+.apercu .ti{font-size:clamp(21px,2.6vw,26px);line-height:1.15}.apercu .ti b{color:var(--c)}
+.syl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.syl span{background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);font-family:Andika;font-weight:700;font-size:23px;padding:3px 13px;border-radius:12px}
+.jeux{display:flex;flex-wrap:wrap;gap:6px;font-family:Andika;font-weight:400;font-size:15px;color:var(--muted)}.jeux span{background:#EEF1F7;border-radius:999px;padding:3px 11px}
+.zoo{display:flex;gap:8px}.zoo img{width:86px;height:86px;border-radius:16px;aspect-ratio:1}
+.apercu .big{grid-column:1/-1;justify-self:start;font-size:20px;padding:12px 24px}
+.st{flex:none;width:176px;scroll-snap-align:start;background:#fff;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);text-align:left;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s;border:4px solid transparent}
+.st:hover,.st:focus-visible{transform:translateY(-5px)}
+.st.on{border-color:var(--c);transform:translateY(-5px)}
+.st img{aspect-ratio:4/3}
+.st .lt{background:var(--c);color:#fff;font-family:Andika;font-weight:700;font-size:28px;line-height:1;padding:8px 14px 11px;white-space:nowrap;letter-spacing:.1em}
+.st .nm{padding:9px 13px 0;font-size:15px;line-height:1.2;flex:1}
 .stars{display:flex;gap:4px;padding:8px 14px 13px}
 .stars i{width:22px;height:22px;background:#DDE2EC;clip-path:polygon(50% 0,63% 34%,100% 37%,71% 60%,81% 96%,50% 76%,19% 96%,29% 60%,0 37%,37% 34%)}
 .stars i.on{background:#F5A800}
@@ -69,6 +82,7 @@ h2{font-size:clamp(25px,3.2vw,33px);font-weight:700;margin:30px 4px 14px}
 footer{text-align:center;color:var(--muted);font-size:15px;margin:24px 0 8px}
 /* page d'une étape */
 .ban{background:var(--c);color:#fff;border-radius:30px;padding:20px 28px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.vo{font-size:1em;opacity:.45;font-weight:700}
 .ban b{font-family:Andika;font-size:clamp(44px,8vw,76px);line-height:1}
 .ban h1{font-size:clamp(25px,4vw,38px);flex:1}
 .games{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
@@ -131,19 +145,22 @@ footer{text-align:center;color:var(--muted);font-size:15px;margin:24px 0 8px}
 .a{background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);min-height:44px}
 .a .word{font-size:23px;margin:7px 4px 9px;font-family:var(--ecr)}
 .a.lock{background:#E6EAF2;box-shadow:none;display:grid;place-items:center;aspect-ratio:15/12;color:#8791A5;font-size:44px}
-@media(max-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:640px){.grille,.grille.g5{grid-template-columns:repeat(2,1fr);gap:12px}.grille.g5{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr}.hero>img{min-height:0;aspect-ratio:16/9;order:-1}.hero>div{padding:20px 22px 26px}.steps{grid-template-columns:1fr 1fr;gap:12px}.games{grid-template-columns:1fr;gap:12px}.g{min-height:0;padding:13px;gap:13px}.g .pic{width:88px;height:66px;font-size:20px}.g strong{font-size:19px}.pill{padding:8px 14px;font-size:16px}.ear span{display:none}.ear{padding:10px 17px}.ask img{width:52px;height:52px}.tile{min-width:92px;min-height:80px;padding:2px 14px 6px}.row,.pics{gap:12px}.row:has(.tile:nth-child(4)){display:grid;grid-template-columns:1fr 1fr;max-width:290px;margin:0 auto}.seg button{padding:0 11px;font-size:15px}.set>span{width:100%}}
+@media(min-width:861px){.hero{grid-template-columns:1fr 210px}.hero>img{width:210px}.hero>div{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:20px}.hero .big{grid-area:1/2/3/3}.hero p{margin-bottom:0}h2{margin:18px 4px 4px}}
+@media(max-width:860px){.arr{display:none}}
+@media(max-width:640px){.grille,.grille.g5{grid-template-columns:repeat(2,1fr);gap:12px}.grille.g5{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr 112px}.hero>img{width:112px}.hero>div{padding:16px 14px 20px 18px}.hero p{font-size:16px}.hero .big{font-size:18px;padding:11px 20px}h2{margin:20px 4px 6px}.st{width:150px}.apercu{grid-template-columns:1fr;padding:16px}.zoo{order:-1}.zoo img{width:72px;height:72px}.games{grid-template-columns:1fr;gap:12px}.g{min-height:0;padding:13px;gap:13px}.g .pic{width:88px;height:66px;font-size:20px}.g strong{font-size:19px}.pill{padding:8px 14px;font-size:16px}.ear span{display:none}.ear{padding:10px 17px}.ask img{width:52px;height:52px}.tile{min-width:92px;min-height:80px;padding:2px 14px 6px}.row,.pics{gap:12px}.row:has(.tile:nth-child(4)){display:grid;grid-template-columns:1fr 1fr;max-width:290px;margin:0 auto}.seg button{padding:0 11px;font-size:15px}.set>span{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<script src="mots.js?v=3"></script>
+<script src="mots.js?v=4"></script>
 <script>const F=new Proxy({},{get:(_,p)=>p}); /* chemin du fichier */</script>
 <script>
 /* ---------- outils ---------- */
 const APP=document.getElementById('app');
 const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+/* étapes en attente d'écoute (attente:1 dans mots.js) : visibles seulement avec ?tout */
+if(!/[?&]tout/.test(location.search))for(let i=ETAPES.length;i--;)if(ETAPES[i].attente)ETAPES.splice(i,1);
 const uniq=a=>[...new Set(a)],wait=ms=>new Promise(r=>setTimeout(r,ms));
 const $=(s,p=APP)=>p.querySelector(s),$$=(s,p=APP)=>[...p.querySelectorAll(s)];
 const nom=w=>MOTS[w].l||w,syl=t=>MOTS[t[0]].s[t[1]],art=w=>F[`img/${w}.jpg`];
@@ -161,7 +178,7 @@ const gagne=w=>{if(!S.album.includes(w)){S.album.push(w);save();}};
 /* ---------- sons : un seul à la fois, le nouveau coupe l'ancien ---------- */
 const au=new Audio();let tour=0,fin=null;
 function stop(){tour++;au.pause();if(fin){const f=fin;fin=null;f();}}
-function jouer(src){return new Promise(r=>{const e=()=>{if(fin===e)fin=null;r();};fin=e;au.onended=au.onerror=e;au.src=F[src]+'?s=5';const p=au.play();if(p)p.catch(e);});}
+function jouer(src){return new Promise(r=>{const e=()=>{if(fin===e)fin=null;r();};fin=e;au.onended=au.onerror=e;au.src=F[src]+'?s=6';const p=au.play();if(p)p.catch(e);});}
 /* s:syllabe · m:mot · p:phrase d'Inès · nombre:pause. Les é des fichiers s'écrivent e_ (lé = s_le_.mp3). */
 const fs=x=>`snd/s_${(MEME[x]||x).replace('é','e_')}.mp3`;
 async function dire(...l){stop();const moi=tour;for(const x of l){if(moi!==tour)return false;
@@ -186,8 +203,11 @@ function accueil(){
   const now=Math.max(0,ETAPES.findIndex((e,i)=>nbE(i)<4));effacer=false;
   ecran(`<nav class="nav"><a class="pill" href="../">${ICO.back}Lis avec Lila</a><span class="sp"></span><button class="pill" id="alb">Mes images&nbsp;: ${S.album.length}</button></nav>
   <section class="hero"><div><h1>Le méli-mélo des syllabes</h1><p>Lis une syllabe, trouve l'animal, et remplis ton album&nbsp;!</p><button class="big" id="go">${ICO.play}${S.album.length?'Continuer':'Commencer'}</button></div><img src="${art('lama')}" alt="Un lama dans la montagne"></section>
-  <h2>Choisis une étape</h2>
-  <div class="steps">${ETAPES.map((e,i)=>`<button class="st ${i===now?'now':''}" data-i="${i}" style="--c:${e.c}"><img src="${art(e.img||e.t[0][0])}" alt="" loading="lazy"><span class="lt">${e.n}</span><span class="nm">${e.nom}</span>${etoiles(nbE(i))}</button>`).join('')}</div>
+  <h2>Les ${ETAPES.length} étapes</h2>
+  <div class="rail"><button class="arr l" id="al" aria-label="Étapes précédentes">${ICO.back}</button><button class="arr r" id="ar" aria-label="Étapes suivantes">${ICO.next}</button>
+  <div class="steps" id="steps">${ETAPES.map((e,i)=>`<button class="st ${i===now?'now':''}" data-i="${i}" style="--c:${e.c}" aria-label="Étape ${i+1}, ${e.nom}"><img src="${art(e.img||e.t[0][0])}" alt="" loading="lazy"><span class="lt">${e.n}</span><span class="nm">${e.nom}</span>${etoiles(nbE(i))}</button>`).join('')}</div></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <section class="apercu" id="ap" aria-live="polite"></section>
   <details class="par" id="par"><summary>Pour les parents</summary>
     <div class="set"><span>Niveau</span><div class="seg" id="niv"><button data-v="0">Facile</button><button data-v="1">Défi</button></div></div>
     <div class="set"><span>Écriture</span><div class="seg" id="ecr"><button data-v="min">Minuscules</button><button data-v="maj">Majuscules</button><button data-v="cur">Cursive</button></div></div>
@@ -197,7 +217,19 @@ function accueil(){
     <p><b>Passer à la suite.</b> Quand l'enfant lit 4 syllabes sur 5, deux jours de suite. Aucune étape n'est bloquée.</p>
     <button class="reset" id="rz">Effacer les étoiles et l'album</button></details>
   <footer>Lis avec Lila et Inès</footer>`);
-  $('#go').onclick=()=>etape(now);$('#alb').onclick=album;$$('.st').forEach(b=>b.onclick=()=>etape(+b.dataset.i));
+  $('#go').onclick=()=>etape(now);$('#alb').onclick=album;
+  const steps=$('#steps'),ap=$('#ap');let sel=-1,vu=true;
+  const voir=i=>{sel=i;const e=ETAPES[i],sy=uniq([...e.t.filter(t=>!t[2]).map(syl),...e.plus]).slice(0,6),an=uniq(e.t.map(t=>t[0])).slice(0,4);
+    $$('.st').forEach((b,j)=>b.classList.toggle('on',j===i));ap.style.setProperty('--c',e.c);
+    ap.innerHTML=`<div><p class="ti">Étape ${i+1} · <b>${e.nom}</b></p><div class="syl">${sy.map(x=>`<span>${ecr(x)}</span>`).join('')}</div>
+    <div class="jeux"><span>Je découvre</span><span>Quelle syllabe manque&nbsp;?</span><span>Où est la syllabe&nbsp;?</span><span>Le mot mélangé</span><span>Attrape les syllabes</span></div></div>
+    <div class="zoo">${an.map(w=>`<img src="${art(w)}" alt="" loading="lazy">`).join('')}</div><button class="big" id="ok">${ICO.play}${nbE(i)?'Continuer':'On y va'}&nbsp;!</button>`;
+    $('#ok').onclick=()=>etape(i);$('#dots').innerHTML=ETAPES.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('');};
+  $$('.st').forEach(b=>{const i=+b.dataset.i;
+    b.onpointerenter=ev=>{if(ev.pointerType==='mouse')voir(i);};b.onpointerdown=ev=>{vu=ev.pointerType==='mouse'||i===sel;};b.onfocus=()=>{if(i!==sel)voir(i);};
+    b.onclick=()=>{const ok=vu;vu=true;if(!ok){voir(i);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});return;}etape(i);};});
+  $('#al').onclick=()=>steps.scrollBy({left:-steps.clientWidth*.8,behavior:'smooth'});$('#ar').onclick=()=>steps.scrollBy({left:steps.clientWidth*.8,behavior:'smooth'});
+  voir(now);$$('.st')[now].scrollIntoView({inline:'center',block:'nearest'});window.scrollTo(0,0);
   const seg=()=>{$$('#niv button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='1')===S.defi));$$('#ecr button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.ecr));};seg();
   $$('#niv button').forEach(b=>b.onclick=()=>{S.defi=b.dataset.v==='1';save();seg();});
   $$('#ecr button').forEach(b=>b.onclick=()=>{S.ecr=b.dataset.v;save();police();seg();});
@@ -238,20 +270,20 @@ function bilan(i,jeu,mots){
 function decouvre(i){
   const e=ETAPES[i],l=[];e.t.forEach(t=>{if(!l.some(x=>syl(x)===syl(t)))l.push(t);});let k=0;
   cadre(i,l.length);
-  const voir=()=>{const t=l[k],s=syl(t),m=s.match(/^([bcdfgjklmnprstvz]+)(.+)$/);pas(k+1);
-    dis(m?`<em>${ecr(m[1])}</em> et <em>${ecr(m[2])}</em> se rencontrent.`:'Regarde et écoute.');
-    $('#st').innerHTML=`<button class="meet" id="s" style="width:100%" aria-label="Écouter ${s}">${m?`<span class="c">${ecr(m[1])}</span><span class="v">${ecr(m[2])}</span>`:`<span>${ecr(s)}</span>`}</button><button class="photo" id="w" style="max-width:400px" aria-label="Écouter ${nom(t[0])}"><img src="${art(t[0])}" alt=""></button><div class="word" style="font-size:clamp(32px,6vw,52px);margin:8px 0 14px">${MOTS[t[0]].s.map((x,j)=>(MOTS[t[0]].espace===j?'<span class="esp"></span>':'')+`<span class="${x===s?'son':''}">${ecr(x)}</span>`).join('')}</div><div class="row"><button class="big" id="n">${ICO.next}${k<l.length-1?'Suivant':'On joue !'}</button></div>`;
+  const voir=()=>{const t=l[k],s=syl(t),m=t[2]?null:s.match(/^(ch|qu|[bcdfgjklmnprstvz]+)(.+)$/);pas(k+1);
+    dis(m?`<em>${ecr(m[1])}</em> et <em>${ecr(m[2])}</em> se rencontrent.`:t[2]?'Entre deux voyelles, le <em>s</em> chante&nbsp;: zzz&nbsp;!':'Regarde et écoute.');
+    $('#st').innerHTML=`<button class="meet" id="s" style="width:100%" aria-label="Écouter ${s}">${m?`<span class="c">${ecr(m[1])}</span><span class="v">${ecr(m[2])}</span>`:t[2]?`<span><small class="vo">${ecr(MOTS[t[0]].s[t[1]-1].slice(-1))}</small>${ecr(s)}</span>`:`<span>${ecr(s)}</span>`}</button><button class="photo" id="w" style="max-width:400px" aria-label="Écouter ${nom(t[0])}"><img src="${art(t[0])}" alt=""></button><div class="word" style="font-size:clamp(32px,6vw,52px);margin:8px 0 14px">${MOTS[t[0]].s.map((x,j)=>(MOTS[t[0]].espace===j?'<span class="esp"></span>':'')+`<span class="${x===s?'son':''}">${ecr(x)}</span>`).join('')}</div><div class="row"><button class="big" id="n">${ICO.next}${k<l.length-1?'Suivant':'On joue !'}</button></div>`;
     const joue=()=>dire(m?900:300,{s},700,{m:t[0]});joue();$('#ear').onclick=()=>dire({s},700,{m:t[0]});$('#s').onclick=()=>dire({s});$('#w').onclick=()=>dire({m:t[0]});
     $('#n').onclick=()=>{if(++k<l.length)voir();else trou(i);};};
   voir();
 }
 
 /* mauvaises réponses : seulement des syllabes déjà vues */
-const memeSon={ca:'ka',ko:'co'},mir=(a,b)=>a.slice(1)===b.slice(1)&&/^[bd]/.test(a)&&/^[bd]/.test(b);
+const pareil=(a,b)=>a===b||fs(a)===fs(b),proche=x=>x.replace('è','é'),mir=(a,b)=>proche(a)===proche(b)||a.slice(1)===b.slice(1)&&/^[bd]/.test(a)&&/^[bd]/.test(b);
 function autres(i,s,n){
-  const e=ETAPES[i],ici=uniq([...e.t.map(syl),...e.plus]),avant=uniq(ETAPES.slice(Math.max(0,i-3),i).flatMap(x=>x.t.map(syl)));
-  const ok=x=>x!==s&&memeSon[x]!==s&&memeSon[s]!==x&&(S.defi||!mir(x,s));
-  return uniq([...mix(ici.filter(ok)),...mix(avant.filter(x=>ok(x)&&(i<2||x.length>1)))]).slice(0,n);}
+  const e=ETAPES[i],seul=l=>l.filter(t=>!t[2]).map(syl),ici=uniq([...seul(e.t),...e.plus]),avant=uniq(ETAPES.slice(Math.max(0,i-3),i).flatMap(x=>seul(x.t)));
+  const ok=x=>!pareil(x,s)&&(S.defi||!mir(x,s));
+  return [...mix(ici.filter(ok)),...mix(avant.filter(x=>ok(x)&&(i<2||x.length>1)))].filter((x,j,l)=>l.findIndex(y=>pareil(x,y))===j).slice(0,n);}
 
 /* réponse : coup de pouce après 2 erreurs */
 function repondre(btns,juste,faux,bon){
@@ -277,9 +309,9 @@ function trou(i){
 /* ---------- Où est la syllabe ? ---------- */
 const plat=w=>nom(w);
 function cherche(i){
-  const e=ETAPES[i],q=mix(e.t).slice(0,S.defi?8:5),n=q.length,debut=i===0,tous=Object.keys(MOTS);let k=0;const v=cadre(i,n);
+  const e=ETAPES[i],q=mix(e.t.filter(t=>!t[2])).slice(0,S.defi?8:5),n=q.length,debut=i===0,tous=Object.keys(MOTS);let k=0;const v=cadre(i,n);
   const tourne=()=>{const t=q[k],[w]=t,s=syl(t);pas(k);
-    const son=memeSon[s]||s,bon=x=>debut?!plat(x).startsWith(s):!plat(x).includes(s)&&!plat(x).includes(son);
+    const bon=x=>debut?!plat(x).startsWith(s):!plat(x).includes(s)&&!MOTS[x].s.some(y=>pareil(y,s))&&!(s==='ai'&&/[èê]|ai|ei|et|el|er/.test(plat(x)));
     const pris=mix(tous.filter(x=>x!==w&&bon(x))),vus=pris.filter(x=>ETAPES.slice(0,i+1).some(y=>y.t.some(z=>z[0]===x)));
     const ch=mix([w,...uniq([...vus,...pris]).slice(0,S.defi?3:1)]);
     dis(debut?`Quel mot commence par <em>${ecr(s)}</em>&nbsp;?`:`Dans quel mot entends-tu <em>${ecr(s)}</em>&nbsp;?`);
@@ -311,7 +343,7 @@ function ordre(i){
 
 /* ---------- Attrape les syllabes : toutes les mêmes dans la grille ---------- */
 function attrape(i){
-  const q=[];mix(ETAPES[i].t).forEach(t=>{if(!q.some(x=>syl(x)===syl(t)))q.push(t);});q.splice(S.defi?4:3);
+  const q=[];mix(ETAPES[i].t.filter(t=>!t[2])).forEach(t=>{if(!q.some(x=>syl(x)===syl(t)))q.push(t);});q.splice(S.defi?4:3);
   const n=q.length,but=S.defi?5:3,cases=S.defi?15:8;let k=0;const v=cadre(i,n);
   const tourne=()=>{const t=q[k],[w]=t,s=syl(t),fx=autres(i,s,S.defi?4:2);let pris=0,err=0;pas(k);
     const cons=()=>dis(`Attrape tous les <em>${ecr(s)}</em>&nbsp;: encore ${but-pris}.`);cons();
