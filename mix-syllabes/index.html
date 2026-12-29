@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le mix des syllabes – jeu de lecture CP | Lis avec Lila</title>
+<title>Le méli-mélo des syllabes – jeu de lecture CP | Lis avec Lila</title>
 <meta name="description" content="Des jeux gratuits pour lire ses premières syllabes avec les animaux : compléter un mot, trouver l'animal, remettre les syllabes en ordre. Niveau CP, sans publicité.">
-<meta property="og:title" content="Le mix des syllabes">
+<meta property="og:title" content="Le méli-mélo des syllabes">
 <meta property="og:description" content="Des jeux gratuits pour lire ses premières syllabes avec les animaux.">
 <meta property="og:image" content="https://lis-avec-lila.com/mix-syllabes/img/lama.jpg">
 <meta property="og:url" content="https://lis-avec-lila.com/mix-syllabes/">
@@ -185,7 +185,7 @@ let effacer=false;
 function accueil(){
   const now=Math.max(0,ETAPES.findIndex((e,i)=>nbE(i)<4));effacer=false;
   ecran(`<nav class="nav"><a class="pill" href="../">${ICO.back}Lis avec Lila</a><span class="sp"></span><button class="pill" id="alb">Mes images&nbsp;: ${S.album.length}</button></nav>
-  <section class="hero"><div><h1>Le mix des syllabes</h1><p>Lis une syllabe, trouve l'animal, et remplis ton album&nbsp;!</p><button class="big" id="go">${ICO.play}${S.album.length?'Continuer':'Commencer'}</button></div><img src="${art('lama')}" alt="Un lama dans la montagne"></section>
+  <section class="hero"><div><h1>Le méli-mélo des syllabes</h1><p>Lis une syllabe, trouve l'animal, et remplis ton album&nbsp;!</p><button class="big" id="go">${ICO.play}${S.album.length?'Continuer':'Commencer'}</button></div><img src="${art('lama')}" alt="Un lama dans la montagne"></section>
   <h2>Choisis une étape</h2>
   <div class="steps">${ETAPES.map((e,i)=>`<button class="st ${i===now?'now':''}" data-i="${i}" style="--c:${e.c}"><img src="${art(e.img||e.t[0][0])}" alt="" loading="lazy"><span class="lt">${e.n}</span><span class="nm">${e.nom}</span>${etoiles(nbE(i))}</button>`).join('')}</div>
   <details class="par" id="par"><summary>Pour les parents</summary>
