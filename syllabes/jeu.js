@@ -21,7 +21,17 @@ const F=n=>(window.SND||{})[n]||`../snd/${n}.mp3?s=3`;
 let e='min';try{e=localStorage.getItem('syl-ecriture')||'min';}catch(x){}
 let d=[],k=0,state='start';
 function msg(t){if($('msg').textContent===t)return;$('msg').textContent=t;const f=$('ines');f.classList.remove('talk');void f.offsetWidth;f.classList.add('talk');}
+/* pages en deux étapes : 1. je révise la règle, 2. l'entraînement de ninja, avec la leçon YouTube à revoir */
+const L=JEU.lec;
+const carteLec=()=>L?L.map(x=>`<a class="lec" href="${x.u}" target="_blank" rel="noopener"><span class="im"><img src="${x.img}" alt=""></span><span><b>Tu veux revoir la leçon du&nbsp;${x.l}&nbsp;?</b><em>Tu peux la regarder autant de fois que tu veux&nbsp;!</em></span></a>`).join(''):'';
+function etapes(){
+  if(!L)return;document.body.classList.add('etapes');const un=state==='rappel';
+  if(!$('steps')){const d=document.createElement('div');d.className='steps';d.id='steps';d.innerHTML=`<button id="s1"><b>1</b>Je révise la règle</button>${NEXT}<button id="s2"><b>2</b>Entraînement de ninja</button>`;document.querySelector('.ask').before(d);
+    $('s1').onclick=()=>{if(state!=='rappel')rappel();};$('s2').onclick=()=>{if(state==='rappel')$('gj').click();};}
+  $('s1').toggleAttribute('aria-current',un);$('s2').toggleAttribute('aria-current',!un);$('s1').className=un?'':'ok';$('s1').firstChild.textContent=un?'1':'✓';
+}
 function paint(){
+  etapes();
   document.body.classList.toggle('forme',!!JEU.m&&state==='rappel');
   document.body.classList.toggle('enrappel',state==='rappel');
   document.querySelectorAll('#ecr button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===e));
@@ -109,8 +119,8 @@ const VA=600; /* durée du trajet de la consonne, en millisecondes */
 function rappelAnime(){
   const G=JEU.r;
   $('m').innerHTML=`<div class="sc" id="sc">${G.map(g=>`<div class="mo" style="--k:${g.k}"><div class="li">${g.s.map(t=>`<button disabled data-t="${t}" aria-label="${t}"></button>`).join('')}</div><button class="an"><img src="${g.img}" alt=""${g.pos?` style="object-position:${g.pos} 40%"`:''}><p><em>${g.mot[0]}</em>${g.mot.slice(1)}</p></button></div>`).join('')}</div>
-  <div class="acts" style="margin-bottom:22px"><button class="ear go" id="er">${PLAY}Regarder</button><button class="ear w" id="gj">Jouer</button></div>`;
-  paint();
+  <div class="acts" style="margin-bottom:22px"><button class="ear go" id="er">${PLAY}Regarder</button><button class="ear w" id="gj">${L?"Commencer l'entraînement":'Jouer'}</button></div>${carteLec()}`;
+  if(L)msg(`La règle du ${L[0].l}`);paint();
   const li=[...document.querySelectorAll('.li button')],an=[...document.querySelectorAll('.an')];
   const eteint=()=>document.querySelectorAll('.duo').forEach(d=>d.classList.remove('va','lu'));
   /* place les deux lettres : la voyelle à droite de la ligne, la consonne tout à gauche */
@@ -131,12 +141,24 @@ function rappelAnime(){
   async function animal(i,r){an[i].classList.add('vu');await one(F(G[i].snd));if(r!==run)return false;await wait(400);return r===run;}
   /* si l'enfant touche une syllabe pendant l'animation, les lettres en chemin sont réunies */
   const range=()=>document.querySelectorAll('.duo .co').forEach(c=>{c.getAnimations().forEach(a=>a.cancel());c.style.transform='';c.parentNode.style.left='0px';});
+  /* la lettre fait deux sons (chaque bulle apparaît quand Inès dit le son), puis on regarde la lettre qui vient après */
+  async function deuxSons(r){
+    const l=JEU.l,s=JEU.sons,x=document.createElement('div');x.className='dx';
+    x.innerHTML=`<i style="--k:${G[0].k}">${s[0]}</i><div class="dl"><b>${cas(l)}</b><u>?</u></div><i style="--k:${G[1].k}">${s[1]}</i>`;$('sc').append(x);
+    const [g,d]=x.querySelectorAll('i'),b=x.querySelector('b'),u=x.querySelector('u'),ok=()=>r===run;
+    msg(`La lettre ${L[0].l} fait deux sons : « ${s[0]} » ou « ${s[1]} » !`);await wait(400);if(!ok())return false;
+    let v=one(F(JEU.dsn));await wait(JEU.t[0]);if(!ok())return false;g.classList.add('vu');await wait(JEU.t[1]-JEU.t[0]);if(!ok())return false;d.classList.add('vu');await v;await wait(500);if(!ok())return false;
+    msg('Regarde la lettre qui vient après !');x.classList.add('b');v=one(F('d_apres'));await wait(1800);
+    for(const [t,o,k] of [['a',g,G[0].k],['e',d,G[1].k]]){if(!ok())return false;u.textContent=cas(t);b.style.color=k;g.classList.remove('on');o.classList.add('on');await wait(1300);}
+    await v;if(!ok())return false;x.remove();return true;
+  }
   async function tout(){
-    stop();const r=run;li.forEach(b=>{b.innerHTML='';b.disabled=true;});an.forEach(a=>a.classList.remove('vu'));
-    $('er').className='ear w';$('er').innerHTML=SOUND+'Revoir';$('gj').className='ear';$('gj').innerHTML=PLAY+'Jouer';
+    stop();const r=run;document.querySelectorAll('.dx').forEach(x=>x.remove());li.forEach(b=>{b.innerHTML='';b.disabled=true;});an.forEach(a=>a.classList.remove('vu'));
+    $('er').className='ear w';$('er').innerHTML=SOUND+'Revoir';$('gj').className='ear';$('gj').innerHTML=PLAY+(L?"Commencer l'entraînement":'Jouer');
+    if(L){msg(`On révise la règle du ${L[0].l} !`);await one(F(JEU.dit));if(r!==run)return;await wait(250);if(r!==run)return;if(JEU.sons&&!await deuxSons(r))return;}
     msg('Regarde, les lettres se rencontrent !');
     for(let i=0,k=0;i<G.length;i++){for(const _ of G[i].s)if(!await rencontre(li[k++],r))return;if(!await animal(i,r))return;}
-    msg('Tu es prêt ? On joue !');$('gj').classList.add('go');
+    msg(L?'Tu es prêt ? À toi, super ninja !':'Tu es prêt ? On joue !');$('gj').classList.add('go');if(L)await one(F('e_pret'));
   }
   pose(li[0]);
   $('er').onclick=tout;
@@ -155,7 +177,7 @@ function win(){
   state='end';msg('Bravo, super ninja !');const g=['#F43F5E','#F59E0B','#EAB308','#10B981','#3B82F6','#8B5CF6'];
   $('m').innerHTML=`<div class="end"><img src="../../a/img/ines_bravo.jpg" alt="Inès"><div><h2>Tu as gagné !</h2><p>Tu as lu ${d.length} syllabes. Voici ta ceinture <span style="white-space:nowrap">arc-en-ciel</span>.</p>
   <svg class="belt" viewBox="0 0 420 110" role="img" aria-label="Ceinture arc-en-ciel"><defs><linearGradient id="gr">${g.map((c,i)=>`<stop offset="${i/5}" stop-color="${c}"/>`).join('')}</linearGradient></defs><rect x="4" y="22" width="412" height="34" rx="12" fill="url(#gr)"/><path d="M200 50l-46 50 32 6 34-50zM220 50l46 50-32 6-34-50z" fill="url(#gr)"/><rect x="186" y="14" width="48" height="50" rx="14" fill="#8B5CF6"/></svg>
-  <button class="btn" id="again">Rejouer</button></div></div>`;
+  <button class="btn" id="again">Rejouer</button></div></div>${carteLec()}`;
   paint();$('again').onclick=()=>{start(true);show();};
   for(let i=0;i<60;i++){const s=document.createElement('span');s.style.background=g[i%6];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()+'s';$('party').append(s);setTimeout(()=>s.remove(),4200);}
   scrollTo(0,0);say(F('p_gagne'));
