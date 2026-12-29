@@ -17,7 +17,7 @@ const au=new Audio();let run=0,done=null;
 function stop(){run++;au.pause();if(done){done();done=null;}}
 function one(src){return new Promise(res=>{done=res;const end=()=>{if(done===res)done=null;res();};au.onended=end;au.onerror=end;au.src=src;const p=au.play();if(p)p.catch(end);});}
 async function say(...l){stop();const r=run;for(const s of l){if(r!==run)return;typeof s==='number'?await wait(s):await one(s);}}
-const F=n=>(window.SND||{})[n]||`../snd/${n}.mp3?s=3`;
+const F=n=>(window.SND||{})[n]||`../snd/${n}.mp3?s=4`;
 let e='min';try{e=localStorage.getItem('syl-ecriture')||'min';}catch(x){}
 let d=[],k=0,state='start';
 function msg(t){if($('msg').textContent===t)return;$('msg').textContent=t;const f=$('ines');f.classList.remove('talk');void f.offsetWidth;f.classList.add('talk');}
@@ -148,9 +148,16 @@ function rappelAnime(){
     const [g,d]=x.querySelectorAll('i'),b=x.querySelector('b'),u=x.querySelector('u'),ok=()=>r===run;
     msg(`La lettre ${L[0].l} fait deux sons : « ${s[0]} » ou « ${s[1]} » !`);await wait(400);if(!ok())return false;
     let v=one(F(JEU.dsn));await wait(JEU.t[0]);if(!ok())return false;g.classList.add('vu');await wait(JEU.t[1]-JEU.t[0]);if(!ok())return false;d.classList.add('vu');await v;await wait(500);if(!ok())return false;
-    msg('Regarde la lettre qui vient après !');x.classList.add('b');v=one(F('d_apres'));await wait(1800);
-    for(const [t,o,k] of [['a',g,G[0].k],['e',d,G[1].k]]){if(!ok())return false;u.textContent=cas(t);b.style.color=k;g.classList.remove('on');o.classList.add('on');await wait(1300);}
-    await v;if(!ok())return false;x.remove();return true;
+    msg('Regarde la lettre qui vient après !');x.classList.add('b');await one(F('d_apres'));await wait(400);if(!ok())return false;
+    /* « Quand G est suivi de a, o ou u, on chante g. Et quand il est suivi de e, i ou y, il chante j. » : tout reste visible */
+    x.className='dx c';x.innerHTML=G.map((q,n)=>`<div class="dh" style="--k:${q.k}"><p><b>${cas(l)}</b><span>${q.v.map(y=>`<u>${cas(y)}</u>`).join('')}</span></p><i>${s[n]}</i></div>`).join('');
+    for(let n=0;n<2;n++){
+      const h=x.children[n],[a,o,w]=G[n].v,el=[...h.querySelectorAll('u'),h.querySelector('i')];h.classList.add('vu');
+      msg(n?`Et quand il est suivi de ${a}, ${o} ou ${w}, il chante « ${s[1]} » !`:`Quand ${L[0].l} est suivi de ${a}, ${o} ou ${w}, on chante « ${s[0]} » !`);
+      v=one(F(`q_${l}${n+1}`));let t=0;for(let m=0;m<4;m++){await wait(JEU.tq[n][m]-t);if(!ok())return false;t=JEU.tq[n][m];el[m].classList.add('vu');}
+      await v;await wait(700);if(!ok())return false;
+    }
+    x.remove();return true;
   }
   async function tout(){
     stop();const r=run;document.querySelectorAll('.dx').forEach(x=>x.remove());li.forEach(b=>{b.innerHTML='';b.disabled=true;});an.forEach(a=>a.classList.remove('vu'));
@@ -158,7 +165,7 @@ function rappelAnime(){
     if(L){msg(`On révise la règle du ${L[0].l} !`);await one(F(JEU.dit));if(r!==run)return;await wait(250);if(r!==run)return;if(JEU.sons&&!await deuxSons(r))return;}
     msg('Regarde, les lettres se rencontrent !');
     for(let i=0,k=0;i<G.length;i++){for(const _ of G[i].s)if(!await rencontre(li[k++],r))return;if(!await animal(i,r))return;}
-    msg(L?'Tu es prêt ? À toi, super ninja !':'Tu es prêt ? On joue !');$('gj').classList.add('go');if(L)await one(F('e_pret'));
+    msg(L?'À toi, super ninja !':'Tu es prêt ? On joue !');$('gj').classList.add('go');if(L)await one(F('e_pret'));
   }
   pose(li[0]);
   $('er').onclick=tout;
