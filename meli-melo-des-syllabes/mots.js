@@ -38,12 +38,12 @@ const ETAPES=[
 {n:'ou',img:'hibou',nom:'Le son ou',c:'#C2410C',t:[['mouton',0],['hibou',1],['souris',0],['tatou',1],['kangourou',2],['alouette',1]],plus:['fou','vou']},
 {n:'on an',img:'panda',nom:'Les sons on et an',c:'#BE123C',t:[['mouton',1],['panda',0],['dragon',1],['manchot',0],['pelican',2],['kangourou',0],['elan',1]],plus:['pon','ran','lon']},
 {n:'au in',img:'dauphin',nom:'Les sons au et in',c:'#7E22CE',t:[['taureau',0],['lapin',1],['dauphin',0],['vautour',0],['faucon',0]],plus:['lin','rau','vin']},
-{attente:1,n:'z',img:'zebre',nom:'Le z, et le s qui chante',c:'#0E7490',t:[['zebu',0],['gazelle',1],['zebre',0],['bison',1,1],['fusee',1,1],['usine',1,1]],plus:['zo','za','zi']},
-{attente:1,n:'è ai ei',img:'baleine',nom:'Les sons è, ai et ei',c:'#B91C1C',t:[['zebre',0],['baleine',1],['araignee',1],['dromadaire',2],['aigle',0]],plus:['lai']},
-{attente:1,n:'qu k',img:'quokka',nom:'qu et k, le même son',c:'#4338CA',t:[['quokka',0],['kiwi',0],['perroquet',2],['okapi',1],['koala',0]],plus:['cu','ga']},
-{attente:1,n:'gn',img:'agneau',nom:'Le son gn',c:'#4D7C0F',t:[['agneau',1],['araignee',2],['cygne',1],['rossignol',2]],plus:['gna','no']},
-{attente:1,n:'ill y',img:'grenouille',nom:'Les sons ill, euil et y',c:'#A21CAF',t:[['abeille',1],['grenouille',1],['ecureuil',2],['gorille',1],['yeti',0],['yaourt',0]],plus:['yo']},
-{attente:1,n:'ch oi',img:'oiseau',nom:'Les sons ch et oi',c:'#C2410C',t:[['biche',1],['chameau',0],['cochon',1],['manchot',1],['oiseau',0],['poisson',0]],plus:['chi','chou','moi']}
+{n:'z',img:'zebre',nom:'Le z, et le s qui chante',c:'#0E7490',t:[['zebu',0],['gazelle',1],['zebre',0],['bison',1,1],['fusee',1,1],['usine',1,1]],plus:['zo','za','zi']},
+{n:'è ai ei',img:'baleine',nom:'Les sons è, ai et ei',c:'#B91C1C',t:[['zebre',0],['baleine',1],['araignee',1],['dromadaire',2],['aigle',0]],plus:['lai']},
+{n:'qu k',img:'quokka',nom:'qu et k, le même son',c:'#4338CA',t:[['quokka',0],['kiwi',0],['perroquet',2],['okapi',1],['koala',0]],plus:['cu','ga']},
+{n:'gn',img:'agneau',nom:'Le son gn',c:'#4D7C0F',t:[['agneau',1],['araignee',2],['cygne',1],['rossignol',2]],plus:['gna','no']},
+{n:'ill y',img:'grenouille',nom:'Les sons ill, euil et y',c:'#A21CAF',t:[['abeille',1],['grenouille',1],['ecureuil',2],['gorille',1],['yeti',0],['yaourt',0]],plus:['yo']},
+{n:'ch oi',img:'oiseau',nom:'Les sons ch et oi',c:'#C2410C',t:[['biche',1],['chameau',0],['cochon',1],['manchot',1],['oiseau',0],['poisson',0]],plus:['chi','chou','moi']}
 ];
 /* LES VOIX DES SYLLABES : toutes dites par Inès (snd/s_….mp3 ; é s'écrit e_ : lé = s_le_.mp3).
    Pour un nouveau mot, enregistrer les syllabes qui ne sont pas dans cette liste. */
