@@ -108,7 +108,7 @@ function rappel(){
 const VA=600; /* durée du trajet de la consonne, en millisecondes */
 function rappelAnime(){
   const G=JEU.r;
-  $('m').innerHTML=`<div class="sc" id="sc">${G.map(g=>`<div class="mo" style="--k:${g.k}"><div class="li">${g.s.map(t=>`<button disabled data-t="${t}" aria-label="${t}"></button>`).join('')}</div><button class="an"><img src="${g.img}" alt=""${g.pos?` style="object-position:${g.pos} 40%"`:''}><p>comme <em>${g.mot[0]}</em>${g.mot.slice(1)}</p></button></div>`).join('')}</div>
+  $('m').innerHTML=`<div class="sc" id="sc">${G.map(g=>`<div class="mo" style="--k:${g.k}"><div class="li">${g.s.map(t=>`<button disabled data-t="${t}" aria-label="${t}"></button>`).join('')}</div><button class="an"><img src="${g.img}" alt=""${g.pos?` style="object-position:${g.pos} 40%"`:''}><p><em>${g.mot[0]}</em>${g.mot.slice(1)}</p></button></div>`).join('')}</div>
   <div class="acts" style="margin-bottom:22px"><button class="ear go" id="er">${PLAY}Regarder</button><button class="ear w" id="gj">Jouer</button></div>`;
   paint();
   const li=[...document.querySelectorAll('.li button')],an=[...document.querySelectorAll('.an')];
