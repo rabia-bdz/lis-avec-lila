@@ -164,8 +164,9 @@ footer{text-align:center;color:var(--muted);font-size:15px;margin:24px 0 8px}
 /* ---------- outils ---------- */
 const APP=document.getElementById('app');
 const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
-/* où regarder dans l'image quand la vignette est carrée (sinon : au milieu) */
-const CADRE={souris:100,urubu:92,vautour:96,suricate:96,vache:96,taureau:90,zebre:88,tatou:84,gazelle:74,lama:66,yeti:60},cadrer=w=>CADRE[w]?` style="object-position:${CADRE[w]}% 50%"`:'';
+/* vignettes découpées sur l'animal seul (dossier vig) ; c_ = image de la carte d'une étape */
+const VIG=new Set('urubu suricate vache tatou yeti souris taureau vautour zebre zebu cameleon gazelle baleine perroquet lion jaguar varan aigle'.split(' ')),CARTE=new Set(['vache','zebre']),
+  vig=w=>VIG.has(w)?F[`vig/${w}.jpg`]:art(w),carteImg=w=>CARTE.has(w)?F[`vig/c_${w}.jpg`]:art(w);
 /* étapes en attente d'écoute (attente:1 dans mots.js) : visibles seulement avec ?tout */
 if(!/[?&]tout/.test(location.search))for(let i=ETAPES.length;i--;)if(ETAPES[i].attente)ETAPES.splice(i,1);
 const uniq=a=>[...new Set(a)],wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -228,7 +229,7 @@ function accueil(){
   <section class="hero"><div><h1>Le méli-mélo des syllabes</h1><p>Lis une syllabe, trouve l'animal, et remplis ton album&nbsp;!</p><button class="big" id="go">${ICO.play}${S.album.length?'Continuer':'Commencer'}</button></div><img src="${art('lama')}" style="object-position:66% 50%" alt="Un lama dans la montagne"></section>
   <h2>Les ${ETAPES.length} étapes</h2>
   <div class="rail"><button class="arr l" id="al" aria-label="Étapes précédentes">${ICO.back}</button><button class="arr r" id="ar" aria-label="Étapes suivantes">${ICO.next}</button>
-  <div class="steps" id="steps">${ETAPES.map((e,i)=>`<button class="st ${i===now?'now':''}" data-i="${i}" style="--c:${e.c}" aria-label="Étape ${i+1}, ${e.nom}"><img src="${art(e.img||e.t[0][0])}"${cadrer(e.img||e.t[0][0])} alt="" loading="lazy"><span class="lt">${e.n}</span><span class="nm">${e.nom}</span>${etoiles(nbE(i))}</button>`).join('')}</div></div>
+  <div class="steps" id="steps">${ETAPES.map((e,i)=>`<button class="st ${i===now?'now':''}" data-i="${i}" style="--c:${e.c}" aria-label="Étape ${i+1}, ${e.nom}"><img src="${carteImg(e.img||e.t[0][0])}" alt="" loading="lazy"><span class="lt">${e.n}</span><span class="nm">${e.nom}</span>${etoiles(nbE(i))}</button>`).join('')}</div></div>
   <div class="dots" id="dots" aria-hidden="true"></div>
   <section class="apercu" id="ap" aria-live="polite"></section>
   <details class="par" id="par"><summary>Pour les parents</summary>
@@ -248,7 +249,7 @@ function accueil(){
     $$('.st').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-expanded',j===i);});ap.style.setProperty('--c',e.c);
     ap.innerHTML=`<div><p class="ti">Étape ${i+1} · <b>${e.nom}</b></p><div class="syl">${sy.map(x=>`<span>${ecr(x)}</span>`).join('')}</div>
     <div class="jeux"><span>Je découvre</span><span>Quelle syllabe manque&nbsp;?</span><span>Où est la syllabe&nbsp;?</span><span>Le mot mélangé</span><span>Attrape les syllabes</span></div></div>
-    <div class="zoo">${an.map(w=>`<img src="${art(w)}"${cadrer(w)} alt="" loading="lazy">`).join('')}</div><button class="big" id="ok">${ICO.play}${nbE(i)?'Continuer':'On y va'}&nbsp;!</button>`;
+    <div class="zoo">${an.map(w=>`<img src="${vig(w)}" alt="" loading="lazy">`).join('')}</div><button class="big" id="ok">${ICO.play}${nbE(i)?'Continuer':'On y va'}&nbsp;!</button>`;
     $('#ok').onclick=()=>etape(i);$('#dots').innerHTML=ETAPES.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('');place();};
   $$('.st').forEach(b=>{const i=+b.dataset.i;
     b.onpointermove=ev=>{if(ev.pointerType==='mouse'&&i!==sel&&(ev.movementX||ev.movementY))voir(i);};b.onpointerdown=ev=>{vu=ev.pointerType==='mouse'||i===sel;};b.onfocus=()=>{if(i!==sel&&b.matches(':focus-visible'))voir(i);};
