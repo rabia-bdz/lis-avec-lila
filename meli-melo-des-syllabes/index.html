@@ -204,10 +204,26 @@ function mot(w,{trou=-1,neuf=-1,son=[]}={}){const m=MOTS[w];return m.s.map((s,i)
 let vue=0;
 function ecran(html,c){stop();vue++;APP.innerHTML=html;APP.style.setProperty('--c',c||'#0F7F5B');scrollTo(0,0);return vue;}
 
+/* ---------- revenir là où on était ----------
+   ici = l'étape d'où l'on vient, et sa place à l'écran (gardé tant que l'onglet est ouvert).
+   Le bouton « retour » du téléphone suit le même chemin que « Retour » : jeu, étape, accueil.
+   Dans l'historique : n = 0 accueil, 1 étape ou album, 2 jeu ; d = nombre de pas depuis l'accueil. */
+let ici=null,rendu=false;try{ici=JSON.parse(sessionStorage.getItem('lila-ici'));}catch(e){}
+const garde=v=>{ici=v;try{sessionStorage.setItem('lila-ici',JSON.stringify(v));}catch(e){}};
+const place0=i=>{const st=$('#steps');if(st){const b=$$('.st')[i];garde({i,vu:i,x:st.scrollLeft,top:b?b.getBoundingClientRect().top:null,y:scrollY,l:innerWidth});}else if(i>=0)garde({...ici,i});};
+const etat=()=>{try{return history.state||{};}catch(e){return {};}};
+function noter(n,v){if(rendu)return;const h=etat(),d=h.d||0;try{if((h.n||0)<n)history.pushState({n,d:d+1,...v},'');else history.replaceState({n,d,...v},'');}catch(e){}}
+const versAccueil=()=>{const d=etat().d;if(d)history.go(-d);else accueil();};
+const versEtape=i=>{const h=etat();if(h.n===2&&h.d)history.back();else etape(i);};
+function montrer(h){rendu=true;try{if(h&&h.n&&h.album)album();else if(h&&h.n&&ETAPES[h.i])etape(h.i);else accueil();}finally{rendu=false;}}
+try{history.scrollRestoration='manual';}catch(e){}
+addEventListener('popstate',e=>montrer(e.state));
+
 /* ---------- accueil ---------- */
 let effacer=false;
 function accueil(){
   const now=Math.max(0,ETAPES.findIndex((e,i)=>nbE(i)<4));effacer=false;
+  const la=ici&&ETAPES[ici.i]?ici.i:-1,ouvre=la<0?now:la;
   ecran(`<nav class="nav"><a class="pill" href="../">${ICO.back}Lis avec Lila</a><span class="sp"></span><button class="pill" id="alb">Mes images&nbsp;: ${S.album.length}</button></nav>
   <section class="hero"><div><h1>Le méli-mélo des syllabes</h1><p>Lis une syllabe, trouve l'animal, et remplis ton album&nbsp;!</p><button class="big" id="go">${ICO.play}${S.album.length?'Continuer':'Commencer'}</button></div><img src="${art('lama')}" style="object-position:66% 50%" alt="Un lama dans la montagne"></section>
   <h2>Les ${ETAPES.length} étapes</h2>
@@ -224,7 +240,7 @@ function accueil(){
     <p><b>Passer à la suite.</b> Quand l'enfant lit 4 syllabes sur 5, deux jours de suite. Aucune étape n'est bloquée.</p>
     <button class="reset" id="rz">Effacer les étoiles et l'album</button></details>
   <footer>Lis avec Lila et Inès</footer>`);
-  $('#go').onclick=()=>etape(now);$('#alb').onclick=album;
+  $('#go').onclick=()=>etape(now);$('#alb').onclick=()=>{place0(sel);album();};
   const steps=$('#steps'),ap=$('#ap'),avantAp=ap.nextElementSibling,tel=matchMedia('(max-width:640px)');let sel=-1,vu=true;
   const place=()=>{const b=$$('.st')[sel];if(tel.matches)b.after(ap);else if(ap.parentNode===steps)avantAp.before(ap);};
   tel.onchange=()=>{if(!ap.isConnected)return;if(sel<0)voir(now);else place();};
@@ -235,45 +251,55 @@ function accueil(){
     <div class="zoo">${an.map(w=>`<img src="${art(w)}"${cadrer(w)} alt="" loading="lazy">`).join('')}</div><button class="big" id="ok">${ICO.play}${nbE(i)?'Continuer':'On y va'}&nbsp;!</button>`;
     $('#ok').onclick=()=>etape(i);$('#dots').innerHTML=ETAPES.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('');place();};
   $$('.st').forEach(b=>{const i=+b.dataset.i;
-    b.onpointerenter=ev=>{if(ev.pointerType==='mouse')voir(i);};b.onpointerdown=ev=>{vu=ev.pointerType==='mouse'||i===sel;};b.onfocus=()=>{if(i!==sel&&b.matches(':focus-visible'))voir(i);};
+    b.onpointermove=ev=>{if(ev.pointerType==='mouse'&&i!==sel&&(ev.movementX||ev.movementY))voir(i);};b.onpointerdown=ev=>{vu=ev.pointerType==='mouse'||i===sel;};b.onfocus=()=>{if(i!==sel&&b.matches(':focus-visible'))voir(i);};
     b.onclick=()=>{const ok=vu;vu=true;if(!ok){const y=b.getBoundingClientRect().top;voir(i);
       if(tel.matches){scrollBy(0,b.getBoundingClientRect().top-y);const d=ap.getBoundingClientRect().bottom-innerHeight+14,h=b.getBoundingClientRect().top-14;if(d>0)scrollBy({top:Math.min(d,h),behavior:'smooth'});}
       else b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});return;}etape(i);};});
   $('#al').onclick=()=>steps.scrollBy({left:-steps.clientWidth*.8,behavior:'smooth'});$('#ar').onclick=()=>steps.scrollBy({left:steps.clientWidth*.8,behavior:'smooth'});
-  ap.hidden=tel.matches&&!now&&!nbE(0);if(!ap.hidden)voir(now);$$('.st')[now].scrollIntoView({inline:'center',block:'nearest'});window.scrollTo(0,tel.matches&&now?$$('.st')[now].getBoundingClientRect().top+scrollY-90:0);
+  ap.hidden=tel.matches&&la<0&&(!now&&!nbE(0)||!!ici);if(!ap.hidden)voir(ouvre);const carte=$$('.st')[ouvre],meme=ici&&ici.vu===ici.i&&ici.l===innerWidth;
+  steps.style.scrollSnapType='none';
+  if(meme)steps.scrollLeft=ici.x;
+  const c=carte.getBoundingClientRect(),z=steps.getBoundingClientRect();
+  if(!tel.matches&&(c.left<z.left-4||c.right>z.right+4||!meme))steps.scrollLeft+=c.left+c.width/2-z.left-z.width/2;
+  steps.style.scrollSnapType='';
+  const haut=()=>carte.getBoundingClientRect().top+scrollY;
+  scrollTo(0,ici&&la<0?ici.y:meme&&ici.top>=0&&ici.top<innerHeight-120?haut()-ici.top:tel.matches&&(la>=0||now)?haut()-90:0);
   const seg=()=>{$$('#niv button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='1')===S.defi));$$('#ecr button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.ecr));};seg();
   $$('#niv button').forEach(b=>b.onclick=()=>{S.defi=b.dataset.v==='1';save();seg();});
   $$('#ecr button').forEach(b=>b.onclick=()=>{S.ecr=b.dataset.v;save();police();seg();});
-  $('#rz').onclick=e=>{if(!effacer){effacer=true;e.target.textContent='Appuyez encore une fois pour tout effacer';return;}S.etoiles={};S.album=[];save();accueil();};
+  $('#rz').onclick=e=>{if(!effacer){effacer=true;e.target.textContent='Appuyez encore une fois pour tout effacer';return;}S.etoiles={};S.album=[];save();garde(null);accueil();};
 }
 
 /* ---------- album ---------- */
 function album(){
+  noter(1,{album:1});
   const tous=uniq(ETAPES.flatMap(e=>e.t.map(t=>t[0])));
   ecran(`<nav class="nav"><button class="pill" id="b">${ICO.back}Accueil</button></nav><h2>Mes images&nbsp;: ${tous.filter(w=>S.album.includes(w)).length} sur ${tous.length}</h2>
   <div class="alb">${tous.map(w=>S.album.includes(w)?`<button class="a" data-w="${w}"><img src="${art(w)}" alt="" loading="lazy"><span class="word">${mot(w)}</span></button>`:'<div class="a lock" role="img" aria-label="Image à trouver">?</div>').join('')}</div>`);
-  $('#b').onclick=accueil;$$('button.a').forEach(b=>b.onclick=()=>dire({m:b.dataset.w}));
+  $('#b').onclick=versAccueil;$$('button.a').forEach(b=>b.onclick=()=>dire({m:b.dataset.w}));
 }
 
 /* ---------- une étape ---------- */
 const JEUX=[['decouvre','Je découvre','Les lettres se rencontrent'],['trou','Quelle syllabe manque&nbsp;?','Complète le mot'],['cherche','Où est la syllabe&nbsp;?','Trouve la bonne image'],['ordre','Le mot mélangé','Remets les syllabes en ordre'],['attrape','Attrape les syllabes','Trouve toutes les mêmes']];
 function etape(i){
+  place0(i);noter(1,{i});
   const e=ETAPES[i],s=syl(e.t[0]),f=S.etoiles[i]||{},w=e.t[0][0];
   const pic=[`<u>${s}</u>`,`<s></s>${MOTS[w].s[1].slice(0,3)}`,`${s}&nbsp;?`,`<u>2</u><u>1</u>`,`<u style="font-size:.72em">${s}</u><u style="font-size:.72em">${s}</u>`];
   ecran(`<nav class="nav"><button class="pill" id="b">${ICO.back}Accueil</button></nav>
   <div class="ban"><b>${e.n}</b><h1>${e.nom}</h1></div>
   <div class="games">${JEUX.map((j,k)=>`<button class="g" data-j="${j[0]}"><span class="pic" aria-hidden="true">${pic[k]}</span><span><strong>${j[1]}</strong><span>${j[2]}</span></span>${k?`<span class="stars done"><i class="${f[j[0]]?'on':''}"></i></span>`:''}</button>`).join('')}</div>`,e.c);
-  $('#b').onclick=accueil;$$('.g').forEach(b=>b.onclick=()=>({decouvre,trou,cherche,ordre,attrape})[b.dataset.j](i));
+  $('#b').onclick=versAccueil;$$('.g').forEach(b=>b.onclick=()=>({decouvre,trou,cherche,ordre,attrape})[b.dataset.j](i));
 }
 /* cadre commun des jeux */
 function cadre(i,n){
+  noter(2,{i});
   const v=ecran(`<nav class="nav"><button class="pill" id="b">${ICO.back}Retour</button></nav><div class="ask"><img src="${art('ines_face')}" alt="Inès"><div class="msg" id="msg" aria-live="polite"></div><button class="ear" id="ear" aria-label="Écouter">${ICO.ear}<span>Écouter</span></button></div><div class="dots">${'<i></i>'.repeat(n)}</div><main class="stage" id="st"></main>`,ETAPES[i].c);
-  $('#b').onclick=()=>etape(i);return v;}
+  $('#b').onclick=()=>versEtape(i);return v;}
 const dis=h=>{$('#msg').innerHTML=h;},pas=k=>$$('.dots i').forEach((d,j)=>d.classList.toggle('on',j<k));
 function bilan(i,jeu,mots){
   (S.etoiles[i]=S.etoiles[i]||{})[jeu]=1;save();const suite=NOTES.find(j=>!S.etoiles[i][j]),apres=ETAPES[i+1];
   ecran(`<nav class="nav"><button class="pill" id="b">${ICO.back}Retour</button></nav><section class="end"><h1>Bravo, super ninja&nbsp;!</h1><p>Ces images sont dans ton album.</p><div class="won">${uniq(mots).slice(0,6).map(w=>`<img src="${art(w)}" alt="${nom(w)}">`).join('')}</div><div class="row"><button class="big" id="n">${ICO.next}${suite?'Jeu suivant':apres?'Étape suivante':'Mon album'}</button><button class="pill" id="r">Rejouer</button></div></section>`,ETAPES[i].c);
-  $('#b').onclick=()=>etape(i);$('#r').onclick=()=>({trou,cherche,ordre,attrape})[jeu](i);
+  $('#b').onclick=()=>versEtape(i);$('#r').onclick=()=>({trou,cherche,ordre,attrape})[jeu](i);
   $('#n').onclick=()=>suite?({trou,cherche,ordre,attrape})[suite](i):apres?etape(i+1):album();dire({p:'ninja'});
 }
 
@@ -372,7 +398,7 @@ function attrape(i){
       await dire({m:w},250,bravo());await wait(700);if(v!==vue)return;++k<n?tourne():bilan(i,'attrape',q.map(x=>x[0]));});};
   tourne();
 }
-accueil();
+montrer(etat());
 /* hors connexion : seulement sur le vrai site */
 if('serviceWorker'in navigator&&/(^|\.)lis-avec-lila\.com$|\.github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
