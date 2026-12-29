@@ -138,7 +138,7 @@ footer{text-align:center;color:var(--muted);font-size:15px;margin:24px 0 8px}
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<script src="mots.js"></script>
+<script src="mots.js?v=2"></script>
 <script>const F=new Proxy({},{get:(_,p)=>p}); /* chemin du fichier */</script>
 <script>
 /* ---------- outils ---------- */
@@ -160,22 +160,16 @@ const gagne=w=>{if(!S.album.includes(w)){S.album.push(w);save();}};
 
 /* ---------- sons : un seul à la fois, le nouveau coupe l'ancien ---------- */
 const au=new Audio();let tour=0,fin=null;
-const tts=window.speechSynthesis;let voix=null;
-function choisirVoix(){if(!tts)return;const v=tts.getVoices().filter(x=>/^fr/i.test(x.lang));voix=v.find(x=>/google|premium|enhanced|améliorée|siri|audrey|amélie|aurélie|marie/i.test(x.name))||v.find(x=>/fr.FR/i.test(x.lang))||v[0]||null;}
-choisirVoix();if(tts)tts.onvoiceschanged=choisirVoix;
-function stop(){tour++;au.pause();if(tts)tts.cancel();if(fin){const f=fin;fin=null;f();}}
+function stop(){tour++;au.pause();if(fin){const f=fin;fin=null;f();}}
 function jouer(src){return new Promise(r=>{const e=()=>{if(fin===e)fin=null;r();};fin=e;au.onended=au.onerror=e;au.src=F[src];const p=au.play();if(p)p.catch(e);});}
-function lire(t){return new Promise(r=>{if(!tts||!voix)return r();const e=()=>{clearTimeout(k);if(fin===e)fin=null;r();};fin=e;const k=setTimeout(e,1500+t.length*110),u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.voice=voix;u.rate=.9;u.onend=u.onerror=e;tts.speak(u);});}
-/* s:syllabe · m:mot · p:phrase d'Inès · t:texte lu par l'appareil · nombre:pause */
+/* s:syllabe · m:mot · p:phrase d'Inès · nombre:pause. Les é des fichiers s'écrivent e_ (lé = s_le_.mp3). */
+const fs=x=>`snd/s_${(MEME[x]||x).replace('é','e_')}.mp3`;
 async function dire(...l){stop();const moi=tour;for(const x of l){if(moi!==tour)return false;
   if(typeof x==='number')await wait(x);
-  else if(x.s)await(VOIX.includes(x.s)?jouer(`snd/s_${x.s}.mp3`):lire(DIT[x.s]||x.s));
+  else if(x.s)await jouer(fs(x.s));
   else if(x.m)await jouer(`snd/${x.m}.mp3`);
-  else if(x.p)await jouer(`snd/p_${x.p}.mp3`);
-  else if(x.t)await lire(x.t);}
+  else if(x.p)await jouer(`snd/p_${x.p}.mp3`);}
   return moi===tour;}
-/* aide pour la voix de l'appareil : même son, écriture qu'elle lit bien */
-const DIT={ju:'jus',lu:'lue',ru:'rue',mu:'mue',bu:'bue',di:'dit',ri:'rit',mi:'mie',lan:'lent',rou:'roue',lou:'loup',bou:'boue',tou:'tout',mou:'mou',ton:'thon',son:'son',pan:'pan',tau:'tôt',vau:'veau',dau:'dos',fau:'faux',pin:'pain',lin:'lin'};
 let oui=-1;const bravo=()=>({p:['oui','oui2','oui3'][oui=(oui+1+(Math.random()*2|0))%3]});
 
 /* ---------- morceaux d'écran ---------- */
@@ -201,14 +195,12 @@ function accueil(){
     <p><b>Facile.</b> 2 réponses au choix, le mot reste écrit comme modèle, 3 syllabes à attraper sur 8. Une seule activité de 5 minutes suffit. Refaites la même étape plusieurs jours.</p>
     <p><b>Défi.</b> 4 réponses au choix, sans modèle, mots plus longs, 5 syllabes à attraper sur 15. Puis demandez à l'enfant d'écrire la syllabe.</p>
     <p><b>Passer à la suite.</b> Quand l'enfant lit 4 syllabes sur 5, deux jours de suite. Aucune étape n'est bloquée.</p>
-    <p id="nv"></p>
     <button class="reset" id="rz">Effacer les étoiles et l'album</button></details>
   <footer>Lis avec Lila et Inès</footer>`);
   $('#go').onclick=()=>etape(now);$('#alb').onclick=album;$$('.st').forEach(b=>b.onclick=()=>etape(+b.dataset.i));
   const seg=()=>{$$('#niv button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='1')===S.defi));$$('#ecr button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.ecr));};seg();
   $$('#niv button').forEach(b=>b.onclick=()=>{S.defi=b.dataset.v==='1';save();seg();});
   $$('#ecr button').forEach(b=>b.onclick=()=>{S.ecr=b.dataset.v;save();police();seg();});
-  $('#par').ontoggle=()=>{$('#nv').textContent=voix?'':'Cet appareil n’a pas de voix française : certaines syllabes et consignes resteront muettes. Lisez-les avec votre enfant.';};
   $('#rz').onclick=e=>{if(!effacer){effacer=true;e.target.textContent='Appuyez encore une fois pour tout effacer';return;}S.etoiles={};S.album=[];save();accueil();};
 }
 
@@ -275,7 +267,7 @@ function trou(i){
   const tourne=()=>{const t=q[k],[w,p]=t,s=syl(t);pas(k);dis('Quelle syllabe manque&nbsp;?');
     $('#st').innerHTML=`<button class="photo" id="w" aria-label="Écouter le mot"><img src="${art(w)}" alt=""></button><div class="word" id="mo">${mot(w,{trou:p,gris:true})}</div><div class="row">${mix([s,...autres(i,s,S.defi?3:1)]).map(x=>`<button class="tile" data-s="${x}" data-ok="${x===s?1:0}">${ecr(x)}</button>`).join('')}</div>`;
     const ec=()=>dire({m:w});$('#ear').onclick=$('#w').onclick=ec;
-    dire(300,...(k?[]:[{t:'Quelle syllabe manque ?'},250]),{m:w});
+    dire(300,...(k?[]:[{p:'manque'},250]),{m:w});
     const b=$$('.tile');repondre(b,async()=>{gagne(w);$('#mo').innerHTML=mot(w,{neuf:p});dis(`Oui, c'est <em>${ecr(s)}</em>&nbsp;!`);pas(k+1);
       await dire({s},350,{m:w},250,bravo());await wait(350);if(v!==vue)return;++k<n?tourne():bilan(i,'trou',q.map(x=>x[0]));},
       x=>{dis('Cherche encore&nbsp;!');dire({p:'cherche'},250,{s:x.dataset.s},450,{m:w});},b.find(x=>x.dataset.ok==='1'));};
@@ -294,7 +286,7 @@ function cherche(i){
     $('#st').innerHTML=`<div class="show">${ecr(s)}</div><div class="pics">${ch.map(x=>`<button data-w="${x}" data-ok="${x===w?1:0}" aria-label="${nom(x)}"><img src="${art(x)}" alt=""></button>`).join('')}</div><div class="word" id="mo" style="visibility:hidden">${mot(w)}</div>`;
     const mots=()=>ch.flatMap(x=>[{m:x},450]);
     $('#ear').onclick=()=>dire({s},500,...mots());
-    dire(300,...(k?[]:[{t:debut?'Quel mot commence par':'Dans quel mot entends-tu'}]),{s},600,...mots());
+    dire(300,...(k?[]:[{p:debut?'commence':'entends'}]),{s},600,...mots());
     const b=$$('.pics button');repondre(b,async()=>{gagne(w);const m=$('#mo');m.style.visibility='';m.innerHTML=mot(w,{neuf:t[1]});dis(`Oui&nbsp;! <em>${ecr(s)}</em>, comme dans ${nom(w)}.`);pas(k+1);
       await dire({m:w},250,bravo());await wait(500);if(v!==vue)return;++k<n?tourne():bilan(i,'cherche',q.map(x=>x[0]));},
       x=>{dis('Cherche encore&nbsp;!');dire({p:'cherche'},250,{m:x.dataset.w},450,{s});},b.find(x=>x.dataset.ok==='1'));};
@@ -308,7 +300,7 @@ function ordre(i){
     let m=mix(sy.map((s,j)=>({s,j})));if(sy.length>1&&m.every((x,j)=>x.s===sy[j]))m.reverse();
     const trous=()=>sy.map((s,j)=>(MOTS[w].espace===j?'<span class="esp"></span>':'')+(j<p?`<span class="k${j%2} ${j===p-1?'new':''}">${ecr(s)}</span>`:'<span class="hole"></span>')).join('');
     $('#st').innerHTML=`<button class="photo" id="w" style="max-width:460px" aria-label="Écouter le mot"><img src="${art(w)}" alt=""></button>${S.defi?'':`<div class="word" style="font-size:clamp(26px,5vw,40px);margin:8px 0 0">${mot(w)}</div>`}<div class="word" id="mo" style="margin:8px 0 14px">${trous()}</div><div class="row">${m.map(x=>`<button class="tile" data-s="${x.s}">${ecr(x.s)}</button>`).join('')}</div>`;
-    $('#ear').onclick=$('#w').onclick=()=>dire({m:w});dire(300,...(k?[]:[{t:'Remets les syllabes en ordre.'},200]),{m:w});
+    $('#ear').onclick=$('#w').onclick=()=>dire({m:w});dire(300,...(k?[]:[{p:'ordre'},200]),{m:w});
     const b=$$('.tile');b.forEach(x=>x.onclick=async()=>{if(p>=sy.length||x.classList.contains('gone'))return;
       if(x.dataset.s!==sy[p]){err++;x.classList.remove('hint');x.style.animation='wig .4s';setTimeout(()=>x.style.animation='',420);dis('Cherche encore&nbsp;!');if(err>=2)b.find(y=>!y.classList.contains('gone')&&y.dataset.s===sy[p]).classList.add('hint');dire({p:'cherche'},250,{m:w});return;}
       p++;err=0;b.forEach(y=>y.classList.remove('hint'));x.classList.add('gone');$('#mo').innerHTML=trous();
@@ -325,7 +317,7 @@ function attrape(i){
     const cons=()=>dis(`Attrape tous les <em>${ecr(s)}</em>&nbsp;: encore ${but-pris}.`);cons();
     const l=mix([...Array(but).fill(s),...Array.from({length:cases-but},(_,j)=>fx[j%fx.length])]);
     $('#st').innerHTML=`<div class="show">${ecr(s)}</div><div class="grille ${S.defi?'g5':''}">${l.map(x=>`<button class="tile" data-s="${x}">${ecr(x)}</button>`).join('')}</div>`;
-    $('#ear').onclick=()=>dire({s});dire(300,...(k?[]:[{t:'Attrape toutes les syllabes'},150]),{s});
+    $('#ear').onclick=()=>dire({s});dire(300,...(k?[]:[{p:'attrape'},150]),{s});
     const b=$$('.tile');b.forEach(x=>x.onclick=async()=>{if(pris===but||x.classList.contains('pris'))return;
       if(x.dataset.s!==s){err++;x.classList.add('no');dis(`Cherche encore les <em>${ecr(s)}</em>&nbsp;!`);
         if(err>=2)b.find(y=>y.dataset.s===s&&!y.classList.contains('pris')).classList.add('hint');dire({p:'cherche'},250,{s});return;}

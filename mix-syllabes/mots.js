@@ -33,6 +33,8 @@ const ETAPES=[
 {n:'on an',img:'panda',nom:'Les sons on et an',c:'#BE123C',t:[['mouton',1],['panda',0],['bison',1],['manchot',0],['pelican',2],['kangourou',0],['elan',1]],plus:['pon','ran','lon']},
 {n:'au in',img:'dauphin',nom:'Les sons au et in',c:'#7E22CE',t:[['taureau',0],['lapin',1],['dauphin',0],['vautour',0],['faucon',0]],plus:['lin','rau','vin']}
 ];
-/* LES VOIX DES SYLLABES : fichiers déjà enregistrés (snd/s_….mp3).
-   Ajouter ici chaque nouvelle syllabe enregistrée ; les autres sont lues par la voix de l'appareil. */
-const VOIX=['a','i','o','u','la','li','lo','ba','bi','bu','bo','ca','co','da','di','do','ga','go','pa','pi','pu','po'];
+/* LES VOIX DES SYLLABES : toutes dites par Inès (snd/s_….mp3 ; é s'écrit e_ : lé = s_le_.mp3).
+   Pour un nouveau mot, enregistrer les syllabes qui ne sont pas dans cette liste. */
+const VOIX=['a','al','ba','bel','bi','bo','bou','bu','bé','ca','can','co','da','di','do','dro','dé','fa','fau','fou','four','fu','ga','go','gou','i','ja','jo','ju','la','lan','li','lin','lo','lon','lou','lu','lé','ma','man','mi','mo','mou','mu','mé','na','no','o','pa','pan','per','pi','pin','po','pon','pu','pé','ra','rai','ran','ri','ro','rou','ru','sa','si','so','son','sou','su','ta','ti','to','ton','tou','u','va','vi','vin','vo','vou','yé','zé','é'];
+/* même son, même fichier */
+const MEME={kan:'can',tau:'to',dau:'do',vau:'vo',rau:'ro',ka:'ca',ko:'co',hi:'i'};
