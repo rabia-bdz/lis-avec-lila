@@ -274,7 +274,7 @@ function accueil(){
 function album(){
   noter(1,{album:1});
   const tous=uniq(ETAPES.flatMap(e=>e.t.map(t=>t[0])));
-  ecran(`<nav class="nav"><button class="pill" id="b">${ICO.back}Accueil</button></nav><h2>Mes images&nbsp;: ${tous.filter(w=>S.album.includes(w)).length} sur ${tous.length}</h2>
+  ecran(`<nav class="nav"><button class="pill" id="b">${ICO.back}Retour méli-mélo</button></nav><h2>Mes images&nbsp;: ${tous.filter(w=>S.album.includes(w)).length} sur ${tous.length}</h2>
   <div class="alb">${tous.map(w=>S.album.includes(w)?`<button class="a" data-w="${w}"><img src="${art(w)}" alt="" loading="lazy"><span class="word">${mot(w)}</span></button>`:'<div class="a lock" role="img" aria-label="Image à trouver">?</div>').join('')}</div>`);
   $('#b').onclick=versAccueil;$$('button.a').forEach(b=>b.onclick=()=>dire({m:b.dataset.w}));
 }
@@ -285,7 +285,7 @@ function etape(i){
   place0(i);noter(1,{i});
   const e=ETAPES[i],s=syl(e.t[0]),f=S.etoiles[i]||{},w=e.t[0][0];
   const pic=[`<u>${s}</u>`,`<s></s>${MOTS[w].s[1].slice(0,3)}`,`${s}&nbsp;?`,`<u>2</u><u>1</u>`,`<u style="font-size:.72em">${s}</u><u style="font-size:.72em">${s}</u>`];
-  ecran(`<nav class="nav"><button class="pill" id="b">${ICO.back}Accueil</button></nav>
+  ecran(`<nav class="nav"><button class="pill" id="b">${ICO.back}Retour méli-mélo</button></nav>
   <div class="ban"><b>${e.n}</b><h1>${e.nom}</h1></div>
   <div class="games">${JEUX.map((j,k)=>`<button class="g" data-j="${j[0]}"><span class="pic" aria-hidden="true">${pic[k]}</span><span><strong>${j[1]}</strong><span>${j[2]}</span></span>${k?`<span class="stars done"><i class="${f[j[0]]?'on':''}"></i></span>`:''}</button>`).join('')}</div>`,e.c);
   $('#b').onclick=versAccueil;$$('.g').forEach(b=>b.onclick=()=>({decouvre,trou,cherche,ordre,attrape})[b.dataset.j](i));
@@ -293,13 +293,13 @@ function etape(i){
 /* cadre commun des jeux */
 function cadre(i,n){
   noter(2,{i});
-  const v=ecran(`<nav class="nav"><button class="pill" id="b">${ICO.back}Retour</button></nav><div class="ask"><img src="${art('ines_face')}" alt="Inès"><div class="msg" id="msg" aria-live="polite"></div><button class="ear" id="ear" aria-label="Écouter">${ICO.ear}<span>Écouter</span></button></div><div class="dots">${'<i></i>'.repeat(n)}</div><main class="stage" id="st"></main>`,ETAPES[i].c);
-  $('#b').onclick=()=>versEtape(i);return v;}
+  const v=ecran(`<nav class="nav"><button class="pill" id="b">${ICO.back}Retour méli-mélo</button><span class="sp"></span><button class="pill" id="je">Les jeux</button></nav><div class="ask"><img src="${art('ines_face')}" alt="Inès"><div class="msg" id="msg" aria-live="polite"></div><button class="ear" id="ear" aria-label="Écouter">${ICO.ear}<span>Écouter</span></button></div><div class="dots">${'<i></i>'.repeat(n)}</div><main class="stage" id="st"></main>`,ETAPES[i].c);
+  $('#b').onclick=versAccueil;$('#je').onclick=()=>versEtape(i);return v;}
 const dis=h=>{$('#msg').innerHTML=h;},pas=k=>$$('.dots i').forEach((d,j)=>d.classList.toggle('on',j<k));
 function bilan(i,jeu,mots){
   (S.etoiles[i]=S.etoiles[i]||{})[jeu]=1;save();const suite=NOTES.find(j=>!S.etoiles[i][j]),apres=ETAPES[i+1];
-  ecran(`<nav class="nav"><button class="pill" id="b">${ICO.back}Retour</button></nav><section class="end"><h1>Bravo, super ninja&nbsp;!</h1><p>Ces images sont dans ton album.</p><div class="won">${uniq(mots).slice(0,6).map(w=>`<img src="${art(w)}" alt="${nom(w)}">`).join('')}</div><div class="row"><button class="big" id="n">${ICO.next}${suite?'Jeu suivant':apres?'Étape suivante':'Mon album'}</button><button class="pill" id="r">Rejouer</button></div></section>`,ETAPES[i].c);
-  $('#b').onclick=()=>versEtape(i);$('#r').onclick=()=>({trou,cherche,ordre,attrape})[jeu](i);
+  ecran(`<nav class="nav"><button class="pill" id="b">${ICO.back}Retour méli-mélo</button><span class="sp"></span><button class="pill" id="je">Les jeux</button></nav><section class="end"><h1>Bravo, super ninja&nbsp;!</h1><p>Ces images sont dans ton album.</p><div class="won">${uniq(mots).slice(0,6).map(w=>`<img src="${art(w)}" alt="${nom(w)}">`).join('')}</div><div class="row"><button class="big" id="n">${ICO.next}${suite?'Jeu suivant':apres?'Étape suivante':'Mon album'}</button><button class="pill" id="r">Rejouer</button></div></section>`,ETAPES[i].c);
+  $('#b').onclick=versAccueil;$('#je').onclick=()=>versEtape(i);$('#r').onclick=()=>({trou,cherche,ordre,attrape})[jeu](i);
   $('#n').onclick=()=>suite?({trou,cherche,ordre,attrape})[suite](i):apres?etape(i+1):album();dire({p:'ninja'});
 }
 
