@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>La rencontre des lettres : ma, mi, mo – jeux gratuits | Lis avec Lila</title>
-<meta name="description" content="Le m rencontre les voyelles : ma, mi, mo, et les mots lama, Lila, mami. Six jeux gratuits pour lire ses premières syllabes, de 3 à 6 ans.">
+<meta name="description" content="Le m rencontre les voyelles : ma, mi, mo, et les mots lama, Lila, ami. Six jeux gratuits pour lire ses premières syllabes, de 3 à 6 ans.">
 <link rel="canonical" href="https://lis-avec-lila.com/rencontre-m/">
 <meta property="og:title" content="La rencontre des lettres : ma, mi, mo">
 <meta property="og:description" content="Six jeux pour lire ses premières syllabes avec le m.">
@@ -201,7 +201,7 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
     <div class="badge pl"><div><b>ma</b></div></div>
     <div>
       <h1>La rencontre des lettres</h1>
-      <p>Le <b>m</b> rencontre les petites lettres&nbsp;: <b>m</b> + <b>a</b> = <b>ma</b>, <b>m</b> + <b>i</b> = <b>mi</b>, <b>m</b> + <b>o</b> = <b>mo</b>. Et avec <b>la</b> et <b>ma</b>, on lit <b>lama</b>. On lit aussi <b>Lila</b> et <b>mami</b>&nbsp;!</p>
+      <p>Le <b>m</b> rencontre les petites lettres&nbsp;: <b>m</b> + <b>a</b> = <b>ma</b>, <b>m</b> + <b>i</b> = <b>mi</b>, <b>m</b> + <b>o</b> = <b>mo</b>. Et avec <b>la</b> et <b>ma</b>, on lit <b>lama</b>. On lit aussi <b>Lila</b> et <b>ami</b>&nbsp;!</p>
     </div>
   </section>
 
@@ -218,7 +218,7 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
     <button class="g g5" onclick="start('attrape')"><div class="n">🎯</div><div><b>Attrape les syllabes</b><span>Dans la grille</span></div></button>
     <button class="g g6" onclick="start('memo')"><div class="n">🃏</div><div><b>Le memory</b><span>ma et Ma, li et Li…</span></div></button>
     <button class="g g4" onclick="start('ml')"><div class="n">👀</div><div><b>m ou l&nbsp;?</b><span>ma ou la, mi ou li…</span></div></button>
-    <button class="g g3" onclick="start('mot')"><div class="n">🦙</div><div><b>On lit des mots</b><span>lama, Lila, mami</span></div></button>
+    <button class="g g3" onclick="start('mot')"><div class="n">🦙</div><div><b>On lit des mots</b><span>lama, Lila, ami</span></div></button>
   </div>
 
   <div class="par"><p><b>Pour les parents.</b> Deux ou trois jeux par jour suffisent.</p><p><b>Plus facile&nbsp;:</b> La rencontre et Quelle syllabe&nbsp;? L’enfant répète chaque syllabe avec Sarah.</p><p><b>Plus difficile&nbsp;:</b> m ou l&nbsp;?, puis On lit des mots. L’enfant lit la carte à voix haute avant de la toucher.</p></div>
@@ -378,8 +378,8 @@ function ml(){ if(!queue.length){return fini('Bravo&nbsp;! Tu regardes bien la p
 /* 5 — On lit des mots (pour en ajouter un : une ligne ici, snd/s_….mp3 et l'image) */
 const MOTS=[{m:'lama',a:'la',b:'ma',s:'s_lama',i:'lama_n.jpg',alt:'Un lama',f:['mala','lima','lamo','malo']},
   {m:'Lila',a:'Li',b:'la',s:'s_lila',i:'lila_n.jpg',alt:'Lila la grenouille',f:['Lola','Lilo','Lima','Mila']},
-  {m:'mami',a:'ma',b:'mi',s:'s_mami',i:'mami_n.jpg',alt:'Une mami dans son fauteuil',f:['mima','mamo','lami','momi']}];
-function mot(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais lire lama, Lila et mami.')}
+  {m:'ami',a:'a',b:'mi',s:'s_ami',i:'ami_n.jpg',alt:'Deux amis',f:['omi','ama','imi','ali']}];
+function mot(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais lire lama, Lila et ami.')}
   const w=queue[0], ch=mix([w.m].concat(mix(w.f).slice(0,2)));
   B.innerHTML='<p class="cons">Montre le mot <b>'+w.m+'</b>.</p>'+
     '<div class="btns top"><button class="btn sec" onclick="say(\''+w.s+'\')">🔊 Écouter</button></div>'+
