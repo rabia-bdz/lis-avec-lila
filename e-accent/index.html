@@ -182,6 +182,31 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
 .pose img{height:min(50vw,222px);width:auto;max-width:100%;border-radius:24px;border:3px solid #E7D7B4;animation:pop .35s}
 @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.pose img{animation:none}}
+/* écrire un mot : on pose les étiquettes dans les cases (glisser ou toucher) */
+.cases{display:flex;justify-content:center;gap:10px;margin:18px auto 0;transition:gap .35s}
+.cs{width:min(18vw,92px);height:min(18vw,92px);border:3px dashed #8B5CF6;border-radius:18px;background:#fff;display:grid;place-items:center;transition:border-radius .35s;
+  font-family:Andika;font-weight:700;font-size:min(11vw,56px);line-height:1;color:#23232D}
+.syll .cs{width:min(32vw,150px)}
+.cs.sur{border-color:#F59E0B;background:#FFFBEB}
+.cs.plein{border-style:solid;border-color:#F59E0B;background:#FEF3C7}
+.cases.colle{gap:0}
+.cases.colle .cs{border-color:#16A34A;background:#DCFCE7;border-radius:0;border-left:none;border-right:none;width:auto;padding:0 1px}
+.cases.colle .cs:first-child{border-left:3px solid #16A34A;border-radius:18px 0 0 18px;padding-left:20px}
+.cases.colle .cs:last-child{border-right:3px solid #16A34A;border-radius:0 18px 18px 0;padding-right:20px}
+.lots{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:24px;min-height:min(20vw,96px)}
+.lot{border:3px solid #E7D7B4;background:#FFFAEB;border-radius:20px;box-shadow:0 7px 0 #CBB68A,var(--shadow);width:min(17vw,86px);height:min(17vw,82px);padding:0;
+  font-family:Andika;font-weight:700;font-size:min(10.5vw,52px);line-height:1;color:#23232D;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;position:relative}
+.syll+.lots .lot{width:min(30vw,140px)}
+.lot.mv{z-index:5;pointer-events:none;box-shadow:0 14px 26px rgba(31,42,68,.3)}
+.lot.back{transition:transform .25s}
+.lot.pris{visibility:hidden}
+.lot.aide{border-color:#F59E0B;background:#FEF3C7;box-shadow:0 7px 0 #D97706,0 0 0 5px rgba(245,158,11,.35)}
+.lot.non{animation:nonl .4s}
+@keyframes nonl{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.etapes{display:flex;justify-content:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.etapes span{font-size:15px;font-weight:600;border-radius:999px;padding:5px 14px;background:#EEF1F7;color:var(--muted)}
+.etapes .on{background:#FEF3C7;color:#92400E}.etapes .fait{background:#DCFCE7;color:#166534}
+@media(prefers-reduced-motion:reduce){.lot.non{animation:none}.lot.back,.cases,.cs{transition:none}}
 </style>
 </head>
 <body>
@@ -211,10 +236,10 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
     <button class="g g2" onclick="start('quelle')"><div class="n">👂</div><div><b>Quelle syllabe&nbsp;?</b><span>le ou lé, me ou mé</span></div></button>
     <button class="g g5" onclick="start('attrape')"><div class="n">🎯</div><div><b>Attrape les bonnes cartes</b><span>Avec ou sans accent</span></div></button>
     <button class="g g6" onclick="start('memo')"><div class="n">🃏</div><div><b>Le memory</b><span>lé et Lé, me et Me…</span></div></button>
-    <button class="g g3" onclick="start('mot')"><div class="n">🧩</div><div><b>Le mot mémo</b><span>mé + mo = mémo</span></div></button>
+    <button class="g g3" onclick="start('mot')"><div class="n">🧩</div><div><b>Le mot mémo</b><span>Je trouve, je colle, j’écris</span></div></button>
   </div>
 
-  <div class="par"><p><b>Pour les parents.</b> Deux ou trois jeux par jour suffisent. Pour le <b>é</b>, la bouche sourit.</p><p><b>Plus facile&nbsp;:</b> L’écureuil pose l’accent, avec seulement e et é.</p><p><b>Plus difficile&nbsp;:</b> Quelle syllabe&nbsp;?, puis Le mot mémo. L’enfant lit la carte à voix haute avant de la toucher.</p></div>
+  <div class="par"><p><b>Pour les parents.</b> Deux ou trois jeux par jour suffisent. Pour le <b>é</b>, la bouche sourit.</p><p><b>Plus facile&nbsp;:</b> L’écureuil pose l’accent, avec seulement e et é.</p><p><b>Plus difficile&nbsp;:</b> Quelle syllabe&nbsp;?, puis Le mot mémo&nbsp;: l’enfant trouve le mot, colle les syllabes, puis écrit les lettres. Le bouton Aide montre la bonne étiquette.</p></div>
 </div>
 
 <div id="play">
@@ -249,7 +274,7 @@ function start(g){ score=0; intro=true; stars(); P.classList.add('on'); window.s
   if(g==='quelle'){T.textContent='Quelle syllabe ?'; queue=mix(V.concat(V)); quelle()}
   if(g==='attrape'){T.textContent='Attrape les bonnes cartes'; queue=A.slice(); attrape()}
   if(g==='memo'){T.textContent='Le memory'; queue=[]; memo()}
-  if(g==='mot'){T.textContent='Le mot mémo'; queue=[0,1,2]; mot()}
+  if(g==='mot'){T.textContent='Le mot mémo'; queue=['trouve','colle','ecris']; mot()}
 }
 function fini(txt){ if(!P.classList.contains('on'))return; B.innerHTML='<p class="cons">'+txt+'</p><img class="lila" src="../a/img/ines_bravo.jpg" alt="">'+
   '<div class="btns"><button class="btn" onclick="quit()">Retour aux jeux</button></div>'; say('p_ninja'); }
@@ -342,11 +367,56 @@ function flip(b){ if(mBusy||b.classList.contains('on')||b.classList.contains('go
   }
 }
 
-/* 5 — Le mot mémo */
+/* Écrire un mot. o = {haut, cons, dire (consigne parlée), mot, son, bouts:[[texte, son], …], syll, bravo, img, alt, suite, lots: étiquettes proposées si elles diffèrent des bouts} */
+function ecrire(o){
+  const n=o.bouts.length; let l; do{ l=mix(o.lots||o.bouts.map(x=>x[0])) }while(n>2&&l.join('')===o.mot);
+  B.innerHTML=(o.haut||'')+'<p class="cons">'+o.cons+'</p>'+
+    '<div class="btns top"><button class="btn sec" id="ec">🔊 Écouter</button><button class="btn sec" id="ai">💡 Aide</button></div>'+
+    '<div class="cases'+(o.syll?' syll':'')+'" id="ca">'+o.bouts.map(()=>'<div class="cs"></div>').join('')+'</div>'+
+    '<div class="lots">'+l.map((x,i)=>'<button class="lot" data-i="'+i+'">'+x+'</button>').join('')+'</div>'+
+    '<div class="fb" id="fb"></div><div id="im"></div>';
+  const fb=document.getElementById('fb'), ca=document.getElementById('ca'), cs=[...B.querySelectorAll('.cs')], lots=[...B.querySelectorAll('.lot')];
+  let rate=0, fini=false;
+  const vide=()=>cs.findIndex(c=>!c.classList.contains('plein'));
+  const aide=()=>{ const k=vide(); if(k<0)return; lots.forEach(b=>b.classList.remove('aide'));
+    const b=lots.find(b=>!b.classList.contains('pris')&&b.textContent===o.bouts[k][0]); if(b)b.classList.add('aide') };
+  document.getElementById('ec').onclick=()=>{ if(!fini)say(o.son) };
+  document.getElementById('ai').onclick=()=>{ if(!fini){ aide(); say(o.son) } };
+  function pose(b,k){ if(fini||b.classList.contains('pris')||k<0||cs[k].classList.contains('plein'))return;
+    const t=b.textContent;
+    if(t!==o.bouts[k][0]){ rate++; b.classList.remove('non'); void b.offsetWidth; b.classList.add('non');
+      fb.className='fb ko'; fb.textContent='Cherche encore\u00a0!'; say('p_cherche',()=>say(o.son)); if(rate>1)aide(); return }
+    rate=0; lots.forEach(x=>x.classList.remove('aide')); b.classList.add('pris'); cs[k].textContent=t; cs[k].classList.add('plein'); fb.textContent='';
+    if(vide()>=0){ say(o.bouts[k][1]); return }
+    fini=true; score++; stars();
+    say(o.bouts[k][1],()=>{ ca.classList.add('colle'); fb.className='fb ok'; fb.textContent=o.bravo;
+      if(o.img)document.getElementById('im').innerHTML='<img class="photo" src="img/'+o.img+'" alt="'+o.alt+'">';
+      say(o.son,()=>oui(()=>{ const ici=ca; setTimeout(()=>{ if(P.classList.contains('on')&&document.contains(ici))o.suite() },1000) })) }) }
+  lots.forEach(b=>{ let d=null;
+    const cible=e=>{ let m=-1,dm=1e9; cs.forEach((c,k)=>{ const r=c.getBoundingClientRect(), x=e.clientX-(r.left+r.width/2), y=e.clientY-(r.top+r.height/2), q=Math.hypot(x,y); if(q<dm){dm=q;m=k} });
+      return dm<cs[0].offsetHeight*1.15?m:-1 };
+    const vise=k=>cs.forEach((c,i)=>c.classList.toggle('sur',i===k&&!c.classList.contains('plein')));
+    b.onpointerdown=e=>{ if(fini)return; e.preventDefault(); d={x:e.clientX,y:e.clientY,m:false}; b.setPointerCapture(e.pointerId); b.classList.remove('back','non') };
+    b.onpointermove=e=>{ if(!d)return; const x=e.clientX-d.x,y=e.clientY-d.y; if(Math.abs(x)+Math.abs(y)>8)d.m=true; if(!d.m)return;
+      b.classList.add('mv'); b.style.transform='translate('+x+'px,'+y+'px)'; vise(cible(e)) };
+    const lache=(e,ok)=>{ if(!d)return; const m=d.m; d=null; vise(-1); b.classList.remove('mv'); b.style.transform=''; if(m)b.classList.add('back');
+      if(ok)pose(b,m?cible(e):vide()) };
+    b.onpointerup=e=>lache(e,true); b.onpointercancel=e=>lache(e,false);
+    b.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pose(b,vide()) } };
+  });
+  if(o.dire)say(o.dire,()=>setTimeout(()=>say(o.son),300)); else setTimeout(()=>say(o.son),350);
+}
+
+/* 5 — Le mot mémo : 1. trouver, 2. coller les syllabes, 3. écrire lettre par lettre */
 const FAUX=['mélo', 'mémi', 'méma', 'lémo', 'moma', 'mimo'];
-function mot(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais lire le mot mémo.')}
+const ET=['Je trouve','Je colle','J\'écris'];
+const etapes=k=>'<div class="etapes">'+ET.map((x,i)=>'<span class="'+(i<k?'fait':i===k?'on':'')+'">'+(i+1)+'. '+x+'</span>').join('')+'</div>';
+const MEMO={mot:'mémo',son:'s_memo',img:'memo_n.jpg',alt:'Le jeu de mémory : des cartes sur une table',suite:()=>{queue.shift(); mot()}};
+function mot(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais lire et écrire le mot mémo.')}
+  if(queue[0]==='colle')return ecrire({...MEMO,img:'',haut:etapes(1),cons:'Colle les syllabes pour faire le mot.',dire:'p_colle',syll:true,bouts:[['mé','s_mea'],['mo','s_mo']],bravo:'Oui : mé + mo = mémo\u00a0!'});
+  if(queue[0]==='ecris')return ecrire({...MEMO,haut:etapes(2),cons:'Écris le mot, lettre par lettre.',dire:'p_ecris',bouts:[['m','l_m'],['é','s_ea'],['m','l_m'],['o','l_o']],bravo:'Oui, tu as écrit mémo\u00a0!'});
   const ch=mix(['mémo'].concat(mix(FAUX).slice(0,2)));
-  B.innerHTML='<p class="cons">Montre le mot <b>mémo</b>.</p>'+
+  B.innerHTML=etapes(0)+'<p class="cons">Montre le mot <b>mémo</b>.</p>'+
     '<div class="btns top"><button class="btn sec" onclick="say(\'s_memo\')">🔊 Écouter</button></div>'+
     '<div class="meet"><div class="mletter gold syl">mé</div><span class="msign">+</span><div class="mletter gold syl">mo</div></div>'+
     '<div class="srow">'+ch.map(m=>'<button class="scard" data-m="'+m+'" style="font-size:min(9vw,42px)">'+m+'</button>').join('')+'</div>'+
@@ -356,7 +426,7 @@ function mot(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais lire le mot 
     if(b.dataset.m==='mémo'){ B.querySelectorAll('.scard').forEach(x=>x.disabled=true); b.classList.add('good');
       fb.className='fb ok'; fb.textContent='Oui : mé + mo = mémo\u00a0!'; score++; stars();
       document.getElementById('im').innerHTML='<img class="photo" src="img/memo_n.jpg" alt="Le jeu de mémory : des cartes sur une table">';
-      say('s_memo',()=>oui(()=>{queue.shift(); mot()})); }
+      say('s_memo',()=>oui(()=>setTimeout(()=>{ if(P.classList.contains('on')&&document.contains(b)){queue.shift(); mot()} },900))); }
     else{ b.classList.add('bad'); b.disabled=true; fb.className='fb ko'; fb.textContent='Cherche encore\u00a0!'; say('p_cherche'); } }; });
   debut('p_mot','s_memo');
 }

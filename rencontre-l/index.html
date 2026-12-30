@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>La rencontre des lettres : la, li, lo – jeux gratuits | Lis avec Lila</title>
-<meta name="description" content="Le l rencontre les voyelles : la, li, lo, et le petit mot la devant les animaux. Cinq jeux gratuits pour lire ses premières syllabes, de 3 à 6 ans.">
+<meta name="description" content="Le l rencontre les voyelles : la, li, lo, et le petit mot la devant les animaux. Cinq jeux et une dictée, gratuits, pour lire ses premières syllabes, de 3 à 6 ans.">
 <link rel="canonical" href="https://lis-avec-lila.com/rencontre-l/">
 <meta property="og:title" content="La rencontre des lettres : la, li, lo">
 <meta property="og:description" content="Cinq jeux pour lire ses premières syllabes avec le l.">
@@ -194,6 +194,31 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
 @media(prefers-reduced-motion:reduce){.an.non{animation:none}.tok.back{transition:none}}
 /* pas d'arc-en-ciel : le son ne change pas (réservé à ai, ou…) */
 .badge.pl{background:linear-gradient(150deg,#6EE7B7,#059669);box-shadow:0 10px 24px rgba(5,150,105,.3)}
+/* écrire un mot : on pose les étiquettes dans les cases (glisser ou toucher) */
+.cases{display:flex;justify-content:center;gap:10px;margin:18px auto 0;transition:gap .35s}
+.cs{width:min(18vw,92px);height:min(18vw,92px);border:3px dashed #8B5CF6;border-radius:18px;background:#fff;display:grid;place-items:center;transition:border-radius .35s;
+  font-family:Andika;font-weight:700;font-size:min(11vw,56px);line-height:1;color:#23232D}
+.syll .cs{width:min(32vw,150px)}
+.cs.sur{border-color:#F59E0B;background:#FFFBEB}
+.cs.plein{border-style:solid;border-color:#F59E0B;background:#FEF3C7}
+.cases.colle{gap:0}
+.cases.colle .cs{border-color:#16A34A;background:#DCFCE7;border-radius:0;border-left:none;border-right:none;width:auto;padding:0 1px}
+.cases.colle .cs:first-child{border-left:3px solid #16A34A;border-radius:18px 0 0 18px;padding-left:20px}
+.cases.colle .cs:last-child{border-right:3px solid #16A34A;border-radius:0 18px 18px 0;padding-right:20px}
+.lots{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:24px;min-height:min(20vw,96px)}
+.lot{border:3px solid #E7D7B4;background:#FFFAEB;border-radius:20px;box-shadow:0 7px 0 #CBB68A,var(--shadow);width:min(17vw,86px);height:min(17vw,82px);padding:0;
+  font-family:Andika;font-weight:700;font-size:min(10.5vw,52px);line-height:1;color:#23232D;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;position:relative}
+.syll+.lots .lot{width:min(30vw,140px)}
+.lot.mv{z-index:5;pointer-events:none;box-shadow:0 14px 26px rgba(31,42,68,.3)}
+.lot.back{transition:transform .25s}
+.lot.pris{visibility:hidden}
+.lot.aide{border-color:#F59E0B;background:#FEF3C7;box-shadow:0 7px 0 #D97706,0 0 0 5px rgba(245,158,11,.35)}
+.lot.non{animation:nonl .4s}
+@keyframes nonl{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.etapes{display:flex;justify-content:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.etapes span{font-size:15px;font-weight:600;border-radius:999px;padding:5px 14px;background:#EEF1F7;color:var(--muted)}
+.etapes .on{background:#FEF3C7;color:#92400E}.etapes .fait{background:#DCFCE7;color:#166534}
+@media(prefers-reduced-motion:reduce){.lot.non{animation:none}.lot.back,.cases,.cs{transition:none}}
 </style>
 </head>
 <body>
@@ -224,6 +249,11 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
     <button class="g g5" onclick="start('attrape')"><div class="n">🎯</div><div><b>Attrape les syllabes</b><span>Dans la grille</span></div></button>
     <button class="g g6" onclick="start('memo')"><div class="n">🃏</div><div><b>Le memory</b><span>la et La, li et Li…</span></div></button>
     <button class="g g3" onclick="start('devant')"><div class="n">🐢</div><div><b>Le petit mot la</b><span>Glisse-le devant les bons animaux</span></div></button>
+  </div>
+
+  <h2>La dictée</h2>
+  <div class="games">
+    <button class="g g2" onclick="start('dictee')"><div class="n">✏️</div><div><b>J’écris la syllabe</b><span>Écoute, puis pose les lettres</span></div></button>
   </div>
 </div>
 
@@ -258,6 +288,7 @@ function start(g){ score=0; intro=true; stars(); P.classList.add('on'); window.s
   if(g==='quelle'){T.textContent='Quelle syllabe ?'; queue=mix(V.concat(V)); quelle()}
   if(g==='attrape'){T.textContent='Attrape les syllabes'; queue=mix(V); attrape()}
   if(g==='memo'){T.textContent='Le memory'; queue=[]; memo()}
+  if(g==='dictee'){T.textContent='La dictée'; const a=mix(V); let b=mix(V); while(b[0]===a[2])b=mix(V); queue=a.concat(b); dictee()}
   if(g==='devant'){T.textContent='Le petit mot la'; const f=mix(AN.filter(x=>x.d==='la')), m=mix(AN.filter(x=>x.d==='le'));
     queue=[0,1,2].map(i=>mix([f[2*i],f[2*i+1],m[2*i],m[2*i+1]])); devant()}
 }
@@ -391,6 +422,52 @@ function devant(){ if(!queue.length){return fini('Bravo&nbsp;! Tu mets le petit 
     if(c)pose(c); else if(ok&&!bouge)say('s_la') };
   tok.onpointerup=e=>lache(e,true); tok.onpointercancel=e=>lache(e,false);
   if(intro){intro=false; say('p_glisse')} else setTimeout(()=>say('s_la'),350);
+}
+
+/* Écrire un mot. o = {haut, cons, dire (consigne parlée), mot, son, bouts:[[texte, son], …], syll, bravo, img, alt, suite, lots: étiquettes proposées si elles diffèrent des bouts} */
+function ecrire(o){
+  const n=o.bouts.length; let l; do{ l=mix(o.lots||o.bouts.map(x=>x[0])) }while(n>2&&l.join('')===o.mot);
+  B.innerHTML=(o.haut||'')+'<p class="cons">'+o.cons+'</p>'+
+    '<div class="btns top"><button class="btn sec" id="ec">🔊 Écouter</button><button class="btn sec" id="ai">💡 Aide</button></div>'+
+    '<div class="cases'+(o.syll?' syll':'')+'" id="ca">'+o.bouts.map(()=>'<div class="cs"></div>').join('')+'</div>'+
+    '<div class="lots">'+l.map((x,i)=>'<button class="lot" data-i="'+i+'">'+x+'</button>').join('')+'</div>'+
+    '<div class="fb" id="fb"></div><div id="im"></div>';
+  const fb=document.getElementById('fb'), ca=document.getElementById('ca'), cs=[...B.querySelectorAll('.cs')], lots=[...B.querySelectorAll('.lot')];
+  let rate=0, fini=false;
+  const vide=()=>cs.findIndex(c=>!c.classList.contains('plein'));
+  const aide=()=>{ const k=vide(); if(k<0)return; lots.forEach(b=>b.classList.remove('aide'));
+    const b=lots.find(b=>!b.classList.contains('pris')&&b.textContent===o.bouts[k][0]); if(b)b.classList.add('aide') };
+  document.getElementById('ec').onclick=()=>{ if(!fini)say(o.son) };
+  document.getElementById('ai').onclick=()=>{ if(!fini){ aide(); say(o.son) } };
+  function pose(b,k){ if(fini||b.classList.contains('pris')||k<0||cs[k].classList.contains('plein'))return;
+    const t=b.textContent;
+    if(t!==o.bouts[k][0]){ rate++; b.classList.remove('non'); void b.offsetWidth; b.classList.add('non');
+      fb.className='fb ko'; fb.textContent='Cherche encore\u00a0!'; say('p_cherche',()=>say(o.son)); if(rate>1)aide(); return }
+    rate=0; lots.forEach(x=>x.classList.remove('aide')); b.classList.add('pris'); cs[k].textContent=t; cs[k].classList.add('plein'); fb.textContent='';
+    if(vide()>=0){ say(o.bouts[k][1]); return }
+    fini=true; score++; stars();
+    say(o.bouts[k][1],()=>{ ca.classList.add('colle'); fb.className='fb ok'; fb.textContent=o.bravo;
+      if(o.img)document.getElementById('im').innerHTML='<img class="photo" src="img/'+o.img+'" alt="'+o.alt+'">';
+      say(o.son,()=>oui(()=>{ const ici=ca; setTimeout(()=>{ if(P.classList.contains('on')&&document.contains(ici))o.suite() },1000) })) }) }
+  lots.forEach(b=>{ let d=null;
+    const cible=e=>{ let m=-1,dm=1e9; cs.forEach((c,k)=>{ const r=c.getBoundingClientRect(), x=e.clientX-(r.left+r.width/2), y=e.clientY-(r.top+r.height/2), q=Math.hypot(x,y); if(q<dm){dm=q;m=k} });
+      return dm<cs[0].offsetHeight*1.15?m:-1 };
+    const vise=k=>cs.forEach((c,i)=>c.classList.toggle('sur',i===k&&!c.classList.contains('plein')));
+    b.onpointerdown=e=>{ if(fini)return; e.preventDefault(); d={x:e.clientX,y:e.clientY,m:false}; b.setPointerCapture(e.pointerId); b.classList.remove('back','non') };
+    b.onpointermove=e=>{ if(!d)return; const x=e.clientX-d.x,y=e.clientY-d.y; if(Math.abs(x)+Math.abs(y)>8)d.m=true; if(!d.m)return;
+      b.classList.add('mv'); b.style.transform='translate('+x+'px,'+y+'px)'; vise(cible(e)) };
+    const lache=(e,ok)=>{ if(!d)return; const m=d.m; d=null; vise(-1); b.classList.remove('mv'); b.style.transform=''; if(m)b.classList.add('back');
+      if(ok)pose(b,m?cible(e):vide()) };
+    b.onpointerup=e=>lache(e,true); b.onpointercancel=e=>lache(e,false);
+    b.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pose(b,vide()) } };
+  });
+  if(o.dire)say(o.dire,()=>setTimeout(()=>say(o.son),300)); else setTimeout(()=>say(o.son),350);
+}
+
+/* 6 — La dictée : on entend la, li ou lo ; plusieurs l, un a, un o, un i */
+function dictee(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais écrire la, li et lo.')}
+  const w=queue[0], dire=intro?'p_dictee':''; intro=false;
+  ecrire({mot:w.s,son:'s_'+w.s,cons:'Écoute la syllabe, puis écris-la avec les lettres.',dire,bouts:[['l','l_l'],[w.v,'l_'+w.v]],lots:['l','l','l','a','o','i'],bravo:'Oui, tu as écrit '+w.s+'\u00a0!',suite:()=>{queue.shift(); dictee()}});
 }
 </script>
 <script data-goatcounter="https://lisaveclila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
