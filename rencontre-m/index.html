@@ -182,6 +182,8 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
 .pose img{height:min(50vw,222px);width:auto;max-width:100%;border-radius:24px;border:3px solid #E7D7B4;animation:pop .35s}
 @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.pose img{animation:none}}
+/* pas d'arc-en-ciel : le son ne change pas (réservé à ai, ou…) */
+.badge.pl{background:linear-gradient(150deg,#FCA5A5,#DC2626);box-shadow:0 10px 24px rgba(220,38,38,.3)}
 </style>
 </head>
 <body>
@@ -260,8 +262,8 @@ function meet(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais lire ma, mi
   cur=queue[0];
   const maj=Math.random()<.5;
   const ch=mix(V.slice());
-  B.innerHTML='<p class="cons">Écoute la syllabe, puis montre la lettre qui rencontre le <b>'+(maj?'M':'m')+'</b>.</p>'+
-    '<div class="btns top"><button class="btn sec" onclick="say(\'p_rencontre\')">🔊 La consigne</button>'+
+  B.innerHTML='<p class="cons">Écoute la syllabe, puis appuie sur la lettre qui rencontre le <b>'+(maj?'M':'m')+'</b>.</p>'+
+    '<div class="btns top"><button class="btn sec" onclick="say(\'p_choisis\')">🔊 La consigne</button>'+
     '<button class="btn sec" onclick="say(\'s_\'+cur.s)">🔊 Réécouter</button></div>'+
     '<div class="meet"><div class="mletter gold">'+(maj?'M':'m')+'</div><span class="msign">+</span>'+
     '<div class="mletter hole" id="hole">?</div><span class="msign">=</span>'+
@@ -276,7 +278,7 @@ function meet(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais lire ma, mi
       fb.className='fb ok'; fb.textContent=(maj?cur.M:cur.s)+'\u00a0!'; score++; stars();
       say('s_'+cur.s,()=>oui(()=>{queue.shift(); meet()})); }
     else{ b.classList.add('bad'); b.disabled=true; fb.className='fb ko'; fb.textContent='Écoute encore\u00a0!'; say('s_'+cur.s); } }; });
-  if(intro){intro=false; say('p_rencontre',()=>setTimeout(()=>say('s_'+cur.s),250));}
+  if(intro){intro=false; say('p_choisis',()=>setTimeout(()=>say('s_'+cur.s),250));}
   else setTimeout(()=>say('s_'+cur.s),350);
 }
 

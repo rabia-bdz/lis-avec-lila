@@ -192,6 +192,8 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
 .an.ok .tr{border:3px solid #F59E0B;background:#FEF3C7}
 @media(max-width:560px){.zoo{gap:8px;margin:12px -10px 0}.an{padding:5px;gap:5px}.an .im img{width:20vw;height:20vw}.an .tr{width:12vw;height:13vw}}
 @media(prefers-reduced-motion:reduce){.an.non{animation:none}.tok.back{transition:none}}
+/* pas d'arc-en-ciel : le son ne change pas (réservé à ai, ou…) */
+.badge.pl{background:linear-gradient(150deg,#6EE7B7,#059669);box-shadow:0 10px 24px rgba(5,150,105,.3)}
 </style>
 </head>
 <body>
@@ -246,6 +248,7 @@ function say(f,after){ if(!P.classList.contains('on'))return; if(audio){audio.pa
   a.onended=go; a.onerror=go;
   a.onloadedmetadata=()=>{ if(after&&isFinite(a.duration)) a._t=setTimeout(go,(a.duration+0.4)*1000) };
   a.play().catch(()=>{ if(after) a._t=setTimeout(go,1200) }); }
+function debut(p,s){ if(intro){intro=false; say(p,()=>setTimeout(()=>say(s),250))} else setTimeout(()=>say(s),350) }
 function stars(){ S.textContent='⭐'.repeat(score) }
 function oui(after){ say(['p_oui','p_oui2','p_oui3'][Math.random()*3|0],after) }
 function quit(){ if(audio){audio.pause(); if(audio._t)clearTimeout(audio._t)} P.classList.remove('on'); B.innerHTML=''; }
@@ -266,8 +269,8 @@ function meet(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais lire la, li
   cur=queue[0];
   const maj=Math.random()<.5;
   const ch=mix(V.slice());
-  B.innerHTML='<p class="cons">Écoute la syllabe, puis montre la lettre qui rencontre le <b>'+(maj?'L':'l')+'</b>.</p>'+
-    '<div class="btns top"><button class="btn sec" onclick="say(\'p_rencontre\')">🔊 La consigne</button>'+
+  B.innerHTML='<p class="cons">Écoute la syllabe, puis appuie sur la lettre qui rencontre le <b>'+(maj?'L':'l')+'</b>.</p>'+
+    '<div class="btns top"><button class="btn sec" onclick="say(\'p_choisis\')">🔊 La consigne</button>'+
     '<button class="btn sec" onclick="say(\'s_\'+cur.s)">🔊 Réécouter</button></div>'+
     '<div class="meet"><div class="mletter gold">'+(maj?'L':'l')+'</div><span class="msign">+</span>'+
     '<div class="mletter hole" id="hole">?</div><span class="msign">=</span>'+
@@ -282,7 +285,7 @@ function meet(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais lire la, li
       fb.className='fb ok'; fb.textContent=(maj?cur.M:cur.s)+'\u00a0!'; score++; stars();
       say('s_'+cur.s,()=>oui(()=>{queue.shift(); meet()})); }
     else{ b.classList.add('bad'); b.disabled=true; fb.className='fb ko'; fb.textContent='Écoute encore\u00a0!'; say('s_'+cur.s); } }; });
-  if(intro){intro=false; say('p_rencontre',()=>setTimeout(()=>say('s_'+cur.s),250));}
+  if(intro){intro=false; say('p_choisis',()=>setTimeout(()=>say('s_'+cur.s),250));}
   else setTimeout(()=>say('s_'+cur.s),350);
 }
 
@@ -301,7 +304,7 @@ function quelle(){ if(!queue.length){return fini('Bravo&nbsp;! Tu reconnais les 
       fb.className='fb ok'; fb.textContent='Oui, c\'est '+(maj?cur.M:cur.s)+'\u00a0!'; score++; stars();
       oui(()=>{queue.shift(); quelle()}); }
     else{ b.classList.add('bad'); b.disabled=true; fb.className='fb ko'; fb.textContent='Écoute encore\u00a0!'; say('s_'+cur.s); } }; });
-  setTimeout(()=>say('s_'+cur.s),350);
+  debut('p_ecoute','s_'+cur.s);
 }
 
 /* 3 — Attrape les syllabes */
@@ -329,7 +332,7 @@ function attrape(){ if(!queue.length){return fini('Bravo&nbsp;! Tu as attrapé t
         B.querySelectorAll('.gl').forEach(x=>x.disabled=true); oui(()=>{queue.shift(); attrape()}); }
       else say('s_'+cur.s); }
     else{ b.classList.add('miss'); b.disabled=true; fb.className='fb ko'; fb.textContent='Cherche encore\u00a0!'; say('p_cherche'); } }; });
-  setTimeout(()=>say('s_'+cur.s),300);
+  debut('p_attrape','s_'+cur.s);
 }
 
 /* 4 — Le memory */
