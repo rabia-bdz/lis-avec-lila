@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>La rencontre des lettres : ma, mi, mo – jeux gratuits | Lis avec Lila</title>
-<meta name="description" content="Le m rencontre les voyelles : ma, mi, mo, et les mots lama, Lila, ami. Six jeux et une dictée, gratuits, pour lire ses premières syllabes, de 3 à 6 ans.">
+<meta name="description" content="Le m rencontre les voyelles : ma, mi, mo, et les mots lama, Lila, ami. Six jeux et deux dictées, gratuits, pour lire ses premières syllabes, de 3 à 6 ans.">
 <link rel="canonical" href="https://lis-avec-lila.com/rencontre-m/">
 <meta property="og:title" content="La rencontre des lettres : ma, mi, mo">
 <meta property="og:description" content="Six jeux pour lire ses premières syllabes avec le m.">
@@ -248,10 +248,11 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
 
   <h2>La dictée</h2>
   <div class="games">
-    <button class="g g2" onclick="start('dictee')"><div class="n">✏️</div><div><b>J’écris le mot</b><span>Écoute, puis pose les lettres</span></div></button>
+    <button class="g g1" onclick="start('syl')"><div class="n">✏️</div><div><b>J’écris la syllabe</b><span>ma, mi, mo</span></div></button>
+    <button class="g g2" onclick="start('dictee')"><div class="n">✏️</div><div><b>J’écris le mot</b><span>ami, lama, Lila</span></div></button>
   </div>
 
-  <div class="par"><p><b>Pour les parents.</b> Deux ou trois jeux par jour suffisent.</p><p><b>Plus facile&nbsp;:</b> La rencontre et Quelle syllabe&nbsp;? L’enfant répète chaque syllabe avec Sarah.</p><p><b>Plus difficile&nbsp;:</b> m ou l&nbsp;?, On lit des mots, puis La dictée. Le bouton Aide montre la bonne lettre. L’enfant lit la carte à voix haute avant de la toucher.</p></div>
+  <div class="par"><p><b>Pour les parents.</b> Deux ou trois jeux par jour suffisent.</p><p><b>Plus facile&nbsp;:</b> La rencontre et Quelle syllabe&nbsp;? L’enfant répète chaque syllabe avec Sarah.</p><p><b>Plus difficile&nbsp;:</b> m ou l&nbsp;?, On lit des mots, puis la dictée&nbsp;: d’abord les syllabes, ensuite les mots. Le bouton Aide montre la bonne lettre. L’enfant lit la carte à voix haute avant de la toucher.</p></div>
 </div>
 
 <div id="play">
@@ -286,6 +287,7 @@ function start(g){ score=0; intro=true; stars(); P.classList.add('on'); window.s
   if(g==='attrape'){T.textContent='Attrape les syllabes'; queue=mix(V); attrape()}
   if(g==='memo'){T.textContent='Le memory'; queue=[]; memo()}
   if(g==='ml'){T.textContent='m ou l ?'; queue=mix(['ma','la','mi','li','mo','lo']); ml()}
+  if(g==='syl'){T.textContent='La dictée'; const a=mix(V); let b=mix(V); while(b[0]===a[2])b=mix(V); queue=a.concat(b); dsyl()}
   if(g==='dictee'){T.textContent='La dictée'; queue=DICTEE.slice(); dictee()}
   if(g==='mot'){T.textContent='On lit des mots'; queue=mix(MOTS); let q2=mix(MOTS); while(q2[0]===queue[2])q2=mix(MOTS); queue=queue.concat(q2); mot()}
 }
@@ -472,6 +474,12 @@ const DICTEE=[{mot:'ami',son:'s_ami',img:'ami_n.jpg',alt:'Deux amis'},{mot:'lama
 function dictee(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais écrire ami, lama et Lila.')}
   const w=queue[0], dire=intro?'p_dictee':''; intro=false;
   ecrire({...w,cons:'Écoute le mot, puis écris-le avec les lettres.',dire,bouts:[...w.mot].map(c=>[c,'l_'+c.toLowerCase()]),bravo:'Oui, tu as écrit '+w.mot+'\u00a0!',suite:()=>{queue.shift(); dictee()}});
+}
+
+/* La dictée de syllabes */
+function dsyl(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais écrire ma, mi et mo.')}
+  const w=queue[0], dire=intro?'p_dictee_s':''; intro=false;
+  ecrire({mot:w.t||w.s,son:'s_'+w.s,cons:'Écoute la syllabe, puis écris-la avec les lettres.',dire,bouts:[['m','l_m'],[w.v,'l_'+w.v]],lots:['m','m','m','a','o','i'],bravo:'Oui, tu as écrit '+(w.t||w.s)+'\u00a0!',suite:()=>{queue.shift(); dsyl()}});
 }
 </script>
 <script data-goatcounter="https://lisaveclila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

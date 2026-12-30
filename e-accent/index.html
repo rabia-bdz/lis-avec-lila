@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>E ou é ? L’écureuil pose l’accent : le, lé, me, mé – jeux gratuits | Lis avec Lila</title>
-<meta name="description" content="Avec l’accent, le e change de son : e ou é, le ou lé, me ou mé, et le mot mémo. Cinq jeux gratuits pour apprendre à lire, de 3 à 6 ans.">
+<meta name="description" content="Avec l’accent, le e change de son : e ou é, le ou lé, me ou mé, et le mot mémo. Cinq jeux et une dictée, gratuits, pour apprendre à lire, de 3 à 6 ans.">
 <link rel="canonical" href="https://lis-avec-lila.com/e-accent/">
 <meta property="og:title" content="E ou é ? L’écureuil pose l’accent">
 <meta property="og:description" content="Cinq jeux pour entendre et lire e et é : le, lé, me, mé.">
@@ -239,6 +239,11 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
     <button class="g g3" onclick="start('mot')"><div class="n">🧩</div><div><b>Le mot mémo</b><span>Je trouve, je colle, j’écris</span></div></button>
   </div>
 
+  <h2>La dictée</h2>
+  <div class="games">
+    <button class="g g1" onclick="start('syl')"><div class="n">✏️</div><div><b>J’écris la syllabe</b><span>le, lé, me, mé</span></div></button>
+  </div>
+
   <div class="par"><p><b>Pour les parents.</b> Deux ou trois jeux par jour suffisent. Pour le <b>é</b>, la bouche sourit.</p><p><b>Plus facile&nbsp;:</b> L’écureuil pose l’accent, avec seulement e et é.</p><p><b>Plus difficile&nbsp;:</b> Quelle syllabe&nbsp;?, puis Le mot mémo&nbsp;: l’enfant trouve le mot, colle les syllabes, puis écrit les lettres. Le bouton Aide montre la bonne étiquette.</p></div>
 </div>
 
@@ -274,6 +279,7 @@ function start(g){ score=0; intro=true; stars(); P.classList.add('on'); window.s
   if(g==='quelle'){T.textContent='Quelle syllabe ?'; queue=mix(V.concat(V)); quelle()}
   if(g==='attrape'){T.textContent='Attrape les bonnes cartes'; queue=A.slice(); attrape()}
   if(g==='memo'){T.textContent='Le memory'; queue=[]; memo()}
+  if(g==='syl'){T.textContent='La dictée'; queue=mix(V); dsyl()}
   if(g==='mot'){T.textContent='Le mot mémo'; queue=['trouve','colle','ecris']; mot()}
 }
 function fini(txt){ if(!P.classList.contains('on'))return; B.innerHTML='<p class="cons">'+txt+'</p><img class="lila" src="../a/img/ines_bravo.jpg" alt="">'+
@@ -429,6 +435,12 @@ function mot(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais lire et écr
       say('s_memo',()=>oui(()=>setTimeout(()=>{ if(P.classList.contains('on')&&document.contains(b)){queue.shift(); mot()} },900))); }
     else{ b.classList.add('bad'); b.disabled=true; fb.className='fb ko'; fb.textContent='Cherche encore\u00a0!'; say('p_cherche'); } }; });
   debut('p_mot','s_memo');
+}
+
+/* La dictée de syllabes */
+function dsyl(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais écrire le, lé, me et mé.')}
+  const w=queue[0], dire=intro?'p_dictee_s':''; intro=false;
+  ecrire({mot:w.t||w.s,son:'s_'+w.s,cons:'Écoute la syllabe, puis écris-la avec les lettres.',dire,bouts:[[w.t[0],'l_'+w.t[0]],[w.t[1],w.t[1]==='é'?'s_ea':'s_e']],lots:['l','l','m','m','e','é'],bravo:'Oui, tu as écrit '+(w.t||w.s)+'\u00a0!',suite:()=>{queue.shift(); dsyl()}});
 }
 </script>
 <script data-goatcounter="https://lisaveclila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
