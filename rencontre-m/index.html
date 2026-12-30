@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>La rencontre des lettres : ma, mi, mo – jeux gratuits | Lis avec Lila</title>
-<meta name="description" content="Le m rencontre les voyelles : ma, mi, mo, et le mot lama. Six jeux gratuits pour lire ses premières syllabes, de 3 à 6 ans.">
+<meta name="description" content="Le m rencontre les voyelles : ma, mi, mo, et les mots lama, Lila, mami. Six jeux gratuits pour lire ses premières syllabes, de 3 à 6 ans.">
 <link rel="canonical" href="https://lis-avec-lila.com/rencontre-m/">
 <meta property="og:title" content="La rencontre des lettres : ma, mi, mo">
 <meta property="og:description" content="Six jeux pour lire ses premières syllabes avec le m.">
@@ -201,7 +201,7 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
     <div class="badge pl"><div><b>ma</b></div></div>
     <div>
       <h1>La rencontre des lettres</h1>
-      <p>Le <b>m</b> rencontre les petites lettres&nbsp;: <b>m</b> + <b>a</b> = <b>ma</b>, <b>m</b> + <b>i</b> = <b>mi</b>, <b>m</b> + <b>o</b> = <b>mo</b>. Et avec <b>la</b> et <b>ma</b>, on lit <b>lama</b>&nbsp;!</p>
+      <p>Le <b>m</b> rencontre les petites lettres&nbsp;: <b>m</b> + <b>a</b> = <b>ma</b>, <b>m</b> + <b>i</b> = <b>mi</b>, <b>m</b> + <b>o</b> = <b>mo</b>. Et avec <b>la</b> et <b>ma</b>, on lit <b>lama</b>. On lit aussi <b>Lila</b> et <b>mami</b>&nbsp;!</p>
     </div>
   </section>
 
@@ -218,10 +218,10 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
     <button class="g g5" onclick="start('attrape')"><div class="n">🎯</div><div><b>Attrape les syllabes</b><span>Dans la grille</span></div></button>
     <button class="g g6" onclick="start('memo')"><div class="n">🃏</div><div><b>Le memory</b><span>ma et Ma, li et Li…</span></div></button>
     <button class="g g4" onclick="start('ml')"><div class="n">👀</div><div><b>m ou l&nbsp;?</b><span>ma ou la, mi ou li…</span></div></button>
-    <button class="g g3" onclick="start('mot')"><div class="n">🦙</div><div><b>Le mot lama</b><span>la + ma = lama</span></div></button>
+    <button class="g g3" onclick="start('mot')"><div class="n">🦙</div><div><b>On lit des mots</b><span>lama, Lila, mami</span></div></button>
   </div>
 
-  <div class="par"><p><b>Pour les parents.</b> Deux ou trois jeux par jour suffisent.</p><p><b>Plus facile&nbsp;:</b> La rencontre et Quelle syllabe&nbsp;? L’enfant répète chaque syllabe avec Sarah.</p><p><b>Plus difficile&nbsp;:</b> m ou l&nbsp;?, puis Le mot lama. L’enfant lit la carte à voix haute avant de la toucher.</p></div>
+  <div class="par"><p><b>Pour les parents.</b> Deux ou trois jeux par jour suffisent.</p><p><b>Plus facile&nbsp;:</b> La rencontre et Quelle syllabe&nbsp;? L’enfant répète chaque syllabe avec Sarah.</p><p><b>Plus difficile&nbsp;:</b> m ou l&nbsp;?, puis On lit des mots. L’enfant lit la carte à voix haute avant de la toucher.</p></div>
 </div>
 
 <div id="play">
@@ -256,7 +256,7 @@ function start(g){ score=0; intro=true; stars(); P.classList.add('on'); window.s
   if(g==='attrape'){T.textContent='Attrape les syllabes'; queue=mix(V); attrape()}
   if(g==='memo'){T.textContent='Le memory'; queue=[]; memo()}
   if(g==='ml'){T.textContent='m ou l ?'; queue=mix(['ma','la','mi','li','mo','lo']); ml()}
-  if(g==='mot'){T.textContent='Le mot lama'; queue=[0,1,2]; mot()}
+  if(g==='mot'){T.textContent='On lit des mots'; queue=mix(MOTS); let q2=mix(MOTS); while(q2[0]===queue[2])q2=mix(MOTS); queue=queue.concat(q2); mot()}
 }
 function fini(txt){ if(!P.classList.contains('on'))return; B.innerHTML='<p class="cons">'+txt+'</p><img class="lila" src="../a/img/ines_bravo.jpg" alt="">'+
   '<div class="btns"><button class="btn" onclick="quit()">Retour aux jeux</button></div>'; say('p_ninja'); }
@@ -375,23 +375,25 @@ function ml(){ if(!queue.length){return fini('Bravo&nbsp;! Tu regardes bien la p
   debut('p_premiere','s_'+s);
 }
 
-/* 5 — Le mot lama */
-const FAUX=['mala', 'lima', 'lamo', 'malo', 'loma', 'limo'];
-function mot(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais lire le mot lama.')}
-  const ch=mix(['lama'].concat(mix(FAUX).slice(0,2)));
-  B.innerHTML='<p class="cons">Montre le mot <b>lama</b>.</p>'+
-    '<div class="btns top"><button class="btn sec" onclick="say(\'s_lama\')">🔊 Écouter</button></div>'+
-    '<div class="meet"><div class="mletter gold syl">la</div><span class="msign">+</span><div class="mletter gold syl">ma</div></div>'+
+/* 5 — On lit des mots (pour en ajouter un : une ligne ici, snd/s_….mp3 et l'image) */
+const MOTS=[{m:'lama',a:'la',b:'ma',s:'s_lama',i:'lama_n.jpg',alt:'Un lama',f:['mala','lima','lamo','malo']},
+  {m:'Lila',a:'Li',b:'la',s:'s_lila',i:'lila_n.jpg',alt:'Lila la grenouille',f:['Lola','Lilo','Lima','Mila']},
+  {m:'mami',a:'ma',b:'mi',s:'s_mami',i:'mami_n.jpg',alt:'Une mami dans son fauteuil',f:['mima','mamo','lami','momi']}];
+function mot(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais lire lama, Lila et mami.')}
+  const w=queue[0], ch=mix([w.m].concat(mix(w.f).slice(0,2)));
+  B.innerHTML='<p class="cons">Montre le mot <b>'+w.m+'</b>.</p>'+
+    '<div class="btns top"><button class="btn sec" onclick="say(\''+w.s+'\')">🔊 Écouter</button></div>'+
+    '<div class="meet"><div class="mletter gold syl">'+w.a+'</div><span class="msign">+</span><div class="mletter gold syl">'+w.b+'</div></div>'+
     '<div class="srow">'+ch.map(m=>'<button class="scard" data-m="'+m+'" style="font-size:min(9vw,42px)">'+m+'</button>').join('')+'</div>'+
     '<div class="fb" id="fb"></div><div id="im"></div>';
   B.querySelectorAll('.scard').forEach(b=>{ b.onclick=()=>{
     const fb=document.getElementById('fb');
-    if(b.dataset.m==='lama'){ B.querySelectorAll('.scard').forEach(x=>x.disabled=true); b.classList.add('good');
-      fb.className='fb ok'; fb.textContent='Oui : la + ma = lama\u00a0!'; score++; stars();
-      document.getElementById('im').innerHTML='<img class="photo" src="img/lama_n.jpg" alt="Un lama">';
-      say('s_lama',()=>oui(()=>{queue.shift(); mot()})); }
+    if(b.dataset.m===w.m){ B.querySelectorAll('.scard').forEach(x=>x.disabled=true); b.classList.add('good');
+      fb.className='fb ok'; fb.textContent='Oui : '+w.a+' + '+w.b+' = '+w.m+'\u00a0!'; score++; stars();
+      document.getElementById('im').innerHTML='<img class="photo" src="img/'+w.i+'" alt="'+w.alt+'">';
+      say(w.s,()=>oui(()=>setTimeout(()=>{ if(!P.classList.contains('on')||queue[0]!==w)return; queue.shift(); mot() },900))); }
     else{ b.classList.add('bad'); b.disabled=true; fb.className='fb ko'; fb.textContent='Cherche encore\u00a0!'; say('p_cherche'); } }; });
-  debut('p_mot','s_lama');
+  debut('p_mot',w.s);
 }
 </script>
 <script data-goatcounter="https://lisaveclila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
