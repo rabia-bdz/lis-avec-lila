@@ -184,6 +184,10 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
 @media(prefers-reduced-motion:reduce){.pose img{animation:none}}
 /* pas d'arc-en-ciel : le son ne change pas (réservé à ai, ou…) */
 .badge.pl{background:linear-gradient(150deg,#FCA5A5,#DC2626);box-shadow:0 10px 24px rgba(220,38,38,.3)}
+/* memory à 10 cartes */
+#mm{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:760px}
+#mm .mc{width:calc((100% - 56px)/5)}
+@media(max-width:600px){#mm{gap:9px}#mm .mc{width:calc((100% - 27px)/4)}}
 </style>
 </head>
 <body>
@@ -212,7 +216,7 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
     <button class="g g1" onclick="start('meet')"><div class="n">🤝</div><div><b>La rencontre</b><span>m + a, m + i, m + o</span></div></button>
     <button class="g g2" onclick="start('quelle')"><div class="n">👂</div><div><b>Quelle syllabe&nbsp;?</b><span>Écoute, puis montre</span></div></button>
     <button class="g g5" onclick="start('attrape')"><div class="n">🎯</div><div><b>Attrape les syllabes</b><span>Dans la grille</span></div></button>
-    <button class="g g6" onclick="start('memo')"><div class="n">🃏</div><div><b>Le memory</b><span>ma et Ma, mi et Mi…</span></div></button>
+    <button class="g g6" onclick="start('memo')"><div class="n">🃏</div><div><b>Le memory</b><span>ma et Ma, li et Li…</span></div></button>
     <button class="g g4" onclick="start('ml')"><div class="n">👀</div><div><b>m ou l&nbsp;?</b><span>ma ou la, mi ou li…</span></div></button>
     <button class="g g3" onclick="start('mot')"><div class="n">🦙</div><div><b>Le mot lama</b><span>la + ma = lama</span></div></button>
   </div>
@@ -330,8 +334,9 @@ function attrape(){ if(!queue.length){return fini('Bravo&nbsp;! Tu as attrapé t
 
 /* 4 — Le memory */
 let mOpen=[], mDone=0, mBusy=false;
+const MEM=V.concat([{s:'li',M:'Li'},{s:'lo',M:'Lo'}]);
 function memo(){ mOpen=[]; mDone=0; mBusy=false; score=0; stars();
-  const cards=mix(V.map(x=>({x,big:true})).concat(V.map(x=>({x,big:false}))));
+  const cards=mix(MEM.map(x=>({x,big:true})).concat(MEM.map(x=>({x,big:false}))));
   B.innerHTML='<p class="cons">Retrouve la syllabe en grand et en petit.</p>'+
     '<div class="btns top"><button class="btn sec" onclick="say(\'p_paire\')">🔊 La consigne</button></div>'+
     '<div class="mem" id="mm">'+cards.map(c=>
@@ -347,7 +352,7 @@ function flip(b){ if(mBusy||b.classList.contains('on')||b.classList.contains('go
   if(a.dataset.s===c.dataset.s){
     setTimeout(()=>{ a.classList.add('go'); c.classList.add('go'); mOpen=[]; mBusy=false; mDone++; score++; stars();
       fb.className='fb ok'; fb.textContent='Oui, une paire\u00a0!';
-      if(mDone===V.length){ setTimeout(()=>fini('Bravo&nbsp;! Tu as retrouvé toutes les paires.'),900) } else oui(); },700);
+      if(mDone===MEM.length){ setTimeout(()=>fini('Bravo&nbsp;! Tu as retrouvé toutes les paires.'),900) } else oui(); },700);
   } else {
     setTimeout(()=>{ a.classList.remove('on'); c.classList.remove('on'); mOpen=[]; mBusy=false;
       fb.className='fb ko'; fb.textContent='Cherche encore\u00a0!'; say('p_cherche'); },1300);
