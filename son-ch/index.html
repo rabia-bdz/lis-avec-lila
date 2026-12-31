@@ -183,9 +183,9 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
   <h2>J’écris</h2>
   <div class="games">
     <button class="g g3" onclick="start('colle')"><div class="n">🧲</div><div><b>Je colle les syllabes</b><span>che + val</span></div></button>
-    <button class="g g2" onclick="start('dictee')"><div class="n">✏️</div><div><b>La dictée</b><span>Écoute, puis pose les lettres</span></div></button>
+    <button class="g g2" onclick="start('dictee')"><div class="n">✏️</div><div><b>La dictée</b><span>cha, che, la, ca…</span></div></button>
   </div>
-  <p class="hint" style="text-align:left;margin-top:26px"><b>Pour les parents.</b> Objectif&nbsp;: entendre, lire et écrire le son <b>ch</b>. Plus simple&nbsp;: «&nbsp;Écoute et répète&nbsp;», puis «&nbsp;Trouve le mot&nbsp;». Plus difficile&nbsp;: «&nbsp;Le son qui passe&nbsp;» (ch ou s, l’oreille les confond souvent), puis la dictée. À la maison&nbsp;: faites «&nbsp;chhh&nbsp;» ensemble, un doigt devant la bouche, comme pour dire «&nbsp;chut, le chat dort&nbsp;».</p>
+  <p class="hint" style="text-align:left;margin-top:26px"><b>Pour les parents.</b> Objectif&nbsp;: entendre, lire et écrire le son <b>ch</b>. Plus simple&nbsp;: «&nbsp;Écoute et répète&nbsp;», puis «&nbsp;Trouve le mot&nbsp;». Plus difficile&nbsp;: «&nbsp;Le son qui passe&nbsp;» (ch ou s, l’oreille les confond souvent), puis la dictée de syllabes. À la maison&nbsp;: faites «&nbsp;chhh&nbsp;» ensemble, un doigt devant la bouche, comme pour dire «&nbsp;chut, le chat dort&nbsp;».</p>
 </div>
 
 <div id="play">
@@ -226,7 +226,7 @@ function start(g){ score=0; intro=true; stars(); P.classList.add('on'); window.s
   if(g==='memo'){T.textContent='Le memory'; queue=[]; memo()}
   if(g==='passe'){T.textContent='Le son qui passe'; queue=mix(['ch','ch','ch','ch','ch','ch','c','c','c','s','s','s']); passe()}
   if(g==='colle'){T.textContent='Je colle les syllabes'; queue=mix(COL); colle()}
-  if(g==='dictee'){T.textContent='La dictée'; queue=AI.slice().sort((a,b)=>a.t.length-b.t.length); dictee()}
+  if(g==='dictee'){T.textContent='La dictée'; queue=syllabes(); dictee()}
 }
 function fini(txt){ B.innerHTML='<p class="cons">'+txt+'</p><img class="lila" src="../a/img/ines_bravo.jpg" alt="">'+
   '<div class="btns"><button class="btn" onclick="quit()">Retour aux jeux</button></div>';
@@ -410,10 +410,15 @@ function colle(){ if(!queue.length){return fini('Bravo&nbsp;! Tu colles bien les
   const w=queue[0], dire=intro?'p_colle':''; intro=false;
   ecrire({haut:'<img class="photo haut" src="img/'+w.k+'_n.jpg" alt="'+w.k+'">',mot:w.k,son:w.k,cons:'Colle les syllabes pour faire le mot.',dire,syll:1,bouts:[[w.a,''],[w.b,'']],bravo:'Oui, '+w.k+'\u00a0!',suite:()=>{queue.shift(); colle()}});
 }
-/* 8 — La dictée, du mot le plus court au plus long. Quand c et h sont posés, ils deviennent arc-en-ciel et on entend « chhh ». */
-function dictee(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais écrire chat, chien, cheval et chenille.')}
-  const w=queue[0], dire=intro?'p_dictee':''; intro=false;
-  ecrire({mot:w.t,son:w.k,cons:'Écoute le mot, puis écris-le avec les lettres.',dire,bouts:[...w.t].map((c,i)=>[c,i===1?'x_ch':'']),img:w.k+'_n.jpg',alt:w.t,bravo:'Oui, tu as écrit '+w.t+'\u00a0!'+(w.t==='chat'?' Le t ne fait pas de bruit.':''),suite:()=>{queue.shift(); dictee()}});
+/* 8 — La dictée de syllabes (Rabia : les mots sont trop difficiles pour le moment ; pas de « ci », ce son n'est pas encore vu).
+   « ch » est une seule étiquette. Quatre étiquettes seulement : les deux bonnes, une autre consonne, une autre voyelle ; jamais c avec i ou e. */
+const SYL=[['l','a'],['l','i'],['l','o'],['l','e'],['c','a'],['c','o'],['ch','a'],['ch','e'],['ch','i'],['ch','o']];
+/* on commence par une syllabe déjà connue (la, li, lo, le), et jamais deux fois de suite la même consonne */
+function syllabes(){ let q; do{ q=mix(SYL) }while(q[0][0]!=='l'||q.some((x,i)=>i&&x[0]===q[i-1][0])); return q }
+function dictee(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais écrire les syllabes.')}
+  const [c,v]=queue[0], s=c+v, dire=intro?'p_dictee_s':''; intro=false;
+  const c2=mix(['l','c','ch'].filter(x=>x!==c&&!(x==='c'&&'ie'.includes(v))))[0], v2=mix((c==='c'||c2==='c'?['a','o']:['a','i','o','e']).filter(x=>x!==v))[0];
+  ecrire({mot:s,son:'s_'+s,cons:'Écoute la syllabe, puis écris-la avec les lettres.',dire,syll:1,lots:[c,c2,v,v2],bouts:[[c,c==='l'?'l_l':'x_'+c],[v,'l_'+v]],bravo:'Oui, tu as écrit '+s+'\u00a0!',suite:()=>{queue.shift(); dictee()}});
 }
 </script>
 <script data-goatcounter="https://lisaveclila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
