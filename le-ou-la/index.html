@@ -469,9 +469,14 @@ function ecrire(o){
     rate=0; lots.forEach(x=>x.classList.remove('aide')); b.classList.add('pris'); cs[k].textContent=t; cs[k].classList.add('plein'); fb.textContent='';
     if(vide()>=0){ say(o.bouts[k][1]); return }
     fini=true; score++; stars();
-    say(o.bouts[k][1],()=>{ ca.classList.add('colle'); fb.className='fb ok'; fb.textContent=o.bravo;
-      if(o.img)document.getElementById('im').innerHTML='<img class="photo" src="img/'+o.img+'" alt="'+o.alt+'">';
-      say(o.fin||o.son,()=>oui(()=>{ const ici=ca; setTimeout(()=>{ if(P.classList.contains('on')&&document.contains(ici))o.suite() },1000) })) }) }
+    const la=()=>P.classList.contains('on')&&document.contains(ca);
+    const image=()=>{ if(o.img)document.getElementById('im').innerHTML='<img class="photo" src="img/'+o.img+'" alt="'+o.alt+'">' };
+    const bravo=()=>oui(()=>setTimeout(()=>{ if(la())o.suite() },1000));
+    say(o.bouts[k][1],()=>{ ca.classList.add('colle'); fb.className='fb ok';
+      /* o.fin : d'abord le petit mot seul (« la »), puis l'animal arrive avec son petit mot (« la souris ») */
+      if(o.fin){ fb.textContent=o.mot+'\u00a0!';
+        say(o.son,()=>setTimeout(()=>{ if(!la())return; fb.textContent=o.bravo; image(); say(o.fin,bravo) },700)) }
+      else{ fb.textContent=o.bravo; image(); say(o.son,bravo) } }) }
   lots.forEach(b=>{ let d=null;
     const cible=e=>{ let m=-1,dm=1e9; cs.forEach((c,k)=>{ const r=c.getBoundingClientRect(), x=e.clientX-(r.left+r.width/2), y=e.clientY-(r.top+r.height/2), q=Math.hypot(x,y); if(q<dm){dm=q;m=k} });
       return dm<cs[0].offsetHeight*1.15?m:-1 };
