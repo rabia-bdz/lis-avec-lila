@@ -138,6 +138,7 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
 @keyframes nonl{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 
 .photo{width:min(100%,380px);border-radius:22px;box-shadow:var(--shadow);display:block;margin:16px auto 0}
+.photo.haut{width:min(74%,340px);margin:0 auto 12px}
 .hint{font-family:Andika;color:var(--muted);font-size:16px;line-height:1.5}
 .lot.non{animation:nonl .4s}.lot:disabled{opacity:.6}
 .cs .rb,.lot .rb{display:inline}.rb.arc0{background-image:linear-gradient(100deg,#F43F5E,#F59E0B 55%,#10B981)}.rb.arc1{background-image:linear-gradient(100deg,#10B981,#3B82F6 50%,#8B5CF6)}
@@ -403,11 +404,11 @@ function ecrire(o){
 }
 
 
-/* 7 — Je colle les syllabes */
+/* 7 — Je colle les syllabes. L'animal est visible dès le début (Rabia) : l'enfant sait quel mot il construit. */
 const COL=[{k:'cheval',a:'che',b:'val'},{k:'chenille',a:'che',b:'nille'},{k:'vache',a:'va',b:'che'}];
 function colle(){ if(!queue.length){return fini('Bravo&nbsp;! Tu colles bien les syllabes.')}
   const w=queue[0], dire=intro?'p_colle':''; intro=false;
-  ecrire({mot:w.k,son:w.k,cons:'Colle les syllabes pour faire le mot.',dire,syll:1,bouts:[[w.a,''],[w.b,'']],img:w.k+'_n.jpg',alt:w.k,bravo:'Oui, '+w.k+'\u00a0!',suite:()=>{queue.shift(); colle()}});
+  ecrire({haut:'<img class="photo haut" src="img/'+w.k+'_n.jpg" alt="'+w.k+'">',mot:w.k,son:w.k,cons:'Colle les syllabes pour faire le mot.',dire,syll:1,bouts:[[w.a,''],[w.b,'']],bravo:'Oui, '+w.k+'\u00a0!',suite:()=>{queue.shift(); colle()}});
 }
 /* 8 — La dictée, du mot le plus court au plus long. Quand c et h sont posés, ils deviennent arc-en-ciel et on entend « chhh ». */
 function dictee(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais écrire chat, chien, cheval et chenille.')}
