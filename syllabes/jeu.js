@@ -25,7 +25,7 @@ function msg(t){if($('msg').textContent===t)return;$('msg').textContent=t;const 
 /* pages en deux étapes : 1. je révise la règle, 2. l'entraînement de ninja, avec la leçon YouTube à revoir */
 const L=JEU.lec;
 const carteLec=()=>L?`<div class="lecs">${L.map(x=>`<a class="lec" href="${x.u}" target="_blank" rel="noopener"><span class="im"><img src="${x.img}" alt=""></span><span><b>Tu veux revoir la leçon du&nbsp;${x.l}&nbsp;?</b><em>Tu peux la regarder autant de fois que tu veux&nbsp;!</em></span></a>`).join('')}</div>`:'';
-/* page c : quatre étapes (règle, entraînement, grille, dictée), dans l'ordre que l'on veut */
+/* pages c et g : quatre étapes (règle, entraînement, grille, dictée), dans l'ordre que l'on veut */
 let ou=0;const fait=new Set();
 function etapes4(){
   document.body.classList.add('etapes');document.body.classList.toggle('exo',['grille','dictee'].includes(state));if(state==='rappel')ou=0;else if(state!=='end'&&!['grille','dictee'].includes(state))ou=1;
@@ -35,7 +35,7 @@ function etapes4(){
 }
 const bravo=()=>one(F('x_'+['oui','oui2','oui3'][Math.floor(Math.random()*3)]));
 /* grille : attrape tous les ce, puis ca, cy, co, ci. ci et cy font le même son : jamais les deux dans la même grille. */
-function grille(){stop();ou=2;d=['ce','ca','cy','co','ci'];k=0;tourGrille(true);}
+function grille(){stop();ou=2;d=['e','a','y','o','i'].map(v=>JEU.l+v);k=0;tourGrille(true);}
 async function tourGrille(debut){
   stop();state='grille';const t=d[k],r0=run,autres=JEU.s.filter(x=>son(x)!==son(t)),c=shuffle([t,t,t,t,...Array.from({length:8},(_,i)=>autres[i%autres.length])]);let reste=4,ferme=false;
   $('m').innerHTML=`<div class="card gc"><div class="grl">${c.map(x=>`<button data-s="${x}" data-cas="${x}"></button>`).join('')}</div><div class="acts"><button class="ear w" id="re">${SOUND}Réécouter</button></div></div>`;
@@ -54,8 +54,8 @@ async function tourGrille(debut){
 /* dictée : on entend la syllabe, on pose les lettres. Pour ci, pas de y proposé ; pour cy, pas de i : le son ne peut pas les départager. */
 function dictee(){stop();ou=3;do{d=shuffle(JEU.s);}while(d.some((x,i)=>i&&son(x)===son(d[i-1])));k=0;tourDictee(true);}
 async function tourDictee(debut){
-  stop();state='dictee';const t=d[k],r0=run,lots=shuffle(['c','c',...['a','e','i','o','u','y'].filter(v=>v===t[1]||son('c'+v)!==son(t))]);let rate=0,ferme=false;
-  $('m').innerHTML=`<div class="card dc" id="card"><img class="cyp" src="../img/cygne_1.webp" alt=""><div class="cas2" id="ca"><span></span><span></span></div><div class="lot2">${lots.map(x=>`<button data-l="${x}" data-cas="${x}"></button>`).join('')}</div><div class="acts"><button class="ear w" id="re">${SOUND}Réécouter</button><button class="ear w" id="ai">Aide</button></div></div>`;
+  stop();state='dictee';const t=d[k],r0=run,lots=shuffle([JEU.l,JEU.l,...['a','e','i','o','u','y'].filter(v=>v===t[1]||son(JEU.l+v)!==son(t))]);let rate=0,ferme=false;
+  $('m').innerHTML=`<div class="card dc" id="card"><img class="cyp" src="../img/${JEU.gir?'girafe':'cygne'}_1.webp" alt=""><div class="cas2" id="ca"><span></span><span></span></div><div class="lot2">${lots.map(x=>`<button data-l="${x}" data-cas="${x}"></button>`).join('')}</div><div class="acts"><button class="ear w" id="re">${SOUND}Réécouter</button><button class="ear w" id="ai">Aide</button></div></div>`;
   paint();msg('Écoute la syllabe, puis écris-la avec les lettres.');
   const cs=[...$('ca').children],lo=[...document.querySelectorAll('.lot2 button')],vide=()=>cs.findIndex(x=>!x.dataset.cas),dit=()=>say(F('s_'+son(t)));
   const aide=()=>{const i=vide();lo.forEach(b=>b.classList.remove('aide'));const b=lo.find(b=>!b.classList.contains('pris')&&b.dataset.l===t[i]);if(b)b.classList.add('aide');};
@@ -190,27 +190,28 @@ function rappelAdem(){
   sd.forEach((b,i)=>b.onclick=()=>{if(!b.classList.contains('vu'))return;stop();one(F(G[i].snd));});
   $('gj').onclick=()=>{start(true);show();say(F('p_lire'));};
 }
-/* règle du c (page c) : le petit cygne et ses trois amis e, i, y. On ne montre jamais les autres lettres.
+/* règle du g (JEU.gir) : même histoire, la grande girafe baisse son cou pour ses trois amis.
+   règle du c (page c) : le petit cygne et ses trois amis e, i, y. On ne montre jamais les autres lettres.
    1. ses trois amis ; 2. il les cherche, il les trouve, il ouvre ses deux ailes ; 3. pourquoi : le c fait toujours k, sauf devant e, i, y, comme cygne. */
 function rappelCygne(){
-  const AM=['e','i','y'];
-  $('m').innerHTML=`<div class="lac" id="sc"><div class="ph"><img src="../img/cygne_0.webp" alt="Le petit cygne sur le lac"><img src="../img/cygne_1.webp" alt=""><img src="../img/cygne_2.webp" alt=""></div>
-  <div class="bul" id="bul"><b>${cas('c')}</b><span></span></div><div class="pen" id="pen"></div><div class="nen" id="nen"></div>
-  <div class="fam" id="fam">${AM.map(v=>`<button data-v="${v}" disabled aria-label="c${v}"><b>${cas('c')}</b>${cas(v)}</button>`).join('')}</div></div>
+  const AM=['e','i','y'],Z=!!JEU.gir,C=JEU.l,M=C.toUpperCase();
+  $('m').innerHTML=`<div class="lac${Z?' sav':''}" id="sc"><div class="ph">${Z?'<img src="../img/girafe_0.webp" alt="La grande girafe dans la savane"><img src="../img/girafe_1.webp" alt="">':'<img src="../img/cygne_0.webp" alt="Le petit cygne sur le lac"><img src="../img/cygne_1.webp" alt=""><img src="../img/cygne_2.webp" alt="">'}</div>
+  <div class="bul" id="bul"><b>${cas(C)}</b><span></span></div><div class="pen" id="pen"></div><div class="nen" id="nen"></div>
+  <div class="fam" id="fam">${AM.map(v=>`<button data-v="${v}" disabled aria-label="${C+v}"><b>${cas(C)}</b>${cas(v)}</button>`).join('')}</div></div>
   <div class="acts" style="margin-bottom:22px"><button class="ear go" id="er">${PLAY}Regarder</button><button class="ear w" id="gj">${AT}</button></div>${carteLec()}`;
-  msg('Le petit cygne et ses trois amis');paint();
+  msg(Z?'La grande girafe et ses trois amis':'Le petit cygne et ses trois amis');paint();
   const ph=[...document.querySelectorAll('.ph img')],bul=$('bul'),nen=$('nen'),pen=$('pen'),fam=[...$('fam').children],sc=$('sc');
   const pose=i=>ph.forEach((x,j)=>x.classList.toggle('vu',j===i));pose(0);
   const ouvre=v=>{bul.lastChild.textContent=v?cas(v):'';bul.classList.toggle('duo2',!!v);};
-  const ami=v=>`<span class="pad" data-v="${v}"><svg viewBox="0 0 100 60"><path d="M52 30 86 11A48 28 0 1 0 98 24Z"/></svg><span>${cas(v)}</span></span>`;
+  const ami=v=>`<span class="pad" data-v="${v}"><svg viewBox="0 0 100 60">${Z?'<path d="M2 58Q6 34 0 20 14 32 18 46 22 22 18 4 32 20 36 42 44 16 50 0 56 18 62 42 68 20 82 4 78 24 80 46 86 32 100 20 94 34 98 58Z"/>':'<path d="M52 30 86 11A48 28 0 1 0 98 24Z"/>'}</svg><span>${cas(v)}</span></span>`;
   /* des cœurs tout autour du cygne */
   const coeurs=n=>{for(let i=0;i<n;i++){const h=document.createElement('i'),a=i/n*6.283,k=i%2?1:.78;h.className='co2';h.textContent='♥';h.style.left=`calc(var(--cx) + ${Math.cos(a)*k} * var(--rx))`;h.style.top=`calc(var(--cy) + ${Math.sin(a)*k} * var(--ry))`;h.style.setProperty('--t',(i%3===0?1.35:i%3===1?1:.75));h.style.animationDelay=(i%5)*.13+'s';sc.append(h);setTimeout(()=>h.remove(),3900);}};
   async function calin(p,r){
     const v=p.dataset.v,a=p.getBoundingClientRect(),b=bul.getBoundingClientRect();p.classList.add('nage');
     const an=p.animate([{transform:'none'},{transform:`translate(${b.right-a.left-a.width*.25}px,${b.top+b.height/2-a.top-a.height/2}px)`}],{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?1:1300,easing:'ease-in-out',fill:'forwards'});
     await an.finished.catch(()=>{});if(r!==run)return false;
-    p.style.visibility='hidden';ouvre(v);pose(1);coeurs(12);msg(`c et ${v} : on lit « c${v} » !`);await wait(450);if(r!==run)return false;
-    await one(F('s_'+son('c'+v)));if(r!==run)return false;await wait(1300);if(r!==run)return false;
+    p.style.visibility='hidden';ouvre(v);pose(1);coeurs(12);msg(`${C} et ${v} : on lit « ${C+v} » !`);await wait(450);if(r!==run)return false;
+    await one(F('s_'+son(C+v)));if(r!==run)return false;await wait(1300);if(r!==run)return false;
     const f=fam.find(x=>x.dataset.v===v);f.classList.add('vu');f.disabled=false;ouvre('');pose(0);await wait(500);return r===run;
   }
   const vide=()=>{$('fam').classList.remove('vol');fam.forEach(f=>{f.classList.remove('vu','on','gros');f.disabled=true;f.style.left=f.style.top='';});ouvre('');nen.innerHTML='';pen.innerHTML='';pen.className='pen';sc.classList.remove('nav');sc.querySelectorAll('.co2').forEach(h=>h.remove());pose(0);};
@@ -230,35 +231,36 @@ function rappelCygne(){
     stop();const r=run,ok=()=>r===run,dit=async(n,ms)=>{await one(F(n));if(!ok())return false;await wait(ms||0);return ok();};vide();
     $('er').className='ear w';$('er').innerHTML=SOUND+'Revoir';$('gj').className='ear';
     /* 1. ses trois amis */
-    msg('Le petit cygne a trois amis : e, i et y.');if(!await dit('k_trois',250))return;
+    if(Z){msg('La girafe est très, très grande !');if(!await dit('g_grande',350))return;}
+    msg(Z?'Elle a trois petits amis : e, i et y.':'Le petit cygne a trois amis : e, i et y.');if(!await dit(Z?'g_amis':'k_trois',250))return;
     pen.classList.add('pense');pen.innerHTML=AM.map(ami).join('');
     for(const [i,n] of ['k_e','k_i','k_y'].entries()){pen.children[i].classList.add('vu');if(!await dit(n,380))return;}
     await wait(700);if(!ok())return;
     /* 2. il les cherche, il les trouve */
-    pen.classList.add('part');sc.classList.add('nav');msg('Il cherche ses trois amis.');if(!await dit('k_cherche',1500))return;
+    pen.classList.add('part');if(Z){await wait(700);if(!ok())return;}else{sc.classList.add('nav');msg('Il cherche ses trois amis.');if(!await dit('k_cherche',1500))return;}
     pen.innerHTML='';pen.className='pen';
     for(let i=0;i<3;i++){
       nen.innerHTML=ami(AM[i]);nen.firstChild.classList.add('entre');msg(['Oh, un ami !','Encore un ami !','Et voilà le troisième ami !'][i]);
-      if(!await dit('k_ami'+(i+1),200))return;if(!await calin(nen.firstChild,r))return;
+      if(!await dit('k_ami'+(i+1),200))return;if(Z&&!i){msg('Elle baisse son long cou, pour leur faire un câlin.');pose(1);if(!await dit('g_cou',200))return;}if(!await calin(nen.firstChild,r))return;
     }
-    nen.innerHTML='';pose(1);coeurs(18);msg('Merci ! Le petit cygne est très heureux.');if(!await dit('k_merci',700))return;
+    nen.innerHTML='';pose(1);coeurs(18);if(Z){msg('Un câlin pour ses trois amis !');await wait(2200);if(!ok())return;}else{msg('Merci ! Le petit cygne est très heureux.');if(!await dit('k_merci',700))return;}
     /* 3. pourquoi ces trois lettres ? */
     pose(0);msg('Tu sais pourquoi ce sont ses amis ?');if(!await dit('k_pourquoi',1300))return;
-    msg('Parce que la lettre C chante toujours « k » !');pen.classList.add('exp');pen.innerHTML=`<p class="e1"><b>${cas('c')}</b><i>k</i></p>`;
-    const v=one(F('k_que'));await wait(3100);if(!ok())return;pen.firstChild.classList.add('dit');await v;if(!ok())return;await wait(500);if(!ok())return;
+    msg('Parce que la lettre '+M+' chante toujours « '+(Z?'g':'k')+' » !');pen.classList.add('exp');pen.innerHTML=`<p class="e1"><b>${cas(C)}</b><i>${Z?'g':'k'}</i></p>`;
+    const v=one(F(Z?'g_que':'k_que'));await wait(Z?3250:3100);if(!ok())return;pen.firstChild.classList.add('dit');await v;if(!ok())return;await wait(500);if(!ok())return;
     msg('Sauf quand il y a, juste après, e, i ou y !');if(!await dit('k_sauf',100))return;
     for(const [i,n] of ['k_e','k_i','k_y'].entries()){fam[i].classList.add('on');if(!await dit(n,320))return;}
-    pose(2);msg('Avec eux, la lettre C chante tout doux : « sss » !');pen.innerHTML='';
-    const w=one(F('k_doux'));await wait(3800);if(!ok())return;pen.innerHTML=`<p class="e1 dit doux"><b>${cas('c')}</b><i>s</i></p>`;await w;if(!ok())return;await wait(350);if(!ok())return;
-    msg('Comme dans cygne !');pen.className='pen fin';pen.innerHTML=`<p class="e2"><b>${cas('cy')}</b>${cas('gne')}</p>`;pose(1);coeurs(18);if(!await dit('k_comme',700))return;
+    pose(Z?1:2);msg(`Avec eux, la lettre ${M} chante tout doux : « ${Z?'j':'sss'} » !`);pen.innerHTML='';
+    const w=one(F(Z?'g_doux':'k_doux'));await wait(Z?3600:3800);if(!ok())return;pen.innerHTML=`<p class="e1 dit doux"><b>${cas(C)}</b><i>${Z?'j':'s'}</i></p>`;await w;if(!ok())return;await wait(350);if(!ok())return;
+    msg(Z?'Comme dans girafe !':'Comme dans cygne !');pen.className='pen fin';pen.innerHTML=`<p class="e2"><b>${cas(Z?'gi':'cy')}</b>${cas(Z?'rafe':'gne')}</p>`;pose(1);coeurs(18);if(!await dit(Z?'g_comme':'k_comme',700))return;
     /* 4. à retenir : ce, ci, cy flottent autour du cygne, au milieu des cœurs */
-    msg('Retiens bien : c avec e, i et y font « sss », comme dans cygne !');vole(r);if(!await dit('k_retiens',150))return;
+    msg(Z?'Retiens bien : g avec e, i et y font « j », comme dans girafe !':'Retiens bien : c avec e, i et y font « sss », comme dans cygne !');vole(r);if(!await dit(Z?'g_retiens':'k_retiens',150))return;
     for(const [i,n] of ['k_e','k_i','k_y'].entries()){fam.forEach((f,j)=>f.classList.toggle('gros',i===j));if(!await dit(n,280))return;}
-    fam.forEach(f=>f.classList.remove('gros'));if(!await dit('k_font',300))return;coeurs(18);if(!await dit('k_comme2',900))return;
+    fam.forEach(f=>f.classList.remove('gros'));if(!await dit(Z?'g_font':'k_font',300))return;coeurs(18);if(!await dit(Z?'g_comme':'k_comme2',900))return;
     msg('À toi, super ninja !');$('gj').classList.add('go');await one(F('e_pret'));
   }
   $('er').onclick=tout;
-  fam.forEach(f=>f.onclick=()=>{stop();one(F('s_'+son('c'+f.dataset.v)));});
+  fam.forEach(f=>f.onclick=()=>{stop();one(F('s_'+son(C+f.dataset.v)));});
   $('gj').onclick=()=>{start(true);show();say(F('p_lire'));};
 }
 function rappel(){
@@ -335,7 +337,7 @@ function start(jeu){
   stop();d=deck();k=0;
   if((JEU.r||JEU.m||JEU.a||JEU.cyg)&&!jeu)return rappel();
   state='start';
-  $('m').innerHTML='<div class="card" id="card"><div class="syl" id="syl" aria-live="polite"></div>'+(JEU.cyg?'<img class="cyp" src="../img/cygne_2.webp" alt="">':'')+'<div class="acts" id="acts"></div></div>';
+  $('m').innerHTML='<div class="card" id="card"><div class="syl" id="syl" aria-live="polite"></div>'+(JEU.cyg?`<img class="cyp" src="../img/${JEU.gir?'girafe_1':'cygne_2'}.webp" alt="">`:'')+'<div class="acts" id="acts"></div></div>';
   msg('On lit les syllabes ?');paint();acts();
 }
 function win(texte,n){
