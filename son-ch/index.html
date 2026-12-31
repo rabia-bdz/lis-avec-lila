@@ -8,10 +8,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=3">
 <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png?v=3">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
-<meta name="description" content="Le c et le h ensemble font ch, comme chat, cheval, chien et chenille. Six jeux et deux exercices d’écriture gratuits, de 4 à 7 ans.">
+<meta name="description" content="Le c et le h ensemble font ch, comme chat, cheval, chien et chenille. Sept jeux gratuits, de 4 à 7 ans.">
 <link rel="canonical" href="https://lis-avec-lila.com/son-ch/">
 <meta property="og:title" content="Le son ch : chat, cheval, chien, chenille">
-<meta property="og:description" content="Six jeux et une dictée pour entendre, lire et écrire le son ch.">
+<meta property="og:description" content="Sept jeux pour entendre et reconnaître le son ch.">
 <meta property="og:image" content="https://lis-avec-lila.com/son-ch/img/miniature.jpg">
 <meta property="og:url" content="https://lis-avec-lila.com/son-ch/">
 <meta property="og:type" content="website">
@@ -138,6 +138,7 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
 @keyframes nonl{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 
 .photo{width:min(100%,380px);border-radius:22px;box-shadow:var(--shadow);display:block;margin:16px auto 0}
+.cases.avecreste{align-items:center;gap:6px}.reste{font-family:Andika;font-weight:700;font-size:min(11vw,56px);line-height:1;color:#23232D;padding-bottom:.02em}.avecreste .cs:nth-child(2){border-right:3px dashed #8B5CF6}.cases.avecreste.colle .cs:nth-child(2){border-right:3px solid #16A34A;border-radius:0 18px 18px 0;padding-right:14px}.cases.avecreste .cs.plein{border-style:solid;border-color:#F59E0B}.cases.avecreste.colle{gap:0}.cases.avecreste.colle .cs{border-color:#16A34A}.cases.avecreste.colle .reste{margin-left:8px}.cases.avecreste.colle .cs.plein:nth-child(1){border-right-style:none;padding-right:0}.cases.avecreste.colle .cs.plein:nth-child(2){border-left-style:none;padding-left:0}
 .photo.haut{width:min(74%,340px);margin:0 auto 12px}
 .hint{font-family:Andika;color:var(--muted);font-size:16px;line-height:1.5}
 .lot.non{animation:nonl .4s}.lot:disabled{opacity:.6}
@@ -175,17 +176,13 @@ video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 a
     <button class="g g1" onclick="start('rep')"><div class="n">🔊</div><div><b>Écoute et répète</b><span>Les quatre mots du son ch</span></div></button>
     <button class="g g2" onclick="start('tri')"><div class="n">👂</div><div><b>J’entends ch&nbsp;?</b><span>Oui ou non, à toi de dire</span></div></button>
     <button class="g g3" onclick="start('trouve')"><div class="n">🔎</div><div><b>Trouve le mot</b><span>Un seul a le son ch</span></div></button>
+    <button class="g g3" onclick="start('colle')"><div class="n">🧲</div><div><b>Je colle c et h</b><span>c + h = ch</span></div></button>
     <button class="g g4" onclick="start('trous')"><div class="n">🧩</div><div><b>Le mot à trous</b><span>Pose les lettres ch</span></div></button>
     <button class="g g5" onclick="start('passe')"><div class="n">🎯</div><div><b>Le son qui passe</b><span>ch, c ou s&nbsp;?</span></div></button>
     <button class="g g6" onclick="start('memo')"><div class="n">🃏</div><div><b>Le memory</b><span>Retrouve l’image et son mot</span></div></button>
   </div>
 
-  <h2>J’écris</h2>
-  <div class="games">
-    <button class="g g3" onclick="start('colle')"><div class="n">🧲</div><div><b>Je colle les syllabes</b><span>che + val</span></div></button>
-    <button class="g g2" onclick="start('dictee')"><div class="n">✏️</div><div><b>La dictée</b><span>cha, che, la, ca…</span></div></button>
-  </div>
-  <p class="hint" style="text-align:left;margin-top:26px"><b>Pour les parents.</b> Objectif&nbsp;: entendre, lire et écrire le son <b>ch</b>. Plus simple&nbsp;: «&nbsp;Écoute et répète&nbsp;», puis «&nbsp;Trouve le mot&nbsp;». Plus difficile&nbsp;: «&nbsp;Le son qui passe&nbsp;» (ch ou s, l’oreille les confond souvent), puis la dictée de syllabes. À la maison&nbsp;: faites «&nbsp;chhh&nbsp;» ensemble, un doigt devant la bouche, comme pour dire «&nbsp;chut, le chat dort&nbsp;».</p>
+  <p class="hint" style="text-align:left;margin-top:26px"><b>Pour les parents.</b> Objectif&nbsp;: entendre le son <b>ch</b> et reconnaître les deux lettres qui le font. Il suffit de connaître les lettres&nbsp;: votre enfant n’a pas besoin de savoir lire les syllabes. Plus simple&nbsp;: «&nbsp;Écoute et répète&nbsp;», puis «&nbsp;Je colle c et h&nbsp;». Plus difficile&nbsp;: «&nbsp;Le son qui passe&nbsp;» (ch ou s, l’oreille les confond souvent), puis «&nbsp;Le mot à trous&nbsp;». À la maison&nbsp;: faites «&nbsp;chhh&nbsp;» ensemble, un doigt devant la bouche, comme pour dire «&nbsp;chut, le chat dort&nbsp;».</p>
 </div>
 
 <div id="play">
@@ -225,8 +222,7 @@ function start(g){ score=0; intro=true; stars(); P.classList.add('on'); window.s
   if(g==='trous'){T.textContent='Le mot à trous'; queue=mix(AI); trous()}
   if(g==='memo'){T.textContent='Le memory'; queue=[]; memo()}
   if(g==='passe'){T.textContent='Le son qui passe'; queue=mix(['ch','ch','ch','ch','ch','ch','c','c','c','s','s','s']); passe()}
-  if(g==='colle'){T.textContent='Je colle les syllabes'; queue=mix(COL); colle()}
-  if(g==='dictee'){T.textContent='La dictée'; queue=syllabes(); dictee()}
+  if(g==='colle'){T.textContent='Je colle c et h'; queue=AI.slice(); colle()}
 }
 function fini(txt){ B.innerHTML='<p class="cons">'+txt+'</p><img class="lila" src="../a/img/ines_bravo.jpg" alt="">'+
   '<div class="btns"><button class="btn" onclick="quit()">Retour aux jeux</button></div>';
@@ -363,7 +359,7 @@ function ecrire(o){
   const n=o.bouts.length; let l; do{ l=mix(o.lots||o.bouts.map(x=>x[0])) }while(n>2&&l.join('')===o.mot);
   B.innerHTML=(o.haut||'')+'<p class="cons">'+o.cons+'</p>'+
     '<div class="btns top"><button class="btn sec" id="ec">🔊 Écouter</button><button class="btn sec" id="ai">💡 Aide</button></div>'+
-    '<div class="cases'+(o.syll?' syll':'')+(o.esp?' deux':'')+(n>5?' long':'')+'" id="ca">'+o.bouts.map((_,k)=>'<div class="cs'+(o.esp===k?' esp':o.esp===k+1?' fin':'')+'"></div>').join('')+'</div>'+
+    '<div class="cases'+(o.syll?' syll':'')+(o.esp?' deux':'')+(n>5?' long':'')+(o.reste?' avecreste':'')+'" id="ca">'+o.bouts.map((_,k)=>'<div class="cs'+(o.esp===k?' esp':o.esp===k+1?' fin':'')+'"></div>').join('')+(o.reste?'<span class="reste">'+o.reste+'</span>':'')+'</div>'+
     '<div class="lots">'+l.map((x,i)=>'<button class="lot" data-i="'+i+'">'+(o.syll?arc(x):x)+'</button>').join('')+'</div>'+
     '<div class="fb" id="fb"></div><div id="im"></div>';
   const fb=document.getElementById('fb'), ca=document.getElementById('ca'), cs=[...B.querySelectorAll('.cs')], lots=[...B.querySelectorAll('.lot')];
@@ -404,21 +400,11 @@ function ecrire(o){
 }
 
 
-/* 7 — Je colle les syllabes. L'animal est visible dès le début (Rabia) : l'enfant sait quel mot il construit. */
-const COL=[{k:'cheval',a:'che',b:'val'},{k:'chenille',a:'che',b:'nille'},{k:'vache',a:'va',b:'che'}];
-function colle(){ if(!queue.length){return fini('Bravo&nbsp;! Tu colles bien les syllabes.')}
-  const w=queue[0], dire=intro?'p_colle':''; intro=false;
-  ecrire({haut:'<img class="photo haut" src="img/'+w.k+'_n.jpg" alt="'+w.k+'">',mot:w.k,son:w.k,cons:'Colle les syllabes pour faire le mot.',dire,syll:1,bouts:[[w.a,''],[w.b,'']],bravo:'Oui, '+w.k+'\u00a0!',suite:()=>{queue.shift(); colle()}});
-}
-/* 8 — La dictée de syllabes (Rabia : les mots sont trop difficiles pour le moment ; pas de « ci », ce son n'est pas encore vu).
-   « ch » est une seule étiquette. Quatre étiquettes seulement : les deux bonnes, une autre consonne, une autre voyelle ; jamais c avec i ou e. */
-const SYL=[['l','a'],['l','i'],['l','o'],['l','e'],['c','a'],['c','o'],['ch','a'],['ch','e'],['ch','i'],['ch','o']];
-/* on commence par une syllabe déjà connue (la, li, lo, le), et jamais deux fois de suite la même consonne */
-function syllabes(){ let q; do{ q=mix(SYL) }while(q[0][0]!=='l'||q.some((x,i)=>i&&x[0]===q[i-1][0])); return q }
-function dictee(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais écrire les syllabes.')}
-  const [c,v]=queue[0], s=c+v, dire=intro?'p_dictee_s':''; intro=false;
-  const c2=mix(['l','c','ch'].filter(x=>x!==c&&!(x==='c'&&'ie'.includes(v))))[0], v2=mix((c==='c'||c2==='c'?['a','o']:['a','i','o','e']).filter(x=>x!==v))[0];
-  ecrire({mot:s,son:'s_'+s,cons:'Écoute la syllabe, puis écris-la avec les lettres.',dire,syll:1,lots:[c,c2,v,v2],bouts:[[c,c==='l'?'l_l':'x_'+c],[v,'l_'+v]],bravo:'Oui, tu as écrit '+s+'\u00a0!',suite:()=>{queue.shift(); dictee()}});
+/* 7 — Je colle c et h (Rabia : cette leçon vient juste après l'alphabet, l'enfant ne lit pas encore les syllabes : ni dictée, ni syllabes).
+   L'animal est visible, la fin du mot est déjà écrite. L'enfant pose seulement c, puis h : « chhh », puis on entend le mot. */
+function colle(){ if(!queue.length){return fini('Bravo&nbsp;! Le c et le h ensemble font ch.')}
+  const w=queue[0], dire=intro?'p_collech':''; intro=false;
+  ecrire({haut:'<img class="photo haut" src="img/'+w.k+'_n.jpg" alt="'+w.t+'">',mot:'ch',reste:w.t.slice(2),son:w.k,cons:'Colle le <b>c</b> et le <b>h</b> pour faire le son magique.',dire,bouts:[['c',''],['h','x_ch']],bravo:'Oui, '+w.t+'\u00a0!',suite:()=>{queue.shift(); colle()}});
 }
 </script>
 <script data-goatcounter="https://lisaveclila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
