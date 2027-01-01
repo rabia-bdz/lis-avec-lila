@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le c qui fait s : cygne, cigogne, cerf, cigale – jeux gratuits | Lis avec Lila</title>
+<link rel="icon" href="../favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png?v=3">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
+<meta name="description" content="Le c fait k, comme canard. Mais devant e, i ou y, il devient magique et fait s : cygne, cigogne, cerf, cigale. Sept jeux gratuits, de 4 à 7 ans.">
+<link rel="canonical" href="https://lis-avec-lila.com/son-c-s/">
+<meta property="og:title" content="Le c qui fait s : cygne, cigogne, cerf, cigale">
+<meta property="og:description" content="Sept jeux gratuits pour entendre et reconnaître le c magique, celui qui fait s.">
+<meta property="og:image" content="https://lis-avec-lila.com/son-c-s/img/miniature.jpg">
+<meta property="og:url" content="https://lis-avec-lila.com/son-c-s/">
+<meta property="og:type" content="website">
+<style>
+@font-face{font-family:Fredoka;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:Fredoka;src:url(fonts/fredoka-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Andika;src:url(fonts/andika-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Andika;src:url(fonts/andika-latin-700-normal.woff2) format('woff2');font-weight:700}
+:root{--ink:#1F2A44;--muted:#6B7385;--mint:#1DB584;--mint-d:#13976C;--sun:#FFC83D;--line:#E6EAF2;--shadow:0 10px 30px rgba(31,42,68,.08),0 2px 6px rgba(31,42,68,.05);
+--rb:linear-gradient(135deg,#F43F5E 0%,#F59E0B 25%,#10B981 50%,#3B82F6 75%,#8B5CF6 100%)}
+*{box-sizing:border-box;margin:0}
+body{font-family:Fredoka,system-ui,sans-serif;color:var(--ink);background:#F7F8FC;padding:16px;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.5}
+body::before{width:520px;height:520px;left:-160px;top:-140px;background:#F7D4E8}
+body::after{width:560px;height:560px;right:-180px;bottom:-200px;background:#CFE0FF}
+.wrap{max-width:1040px;margin:0 auto}
+a{color:inherit}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.top .back{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font:inherit;font-size:17px;font-weight:600;text-decoration:none;box-shadow:var(--shadow)}
+.ines{width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:var(--shadow)}
+.hero{background:#fff;border-radius:28px;padding:22px 26px;box-shadow:var(--shadow);display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:24px}
+.badge{min-width:132px;height:112px;border-radius:22px;background:var(--rb);display:grid;place-items:center;color:#fff;box-shadow:0 10px 24px rgba(139,92,246,.35)}
+.badge b{font-size:50px;line-height:1;letter-spacing:1px}
+.badge span{display:block;font-size:19px;opacity:.95;margin-top:2px;text-align:center}
+.hero h1{font-size:34px;line-height:1.15;margin-bottom:6px}
+.hero p{font-family:Andika;color:var(--muted);font-size:18px;line-height:1.45;max-width:560px}
+.rb{background:var(--rb);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+h2{font-size:25px;margin:26px 0 12px}
+.vcard{display:flex;align-items:center;gap:16px;background:#fff;border-radius:24px;padding:14px;box-shadow:var(--shadow);text-decoration:none;max-width:520px}
+.vcard .th{position:relative;width:168px;flex:none;border-radius:16px;overflow:hidden;line-height:0}
+.vcard .th img{width:100%;display:block}
+.vcard .pl{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:34px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.vcard b{display:block;font-size:19px}
+.vcard .s{font-family:Andika;color:var(--muted);font-size:15px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.g{background:#fff;border:none;border-radius:24px;padding:20px;text-align:left;font:inherit;cursor:pointer;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center}
+.g:active{transform:scale(.98)}
+.g .n{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:26px}
+.g b{display:block;font-size:19px;margin-bottom:2px}
+.g span{font-family:Andika;color:var(--muted);font-size:15px;line-height:1.3}
+.g1 .n{background:#DCFCE7}.g2 .n{background:#DBEAFE}.g3 .n{background:#FEF3C7}.g4 .n{background:#F3E8FF}.g5 .n{background:#FFE4E6}.g6 .n{background:#CCFBF1}
+
+/* jeu 5 — le son qui passe */
+.band{position:relative;overflow:hidden;width:100%;max-width:760px;margin:10px auto 0;border-radius:28px;background:#fff;box-shadow:var(--shadow);padding:18px 0}
+.band::before,.band::after{content:"";position:absolute;top:0;bottom:0;width:46px;z-index:2;pointer-events:none}
+.band::before{left:0;background:linear-gradient(90deg,#fff,rgba(255,255,255,0))}
+.band::after{right:0;background:linear-gradient(270deg,#fff,rgba(255,255,255,0))}
+.run{display:flex;gap:26px;width:max-content;animation:run 17s linear infinite}
+.run.stop{animation-play-state:paused}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ltr{flex:none;min-width:116px;height:116px;display:grid;place-items:center;border:none;border-radius:28px;font-family:Andika;font-weight:700;font-size:58px;line-height:1;color:#fff;cursor:pointer;background:linear-gradient(150deg,#A5B4FC,#6366F1);box-shadow:0 8px 0 #3730A3}
+.ltr.v{background:linear-gradient(150deg,#FBCFE8,#8B5CF6);box-shadow:0 8px 0 #4C1D95}
+.ltr:active{transform:translateY(5px);box-shadow:0 3px 0 #3730A3}
+.ltr.bad{opacity:.35}
+.ltr.good{background:linear-gradient(150deg,#86EFAC,#16A34A);box-shadow:0 8px 0 #14532D}
+.again{margin-top:16px}
+
+/* jeu 6 — le memory */
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:720px;margin:12px auto 0}
+.mc{position:relative;aspect-ratio:4/3;border:none;padding:0;background:none;cursor:pointer;perspective:800px}
+.mi{position:absolute;inset:0;border-radius:22px;display:grid;place-items:center;overflow:hidden;backface-visibility:hidden;transition:transform .35s;box-shadow:var(--shadow)}
+.mb{background:linear-gradient(150deg,#5EEAD4,#0D9488);color:#fff;font-size:34px;font-weight:700;font-family:Andika}
+.mf{background:#fff;transform:rotateY(180deg)}
+.mc.on .mb{transform:rotateY(180deg)}
+.mc.on .mf{transform:rotateY(360deg)}
+.mc.go{pointer-events:none}
+.mc.go .mf{box-shadow:0 0 0 5px #16A34A, var(--shadow)}
+.mf img{width:100%;height:100%;object-fit:cover}
+.mf b{font-family:Andika;font-size:clamp(20px,3.4vw,30px);font-weight:700;color:var(--ink)}
+@media (max-width:600px){.mem{grid-template-columns:repeat(4,1fr);gap:9px}}
+#play{display:none;position:fixed;inset:0;background:#F7F8FC;z-index:30;overflow-y:auto;padding:16px}
+#play.on{display:block}
+.pbar{display:flex;align-items:center;gap:12px;max-width:900px;margin:0 auto 14px}
+.pbar button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font:inherit;font-size:17px;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
+.pbar .ttl{font-size:20px;font-weight:700}
+.stars{margin-left:auto;font-size:22px;letter-spacing:2px}
+.board{max-width:900px;margin:0 auto;background:#fff;border-radius:28px;padding:22px;box-shadow:var(--shadow);text-align:center}
+.cons{font-family:Andika;font-size:20px;color:var(--muted);margin-bottom:16px}
+.word{font-size:46px;font-weight:700;letter-spacing:1px;margin:10px 0}
+video,.ph{width:100%;max-width:620px;border-radius:20px;display:block;margin:0 auto;background:#000}
+.btns.top{margin:10px 0 2px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.btn{background:var(--mint);color:#fff;border:none;border-radius:999px;padding:14px 26px;font:inherit;font-size:19px;font-weight:600;cursor:pointer;box-shadow:0 8px 18px rgba(29,181,132,.3)}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:8px}
+.pick img{width:100%;border-radius:18px;display:block;cursor:pointer;border:4px solid transparent}
+.pick .c{background:#fff;border-radius:22px;padding:8px;box-shadow:var(--shadow);cursor:pointer}
+.pick .c.ok img{border-color:var(--mint)}
+.pick .c.no{opacity:.45}
+.ear{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.ear button{border:none;border-radius:24px;padding:18px 30px;font:inherit;font-size:21px;font-weight:600;cursor:pointer;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px}
+.ear .yes{background:#DCFCE7;color:#14532D}
+.ear .no{background:#FEE2E2;color:#7F1D1D}
+.ear em{font-size:30px;font-style:normal}
+.gap{display:inline-flex;min-width:92px;height:62px;border-radius:14px;border:3px dashed #C7CEDB;vertical-align:middle;margin:0 4px}
+.gap.full{border-style:solid;border-color:transparent}
+.tiles{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.tile{min-width:96px;border:none;border-radius:18px;padding:14px 22px;font:inherit;font-size:30px;font-weight:700;cursor:pointer;background:#fff;box-shadow:var(--shadow)}
+.tile.rbt{background:var(--rb);color:#fff}
+.fb{font-size:24px;font-weight:700;margin-top:16px;min-height:34px}
+.fb.ok{color:var(--mint-d)}.fb.ko{color:#B45309}
+.lila{width:92px;margin:6px auto 0;display:block}
+@media(max-width:600px){.hero h1{font-size:27px}.word{font-size:38px}.badge{min-width:108px;height:96px}.badge b{font-size:40px}}
+/* écrire un mot : on pose les étiquettes dans les cases (glisser ou toucher) */
+.cases{display:flex;justify-content:center;gap:10px;margin:18px auto 0;transition:gap .35s}
+.cs{width:min(18vw,92px);height:min(18vw,92px);border:3px dashed #8B5CF6;border-radius:18px;background:#fff;display:grid;place-items:center;transition:border-radius .35s;
+  font-family:Andika;font-weight:700;font-size:min(11vw,56px);line-height:1;color:#23232D}
+.syll .cs{width:min(32vw,150px)}
+.cs.sur{border-color:#F59E0B;background:#FFFBEB}
+.cs.plein{border-style:solid;border-color:#F59E0B;background:#FEF3C7}
+.cases.colle{gap:0}
+.cases.colle .cs{border-color:#16A34A;background:#DCFCE7;border-radius:0;border-left:none;border-right:none;width:auto;padding:0 1px}
+.cases.colle .cs:first-child{border-left:3px solid #16A34A;border-radius:18px 0 0 18px;padding-left:20px}
+.cases.colle .cs:last-child{border-right:3px solid #16A34A;border-radius:0 18px 18px 0;padding-right:20px}
+.lots{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:24px;min-height:min(20vw,96px)}
+.lot{border:3px solid #E7D7B4;background:#FFFAEB;border-radius:20px;box-shadow:0 7px 0 #CBB68A,var(--shadow);width:min(17vw,86px);height:min(17vw,82px);padding:0;
+  font-family:Andika;font-weight:700;font-size:min(10.5vw,52px);line-height:1;color:#23232D;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;position:relative}
+.syll+.lots .lot{width:min(30vw,140px)}
+.lot.mv{z-index:5;pointer-events:none;box-shadow:0 14px 26px rgba(31,42,68,.3)}
+.lot.back{transition:transform .25s}
+.lot.pris{visibility:hidden}
+.lot.aide{border-color:#F59E0B;background:#FEF3C7;box-shadow:0 7px 0 #D97706,0 0 0 5px rgba(245,158,11,.35)}
+.lot.non{animation:nonl .4s}
+@keyframes nonl{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+.photo{width:min(100%,380px);border-radius:22px;box-shadow:var(--shadow);display:block;margin:16px auto 0}
+.cases.avecreste{align-items:center;gap:6px}.reste{font-family:Andika;font-weight:700;font-size:min(11vw,56px);line-height:1;color:#23232D;padding-bottom:.02em}.avecreste .cs:nth-child(2){border-right:3px dashed #8B5CF6}.cases.avecreste.colle .cs:nth-child(2){border-right:3px solid #16A34A;border-radius:0 18px 18px 0;padding-right:14px}.cases.avecreste .cs.plein{border-style:solid;border-color:#F59E0B}.cases.avecreste.colle{gap:0}.cases.avecreste.colle .cs{border-color:#16A34A}.cases.avecreste.colle .reste{margin-left:8px}.cases.avecreste.colle .cs.plein:nth-child(1){border-right-style:none;padding-right:0}.cases.avecreste.colle .cs.plein:nth-child(2){border-left-style:none;padding-left:0}
+.photo.haut{width:min(74%,340px);margin:0 auto 12px}
+.hint{font-family:Andika;color:var(--muted);font-size:16px;line-height:1.5}
+.lot.non{animation:nonl .4s}.lot:disabled{opacity:.6}
+.cs .rb,.lot .rb{display:inline}.rb.arc0{background-image:linear-gradient(100deg,#F43F5E,#F59E0B 55%,#10B981)}.rb.arc1{background-image:linear-gradient(100deg,#10B981,#3B82F6 50%,#8B5CF6)}
+.syll .cs{font-size:min(10vw,50px)}.syll+.lots .lot{font-size:min(9.5vw,46px)}
+.cases.long{gap:6px}.cases.long .cs{width:min(9.4vw,80px);height:min(14vw,84px);font-size:min(8.6vw,50px)}.cases.long.colle{gap:0}.cases.long.colle .cs{width:auto}
+@media(max-width:560px){.cases.long+.lots{display:grid;grid-template-columns:repeat(4,min(18vw,74px));gap:12px}.cases.long+.lots .lot{width:100%}}
+.stars{min-width:0;text-align:right;line-height:1.15;letter-spacing:0;overflow-wrap:anywhere}.pbar .ttl,.pbar button{flex:none}
+@media(max-width:560px){.stars{font-size:14px}.pbar .ttl{font-size:17px}}
+.or{color:#F97D0A;font-weight:700}
+.rb{background-image:linear-gradient(180deg,#F43F5E 34%,#F59E0B 46%,#10B981 57%,#3B82F6 68%,#8B5CF6 80%)}
+.ph.pt{max-width:400px}
+@media(max-width:560px){.mf b{font-size:min(4vw,20px)}.ph.pt{max-width:230px}.btns.petit{gap:8px;flex-wrap:nowrap}.btns.petit .btn{padding:11px 15px;font-size:16px}.deux b{font-size:58px}}
+.word u{text-decoration:none;background:#FEF08A;border-radius:10px;padding:0 5px;margin:0 1px}
+.deux{display:flex;gap:18px;justify-content:center;margin-top:18px}
+.deux button{border:none;border-radius:26px;width:min(38vw,170px);padding:14px 0 12px;font-family:Andika;font-weight:700;color:#fff;cursor:pointer;line-height:1;box-shadow:0 8px 0 rgba(31,42,68,.28)}
+.deux button:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(31,42,68,.28)}
+.deux b{display:block;font-size:72px;line-height:1}.deux span{font-size:24px;display:block;margin-top:8px}
+.deux .k,.ltr.k{background:#F97D0A}.deux .s,.ltr.s{background:var(--rb)}.ltr.k{box-shadow:0 8px 0 #A94F00}.ltr.s{box-shadow:0 8px 0 #4C1D95}
+.deux span,.deux b{text-shadow:0 2px 3px rgba(0,0,0,.28)}.ltr.k,.ltr.s{text-shadow:0 2px 3px rgba(0,0,0,.28)}
+.deux .off{opacity:.3}.deux button:disabled{cursor:default}
+.ltr.good.k,.ltr.good.s{background:linear-gradient(150deg,#86EFAC,#16A34A);box-shadow:0 8px 0 #14532D}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../sons/">&larr; Saison 2</a>
+    <img class="ines" src="img/ines_face.jpg" alt="Inès">
+  </div>
+
+  <section class="hero">
+    <div class="badge"><div><b>c</b></div></div>
+    <div>
+      <h1>Le <span class="rb">c</span> qui fait sss</h1>
+      <p>D’habitude, le <span class="or">c</span> fait <b>k</b>, comme dans <span class="or">c</span>anard. Mais quand il y a <b>e</b>, <b>i</b> ou <b>y</b> juste après, il devient magique&nbsp;: il fait <b>sss</b>&nbsp;! Comme dans <span class="rb">c</span>ygne, <span class="rb">c</span>igogne, <span class="rb">c</span>erf et <span class="rb">c</span>igale.</p>
+    </div>
+  </section>
+
+  <h2>La vidéo</h2>
+  <a class="vcard" href="https://youtu.be/QkC2lTm6XwQ" target="_blank" rel="noopener">
+    <div class="th"><img src="img/miniature.jpg" alt=""><span class="pl">▶</span></div>
+    <div><b>La lettre c qui fait s</b><span class="s">Avec Inès, Sarah et Adem</span></div>
+  </a>
+
+  <h2>On joue avec le c magique&nbsp;?</h2>
+  <div class="games">
+    <button class="g g1" onclick="start('rep')"><div class="n">🔊</div><div><b>Écoute et répète</b><span>Les quatre mots du c magique</span></div></button>
+    <button class="g g2" onclick="start('tri')"><div class="n">👂</div><div><b>J’entends sss&nbsp;?</b><span>Oui ou non, à toi de dire</span></div></button>
+    <button class="g g3" onclick="start('trouve')"><div class="n">🔎</div><div><b>Trouve le mot</b><span>Dans un seul, on entend sss</span></div></button>
+    <button class="g g3" onclick="start('colle')"><div class="n">🧲</div><div><b>Le c devient magique</b><span>Colle les deux lettres</span></div></button>
+    <button class="g g4" onclick="start('magie')"><div class="n">🪄</div><div><b>Magique, ou pas&nbsp;?</b><span>Le c fait k, ou sss&nbsp;?</span></div></button>
+    <button class="g g5" onclick="start('passe')"><div class="n">🎯</div><div><b>Le son qui passe</b><span>k, sss ou ch&nbsp;?</span></div></button>
+    <button class="g g6" onclick="start('memo')"><div class="n">🃏</div><div><b>Le memory</b><span>Retrouve l’image et son mot</span></div></button>
+  </div>
+
+  <p class="hint" style="text-align:left;margin-top:26px"><b>Pour les parents.</b> Objectif&nbsp;: entendre <b>sss</b> au début du mot, et savoir que la lettre <b>c</b> peut faire <b>k</b> ou <b>sss</b>. Il suffit de connaître les lettres&nbsp;: votre enfant n’a pas besoin de savoir lire les syllabes. Les couleurs aident&nbsp;: le c orange fait k, le c arc-en-ciel fait sss. Plus simple&nbsp;: «&nbsp;Écoute et répète&nbsp;», puis «&nbsp;Le c devient magique&nbsp;». Plus difficile&nbsp;: «&nbsp;Magique, ou pas&nbsp;?&nbsp;», puis «&nbsp;Le son qui passe&nbsp;» (sss ou ch, l’oreille les confond souvent). À la maison&nbsp;: faites «&nbsp;sss&nbsp;» ensemble, avec un petit sourire et les dents rapprochées, puis triez des images&nbsp;: canard, coq, caméléon d’un côté, cygne, cerf, cigale de l’autre.</p>
+</div>
+
+<div id="play">
+  <div class="pbar">
+    <button onclick="quit()">&larr; Retour</button>
+    <span class="ttl" id="ttl"></span>
+    <span class="stars" id="stars"></span>
+  </div>
+  <div class="board" id="board"></div>
+</div>
+
+<script>
+const AI=[{k:'cygne',t:'cygne',c:0},{k:'cigogne',t:'cigogne',c:0},{k:'cerf',t:'cerf',c:0},{k:'cigale',t:'cigale',c:0}];
+// KA : le c fait « k ». Ces mots s'écrivent avec un c, mais on n'entend pas « sss ».
+const KA=[{k:'canard',t:'canard'},{k:'cameleon',t:'caméléon'},{k:'coq',t:'coq'}];
+const NEU=['koala','lama','panda','tortue','mouton'].map(k=>({k,t:k}));
+const NON=KA.concat(NEU);
+const B=document.getElementById('board'), P=document.getElementById('play'),
+      T=document.getElementById('ttl'), S=document.getElementById('stars');
+let score=0, queue=[], cur=null, audio=null, intro=true;
+
+function mix(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function say(f,after){ if(!P.classList.contains('on'))return; if(audio){audio.pause(); if(audio._t)clearTimeout(audio._t)} if(!f){ audio=null; if(after)setTimeout(after,300); return } audio=new Audio('snd/'+f+'.mp3');
+  const a=audio; let done=false; const go=()=>{ if(done)return; done=true; if(a._t)clearTimeout(a._t); if(after)after() };
+  a.onended=go; a.onerror=go;
+  a.onloadedmetadata=()=>{ if(after&&isFinite(a.duration)) a._t=setTimeout(go,(a.duration+0.4)*1000) };
+  a.play().catch(()=>{ if(after) a._t=setTimeout(go,1200) }); }
+function stars(){ S.textContent='⭐'.repeat(score) }
+function oui(after){ say(['p_oui','p_oui2','p_oui3'][Math.random()*3|0],after) }
+function quit(){ if(audio){audio.pause(); if(audio._t)clearTimeout(audio._t)} P.classList.remove('on'); B.innerHTML=''; }
+const mag=w=>w.c!==undefined;
+function write(w){ return '<span class="'+(mag(w)?'rb':'or')+'">c</span>'+w.t.slice(1); } // c arc-en-ciel = sss, c orange = k
+
+function start(g){ score=0; intro=true; stars(); P.classList.add('on'); window.scrollTo(0,0);
+  if(g==='rep'){T.textContent='Écoute et répète'; queue=AI.slice(); rep()}
+  if(g==='tri'){T.textContent="J'entends sss ?"; queue=mix(AI.concat(mix(KA).slice(0,2),mix(NEU).slice(0,2))); tri()}
+  if(g==='trouve'){T.textContent='Trouve le mot'; queue=mix(AI).slice(0,4); trouve()}
+  if(g==='magie'){T.textContent='Magique, ou pas ?'; queue=mix(AI.concat(KA)); magie()}
+  if(g==='memo'){T.textContent='Le memory'; queue=[]; memo()}
+  if(g==='passe'){T.textContent='Le son qui passe'; queue=mix(['s','s','s','s','s','s','c','c','c','ch','ch','ch']); passe()}
+  if(g==='colle'){T.textContent='Le c devient magique'; queue=AI.slice(); colle()}
+}
+function fini(txt){ B.innerHTML='<p class="cons">'+txt+'</p><img class="lila" src="../a/img/ines_bravo.jpg" alt="">'+
+  '<div class="btns"><button class="btn" onclick="quit()">Retour aux jeux</button></div>';
+  say('p_ninja'); }
+
+/* 1 — Écoute et répète */
+function rep(){ if(!queue.length){return fini('Bravo ! Tu connais les quatre mots du c magique.')}
+  cur=queue[0];
+  B.innerHTML='<p class="cons">Regarde, écoute, puis répète&nbsp;!</p>'+
+    '<div class="btns top"><button class="btn sec" onclick="say(\'p_regarde\')">🔊 La consigne</button></div>'+
+    '<video id="v" src="vid/'+cur.k+'.mp4" playsinline muted></video>'+
+    '<div class="word">'+write(cur)+'</div>'+
+    '<div class="btns"><button class="btn sec" onclick="encore()">Encore</button>'+
+    '<button class="btn" onclick="queue.shift();score++;stars();rep()">Suivant</button></div>';
+  if(intro){intro=false; say('p_regarde',()=>setTimeout(encore,350));} else encore();
+}
+function encore(){ const v=document.getElementById('v'); if(v){v.pause();v.currentTime=0;v.play().catch(()=>{})} say('c_'+cur.k); }
+
+/* 2 — J'entends è ? */
+function tri(){ if(!queue.length){return fini('Super&nbsp;! Ton oreille reconnaît le son sss.')}
+  cur=queue[0]; const isAI=mag(cur);
+  B.innerHTML='<p class="cons">Écoute bien. Est-ce que tu entends <b>sss</b>&nbsp;?</p>'+
+    '<div class="btns top"><button class="btn sec" onclick="say(\'p_entendss\')">🔊 La consigne</button></div>'+
+    '<img class="ph" src="img/'+cur.k+'_n.jpg" alt="">'+
+    '<div class="ear"><button class="yes" onclick="triRep(true,'+isAI+')"><em>👂</em> J\'entends sss</button>'+
+    '<button class="no" onclick="triRep(false,'+isAI+')"><em>🚫</em> Je n\'entends pas</button></div>'+
+    '<div class="btns"><button class="btn sec" onclick="say(cur.k)">🔊 Réécouter le mot</button></div>'+
+    '<div class="fb" id="fb"></div>';
+  if(intro){intro=false; say('p_entendss',()=>say(cur.k));} else say(cur.k);
+}
+function triRep(rep,isAI){ const fb=document.getElementById('fb');
+  if(rep===isAI){ fb.className='fb ok'; fb.textContent='Oui, bravo !'; score++; stars();
+    oui(()=>{queue.shift();tri()}); }
+  else{ fb.className='fb ko'; fb.textContent= isAI? 'Écoute encore : '+cur.t : 'Non, dans '+cur.t+' on n\'entend pas sss.';
+    say('p_presque',()=>say(cur.k)); }
+}
+
+/* 3 — Trouve le mot */
+function trouve(){ if(!queue.length){return fini('Bravo&nbsp;! Tu trouves les mots avec le son sss.')}
+  cur=queue[0]; const autres=mix(NON).slice(0,2);
+  const trio=mix([cur].concat(autres));
+  B.innerHTML='<p class="cons">Dis les mots de ces images, puis appuie là où tu entends le son <b>sss</b>.</p>'+
+    '<div class="btns top"><button class="btn sec" onclick="say(\'p_dismots\')">🔊 La consigne</button></div>'+
+    '<div class="pick" id="pk"></div>'+
+    '<div class="fb" id="fb"></div>';
+  const pk=document.getElementById('pk');
+  trio.forEach(w=>{ const d=document.createElement('div'); d.className='c';
+    d.innerHTML='<img src="img/'+w.k+'_n.jpg" alt="">';
+    d.onclick=()=>{ const fb=document.getElementById('fb');
+      if(w.k===cur.k){ d.classList.add('ok'); fb.className='fb ok'; fb.textContent='Oui ! '+cur.t; score++; stars();
+        say(cur.k,()=>oui(()=>{queue.shift();trouve()})); }
+      else{ d.classList.add('no'); fb.className='fb ko'; fb.textContent='Cherche encore\u00a0!'; say('p_cherche'); } };
+    pk.appendChild(d); });
+  if(intro){intro=false; say('p_dismots');}
+}
+
+/* 4 — Magique, ou pas ? L'enfant écoute le mot et choisit : c orange (k) ou c arc-en-ciel (sss).
+   Ensuite seulement, le mot s'écrit, et la lettre d'après s'allume : c'est elle qui rend le c magique. */
+function magie(){ if(!queue.length){return fini('Bravo&nbsp;! Tu sais quand le c devient magique.')}
+  cur=queue[0]; const s=mag(cur);
+  B.innerHTML='<p class="cons">Écoute le mot. Est-ce que le c est magique&nbsp;?</p>'+
+    '<div class="btns top petit"><button class="btn sec" onclick="say(\'p_magique\')">🔊 La consigne</button><button class="btn sec" onclick="say(cur.k)">🔊 Le mot</button></div>'+
+    '<img class="ph pt" src="img/'+cur.k+'_n.jpg" alt="">'+
+    '<div class="word" id="wd" hidden></div>'+
+    '<div class="deux"><button class="k" data-m="0"><b>c</b><span>k</span></button><button class="s" data-m="1"><b>c</b><span>sss</span></button></div>'+
+    '<div class="fb" id="fb"></div>';
+  const bs=[...B.querySelectorAll('.deux button')];
+  bs.forEach(b=>b.onclick=()=>{ const fb=document.getElementById('fb'), q=cur;
+    if((b.dataset.m==='1')===s){ bs.forEach(x=>{x.disabled=true; if(x!==b)x.classList.add('off')});
+      const wd=document.getElementById('wd'); wd.hidden=false; wd.innerHTML=write(q).replace('</span>'+q.t[1],'</span><u>'+q.t[1]+'</u>');
+      fb.className='fb ok'; fb.textContent=s?'Oui, le c est magique\u00a0!':'Oui, ici le c fait k.'; score++; stars();
+      say(s?'x_s':'x_c',()=>say(q.k,()=>oui(()=>setTimeout(()=>{ if(P.classList.contains('on')&&document.contains(wd)){queue.shift(); magie()} },900)))); }
+    else{ fb.className='fb ko'; fb.textContent='Écoute encore.'; say('p_presque',()=>say(q.k)); } });
+  if(intro){intro=false; say('p_magique',()=>setTimeout(()=>say(cur.k),300));} else say(cur.k);
+}
+
+/* 5 — Le son qui passe : 12 sons : 6 sss (c arc-en-ciel), 3 k (c orange), 3 ch */
+function passe(){ if(!queue.length){return fini('Bravo&nbsp;! Tu as attrapé les douze sons.')}
+  cur=queue[0];
+  const maj=Math.random()<.5;
+  const lab={ch:maj?'CH':'ch', c:maj?'C':'c', s:maj?'C':'c'}, nom={s:'le c magique',c:'le c qui fait k',ch:'ch'};
+  const ordre=mix(['ch','c','s']);
+  const une=o=>o.map(k=>'<button class="ltr'+({ch:' v',c:' k',s:' s'})[k]+'" data-k="'+k+'">'+lab[k]+'</button>').join('');
+  B.innerHTML='<p class="cons">Écoute le son, puis attrape la bonne lettre&nbsp;!</p>'+
+    '<div class="btns top"><button class="btn sec" onclick="say(\'p_attrape\')">🔊 La consigne</button></div>'+
+    '<div class="band"><div class="run" id="rn">'+une(ordre)+une(ordre)+'</div></div>'+
+    '<div class="btns again"><button class="btn sec" onclick="say(\'x_\'+cur)">Réécouter</button></div>'+
+    '<div class="fb" id="fb"></div>';
+  const rn=document.getElementById('rn');
+  rn.querySelectorAll('.ltr').forEach(b=>{ b.onclick=()=>{
+    const fb=document.getElementById('fb');
+    if(b.dataset.k===cur){ rn.classList.add('stop');
+      rn.querySelectorAll('.ltr').forEach(x=>{x.disabled=true; if(x.dataset.k===cur)x.classList.add('good'); else x.classList.add('bad')});
+      fb.className='fb ok'; fb.textContent='Oui, c\'est '+nom[cur]+'\u00a0!'; score++; stars();
+      oui(()=>{queue.shift(); passe()}); }
+    else{ b.classList.add('bad'); b.disabled=true; fb.className='fb ko'; fb.textContent='Non, écoute encore.'; say('p_paspareil'); } }; });
+  if(intro){intro=false; say('p_attrape',()=>say('x_'+cur));} else setTimeout(()=>say('x_'+cur),420);
+}
+
+/* 6 — Le memory : retrouver l'image et son mot */
+let mOpen=[], mDone=0, mBusy=false;
+function memo(){ mOpen=[]; mDone=0; mBusy=false; score=0; stars();
+  const cards=mix(AI.map(w=>({w,kind:'img'})).concat(AI.map(w=>({w,kind:'mot'}))));
+  B.innerHTML='<p class="cons">Retrouve l\'image et son mot.</p>'+
+    '<div class="btns top"><button class="btn sec" onclick="say(\'p_memo\')">🔊 La consigne</button></div>'+
+    '<div class="mem" id="mm">'+cards.map((c,i)=>
+      '<button class="mc" data-i="'+i+'" data-k="'+c.w.k+'"><span class="mi mb">?</span><span class="mi mf">'+
+      (c.kind==='img'?'<img src="img/'+c.w.k+'_n.jpg" alt="">':'<b>'+write(c.w)+'</b>')+'</span></button>').join('')+
+    '</div><div class="fb" id="fb"></div>';
+  document.getElementById('mm').querySelectorAll('.mc').forEach(b=>{ b.onclick=()=>flip(b) });
+  if(intro){intro=false; say('p_memo')}
+}
+function flip(b){ if(mBusy||b.classList.contains('on')||b.classList.contains('go'))return;
+  b.classList.add('on'); mOpen.push(b); say(b.dataset.k);
+  if(mOpen.length<2) return;
+  mBusy=true; const [a,c]=mOpen; const fb=document.getElementById('fb');
+  if(a.dataset.k===c.dataset.k){
+    setTimeout(()=>{ a.classList.add('go'); c.classList.add('go'); mOpen=[]; mBusy=false; mDone++; score++; stars();
+      fb.className='fb ok'; fb.textContent='Oui, une paire\u00a0!';
+      if(mDone===AI.length){ setTimeout(()=>fini('Bravo&nbsp;! Tu as retrouvé toutes les paires.'),900) } else oui(); },700);
+  } else {
+    setTimeout(()=>{ a.classList.remove('on'); c.classList.remove('on'); mOpen=[]; mBusy=false;
+      fb.className='fb ko'; fb.textContent='Cherche encore\u00a0!'; say('p_cherche'); },1300);
+  }
+}
+
+const arc=t=>t;
+/* Écrire un mot. o = {haut, cons, dire (consigne parlée), mot, son, bouts:[[texte, son], …], syll, bravo, img, alt, suite, lots: étiquettes proposées si elles diffèrent des bouts} */
+function ecrire(o){
+  const n=o.bouts.length; let l; do{ l=mix(o.lots||o.bouts.map(x=>x[0])) }while(n>2&&l.join('')===o.mot);
+  B.innerHTML=(o.haut||'')+'<p class="cons">'+o.cons+'</p>'+
+    '<div class="btns top"><button class="btn sec" id="ec">🔊 Écouter</button><button class="btn sec" id="ai">💡 Aide</button></div>'+
+    '<div class="cases'+(o.syll?' syll':'')+(o.esp?' deux':'')+(n>5?' long':'')+(o.reste?' avecreste':'')+'" id="ca">'+o.bouts.map((_,k)=>'<div class="cs'+(o.esp===k?' esp':o.esp===k+1?' fin':'')+'"></div>').join('')+(o.reste?'<span class="reste">'+o.reste+'</span>':'')+'</div>'+
+    '<div class="lots">'+l.map((x,i)=>'<button class="lot" data-i="'+i+'">'+(o.syll?arc(x):x)+'</button>').join('')+'</div>'+
+    '<div class="fb" id="fb"></div><div id="im"></div>';
+  const fb=document.getElementById('fb'), ca=document.getElementById('ca'), cs=[...B.querySelectorAll('.cs')], lots=[...B.querySelectorAll('.lot')];
+  let rate=0, fini=false;
+  const vide=()=>cs.findIndex(c=>!c.classList.contains('plein'));
+  const aide=()=>{ const k=vide(); if(k<0)return; lots.forEach(b=>b.classList.remove('aide'));
+    const b=lots.find(b=>!b.classList.contains('pris')&&b.textContent===o.bouts[k][0]); if(b)b.classList.add('aide') };
+  document.getElementById('ec').onclick=()=>{ if(!fini)say(o.son) };
+  document.getElementById('ai').onclick=()=>{ if(!fini){ aide(); say(o.son) } };
+  function pose(b,k){ if(fini||b.classList.contains('pris')||k<0||cs[k].classList.contains('plein'))return;
+    const t=b.textContent;
+    if(t!==o.bouts[k][0]){ rate++; b.classList.remove('non'); void b.offsetWidth; b.classList.add('non');
+      fb.className='fb ko'; fb.textContent='Cherche encore\u00a0!'; say('p_cherche',()=>say(o.son)); if(rate>1)aide(); return }
+    rate=0; lots.forEach(x=>x.classList.remove('aide')); b.classList.add('pris'); cs[k].innerHTML=t==='c'?'<span class="or">c</span>':t; cs[k].classList.add('plein'); fb.textContent='';
+    if(vide()>=0){ say(o.bouts[k][1]); return }
+    cs[0].innerHTML='<span class="rb">c</span>';
+    fini=true; score++; stars();
+    const la=()=>P.classList.contains('on')&&document.contains(ca);
+    const image=()=>{ if(o.img)document.getElementById('im').innerHTML='<img class="photo" src="img/'+o.img+'" alt="'+o.alt+'">' };
+    const bravo=()=>oui(()=>setTimeout(()=>{ if(la())o.suite() },1000));
+    say('x_s',()=>{ ca.classList.add('colle'); fb.className='fb ok';
+      /* o.fin : d'abord le petit mot seul (« la »), puis l'animal arrive avec son petit mot (« la souris ») */
+      if(o.fin){ fb.textContent=o.mot+'\u00a0!';
+        say(o.son,()=>setTimeout(()=>{ if(!la())return; fb.textContent=o.bravo; image(); say(o.fin,bravo) },700)) }
+      else{ fb.textContent=o.bravo; image(); say(o.son,bravo) } }) }
+  lots.forEach(b=>{ let d=null;
+    const cible=e=>{ let m=-1,dm=1e9; cs.forEach((c,k)=>{ const r=c.getBoundingClientRect(), x=e.clientX-(r.left+r.width/2), y=e.clientY-(r.top+r.height/2), q=Math.hypot(x,y); if(q<dm){dm=q;m=k} });
+      return dm<cs[0].offsetHeight*1.15?m:-1 };
+    const vise=k=>cs.forEach((c,i)=>c.classList.toggle('sur',i===k&&!c.classList.contains('plein')));
+    b.onpointerdown=e=>{ if(fini)return; e.preventDefault(); d={x:e.clientX,y:e.clientY,m:false}; b.setPointerCapture(e.pointerId); b.classList.remove('back','non') };
+    b.onpointermove=e=>{ if(!d)return; const x=e.clientX-d.x,y=e.clientY-d.y; if(Math.abs(x)+Math.abs(y)>8)d.m=true; if(!d.m)return;
+      b.classList.add('mv'); b.style.transform='translate('+x+'px,'+y+'px)'; vise(cible(e)) };
+    const lache=(e,ok)=>{ if(!d)return; const m=d.m; d=null; vise(-1); b.classList.remove('mv'); b.style.transform=''; if(m)b.classList.add('back');
+      if(ok)pose(b,m?cible(e):vide()) };
+    b.onpointerup=e=>lache(e,true); b.onpointercancel=e=>lache(e,false);
+    b.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pose(b,vide()) } };
+  });
+  if(o.dire)say(o.dire,()=>setTimeout(()=>say(o.son),300)); else setTimeout(()=>say(o.son),350);
+}
+
+
+/* 7 — Le c devient magique. L'animal est visible, la fin du mot est déjà écrite, aucune syllabe à lire.
+   Le c posé seul est orange et fait « k ». Dès que e, i ou y est collé, il devient arc-en-ciel : « sss », puis on entend le mot. */
+function colle(){ if(!queue.length){return fini('Bravo&nbsp;! Avec e, i ou y, le c devient magique.')}
+  const w=queue[0], dire=intro?'p_collec':''; intro=false;
+  ecrire({haut:'<img class="photo haut" src="img/'+w.k+'_n.jpg" alt="'+w.t+'">',mot:w.t.slice(0,2),reste:w.t.slice(2),son:w.k,cons:'Colle les deux lettres, et le <b>c</b> devient magique.',dire,bouts:[['c','x_c'],[w.t[1],'']],bravo:'Oui, '+w.t+'\u00a0!',suite:()=>{queue.shift(); colle()}});
+}
+</script>
+<script data-goatcounter="https://lisaveclila.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
